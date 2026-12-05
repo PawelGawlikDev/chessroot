@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.11.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.10.0...v1.11.0) (2026-12-05)
+
+### Features
+
+- update analyze panel ([a75b581](https://github.com/PawelGawlikDev/chessroot/commit/a75b581eb48e8357850443536fbe659401046a27))
+
 ## [1.10.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.9.3...v1.10.0) (2026-11-06)
 
 ### Features
