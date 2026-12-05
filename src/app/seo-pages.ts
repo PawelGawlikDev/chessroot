@@ -9,7 +9,7 @@ export const SEO_PAGES = {
   explorer: {
     title: 'Chess Opening Tree & Repertoire Explorer',
     description:
-      'Build a personal chess opening tree from your Lichess or Chess.com games. Explore moves, compare results, and analyze positions with Stockfish.',
+      'Explore your chess tree with a personal opening tree built from Lichess or Chess.com games. Compare move results and analyze positions with Stockfish.',
   },
   tools: {
     title: 'Chess Game Statistics for Lichess & Chess.com',

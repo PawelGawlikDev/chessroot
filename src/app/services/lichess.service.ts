@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { parseGame } from '@mliebelt/pgn-parser';
+import { captureException } from '@sentry/angular';
 
 import {
   Game,
@@ -108,7 +109,8 @@ export class LichessService {
         try {
           const data = JSON.parse(line);
           callback(this.formatGame(data));
-        } catch {
+        } catch (error) {
+          captureException(error, { tags: { service: 'lichess', operation: 'games' } });
           // Skip invalid JSON lines
         }
       }
@@ -142,7 +144,8 @@ export class LichessService {
         try {
           const data = JSON.parse(line);
           callback(this.formatProfile(data));
-        } catch {
+        } catch (error) {
+          captureException(error, { tags: { service: 'lichess', operation: 'teamMembers' } });
           // Skip invalid JSON lines
         }
       }

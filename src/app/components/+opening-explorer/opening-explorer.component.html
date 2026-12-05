@@ -182,19 +182,75 @@
                 }
               </div>
 
+              @if ($engineError()) {
+                <p class="analysis-panel__error" role="alert">{{ $engineError() }}</p>
+              }
+
               @if ($engineEnabled()) {
+                <div class="analysis-panel__depth-info">{{ $engineName() }} · local</div>
                 <div class="analysis-panel__depth">
-                  <label class="analysis-panel__depth-label">Depth</label>
-                  <select
-                    class="analysis-panel__depth-select"
-                    [value]="$analysisDepth()"
-                    (change)="onDepthChange($event)"
+                  <label class="analysis-panel__depth-label" for="engine-search-mode"
+                    >Search limit</label
                   >
-                    @for (d of DEPTH_OPTIONS; track d) {
-                      <option [value]="d">{{ d }}</option>
+                  <select
+                    id="engine-search-mode"
+                    class="analysis-panel__depth-select"
+                    [value]="$searchMode()"
+                    (change)="onSearchModeChange($event)"
+                  >
+                    <option value="depth">Depth</option>
+                    <option value="time">Time</option>
+                  </select>
+                </div>
+                @if ($searchMode() === 'depth') {
+                  <div class="analysis-panel__depth">
+                    <label class="analysis-panel__depth-label" for="engine-depth">Depth</label>
+                    <select
+                      id="engine-depth"
+                      class="analysis-panel__depth-select"
+                      [value]="$analysisDepth()"
+                      (change)="onDepthChange($event)"
+                    >
+                      @for (d of DEPTH_OPTIONS; track d) {
+                        <option [value]="d" [selected]="d === $analysisDepth()">{{ d }}</option>
+                      }
+                    </select>
+                  </div>
+                } @else {
+                  <div class="analysis-panel__depth">
+                    <label class="analysis-panel__depth-label" for="engine-time">Search time</label>
+                    <select
+                      id="engine-time"
+                      class="analysis-panel__depth-select"
+                      [value]="$searchTime()"
+                      (change)="onSearchTimeChange($event)"
+                    >
+                      @for (time of [500, 1000, 2000, 3000, 5000, 10000]; track time) {
+                        <option [value]="time" [selected]="time === $searchTime()">
+                          {{ time / 1000 }}s
+                        </option>
+                      }
+                    </select>
+                  </div>
+                }
+                <div class="analysis-panel__depth">
+                  <label class="analysis-panel__depth-label" for="engine-lines"
+                    >Candidate lines</label
+                  >
+                  <select
+                    id="engine-lines"
+                    class="analysis-panel__depth-select"
+                    [value]="$multiPV()"
+                    (change)="onMultiPVChange($event)"
+                  >
+                    @for (count of [1, 2, 3, 4, 5]; track count) {
+                      <option [value]="count" [selected]="count === $multiPV()">{{ count }}</option>
                     }
                   </select>
                 </div>
+                <p class="analysis-panel__hint">
+                  Settings apply to this position. More lines require more computation.
+                </p>
 
                 @let result = $analysisResult();
                 @if (result.evaluation) {
@@ -223,13 +279,15 @@
                   </div>
                 }
 
-                @if (result.pv.length > 0) {
+                @for (line of $analysisLines(); track line.rank) {
                   <div class="analysis-panel__pv">
-                    <span class="analysis-panel__pv-label">Principal variation</span>
+                    <span class="analysis-panel__pv-label">
+                      Line {{ line.rank }} · {{ evalText(line) }} · depth {{ line.depth }}
+                    </span>
                     <div class="analysis-panel__pv-moves">
-                      @for (uci of result.pv; track $index) {
+                      @for (uci of line.pv; track $index) {
                         <span class="analysis-panel__pv-move">{{
-                          pvSan($fen(), result.pv, $index)
+                          pvSan($fen(), line.pv, $index)
                         }}</span>
                       }
                     </div>

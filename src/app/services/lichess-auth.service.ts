@@ -2,7 +2,8 @@ import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, PLATFORM_ID } from '@angular/core';
 import { Router } from '@angular/router';
-import { OAuth2AuthCodePKCE } from '@bity/oauth2-auth-code-pkce';
+import { ErrorAccessDenied, OAuth2AuthCodePKCE } from '@bity/oauth2-auth-code-pkce';
+import { captureException } from '@sentry/angular';
 import { firstValueFrom } from 'rxjs';
 
 import { ChessFetchService } from '@services';
@@ -65,8 +66,10 @@ export class LichessAuthService {
           this.router.navigateByUrl(returnUrl);
         }
       }
-    } catch {
-      // User cancelled or error
+    } catch (error) {
+      if (!(error instanceof ErrorAccessDenied)) {
+        captureException(error, { tags: { service: 'lichess-auth', operation: 'init' } });
+      }
     }
   }
 
@@ -92,8 +95,8 @@ export class LichessAuthService {
             },
           }),
         );
-      } catch {
-        // Ignore
+      } catch (error) {
+        captureException(error, { tags: { service: 'lichess-auth', operation: 'logout' } });
       }
     }
     localStorage.removeItem(STORAGE_KEY_TOKEN);

@@ -21,6 +21,7 @@ import { GameFetchPanelComponent } from '@components/game-fetch-panel/game-fetch
 import { MoveNavigationComponent } from '@components/move-navigation/move-navigation.component';
 import { MovesTableComponent } from '@components/moves-table/moves-table.component';
 import { Store } from '@ngrx/store';
+import { captureException } from '@sentry/angular';
 import { Chess } from 'chess.js';
 import type { DrawShape } from 'chessground/draw';
 
@@ -104,6 +105,12 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
   public $isAnalyzing = this.stockfish.$isAnalyzing;
   public $analysisResult = this.stockfish.$result;
   public $analysisDepth = this.stockfish.$depth;
+  public $analysisLines = this.stockfish.$lines;
+  public $engineName = this.stockfish.$engineName;
+  public $engineError = this.stockfish.$error;
+  public $searchMode = this.stockfish.$searchMode;
+  public $searchTime = this.stockfish.$searchTime;
+  public $multiPV = this.stockfish.$multiPV;
   public readonly DEPTH_OPTIONS = [8, 12, 16, 18, 20, 24, 30];
   public $bookMoves = this.store.selectSignal(selectBookMoves);
   public $highlightedMove = signal<ExplorerMove | null>(null);
@@ -174,7 +181,10 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
     try {
       const chess = new Chess(this.$fen());
       return chess.turn() === 'w' ? 'white' : 'black';
-    } catch {
+    } catch (error) {
+      captureException(error, {
+        tags: { component: 'OpeningExplorerComponent', operation: 'resolve-turn-color' },
+      });
       return 'white';
     }
   });
@@ -208,7 +218,10 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
           orig = mv.from;
           dest = mv.to;
         }
-      } catch {
+      } catch (error) {
+        captureException(error, {
+          tags: { component: 'OpeningExplorerComponent', operation: 'resolve-book-move' },
+        });
         /* skip */
       }
       return {
@@ -453,6 +466,7 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
 
   public switchTab(tab: 'moves' | 'book' | 'analysis'): void {
     this.$activeTab.set(tab);
+    if (tab !== 'analysis') this.stockfish.stopAnalysis();
   }
 
   public toggleEngine(): void {
@@ -462,9 +476,18 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
   public onDepthChange(event: Event): void {
     const value = parseInt((event.target as HTMLSelectElement).value, 10);
     this.stockfish.setDepth(value);
-    if (this.stockfish.$ready()) {
-      this.stockfish.analyzePosition(this.$fen());
-    }
+  }
+
+  public onSearchModeChange(event: Event): void {
+    this.stockfish.setSearchMode((event.target as HTMLSelectElement).value);
+  }
+
+  public onSearchTimeChange(event: Event): void {
+    this.stockfish.setSearchTime(Number((event.target as HTMLSelectElement).value));
+  }
+
+  public onMultiPVChange(event: Event): void {
+    this.stockfish.setMultiPV(Number((event.target as HTMLSelectElement).value));
   }
 
   public evalScore(result: { evaluation: { type: string; value: number } | null }): number {
@@ -510,7 +533,10 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
         if (i === index) san = m?.san ?? uci;
       }
       return san;
-    } catch {
+    } catch (error) {
+      captureException(error, {
+        tags: { component: 'OpeningExplorerComponent', operation: 'convert-pv-to-san' },
+      });
       return pv[index] ?? '';
     }
   }

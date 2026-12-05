@@ -1,4 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
+import { captureException } from '@sentry/angular';
 
 import type {
   BookApiResponse,
@@ -72,7 +73,8 @@ export class OpeningBookService {
       };
       this.cache.set(fen, transformed);
       return transformed;
-    } catch {
+    } catch (error) {
+      captureException(error, { tags: { service: 'opening-book', operation: 'fetchBookMoves' } });
       const failed: BookMovesData = { fetch: 'failed' };
       this.cache.set(fen, failed);
       return failed;
