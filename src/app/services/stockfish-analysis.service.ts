@@ -1,12 +1,26 @@
-import { Injectable, signal, DestroyRef, inject } from '@angular/core';
+import { Injectable, signal, DestroyRef, inject, untracked } from '@angular/core';
+import { captureException } from '@sentry/angular';
 import { Chess } from 'chess.js';
 
+import { UciEngine, type EngineVariation } from '../utils/uci-engine';
+
 export interface AnalysisResult {
-  evaluation: { type: 'cp'; value: number } | { type: 'mate'; value: number } | null;
+  evaluation: { type: 'cp' | 'mate'; value: number } | null;
   bestMove: { uci: string; san: string } | null;
   pv: string[];
   depth: number;
 }
+
+export interface AnalysisLine extends AnalysisResult {
+  rank: number;
+}
+
+const emptyResult = (): AnalysisResult => ({
+  evaluation: null,
+  bestMove: null,
+  pv: [],
+  depth: 0,
+});
 
 @Injectable({ providedIn: 'root' })
 export class StockfishAnalysisService {
@@ -15,16 +29,16 @@ export class StockfishAnalysisService {
   public $enabled = signal(false);
   public $ready = signal(false);
   public $isAnalyzing = signal(false);
-  public $result = signal<AnalysisResult>({
-    evaluation: null,
-    bestMove: null,
-    pv: [],
-    depth: 0,
-  });
-
+  public $result = signal<AnalysisResult>(emptyResult());
+  public $lines = signal<AnalysisLine[]>([]);
+  public $engineName = signal('Stockfish');
+  public $error = signal<string | null>(null);
   public $depth = signal(18);
+  public $searchMode = signal<'depth' | 'time'>('depth');
+  public $searchTime = signal(2000);
+  public $multiPV = signal(1);
 
-  private worker: Worker | null = null;
+  private engine: UciEngine | null = null;
   private analyzedFen: string | null = null;
 
   constructor() {
@@ -32,38 +46,55 @@ export class StockfishAnalysisService {
   }
 
   public enable(): void {
-    if (this.worker) return;
+    if (this.engine) return;
+    this.$error.set(null);
     this.$enabled.set(true);
-
     try {
-      this.worker = new Worker('/assets/stockfish/stockfish.js');
-      this.worker.onmessage = (event) => this.handleMessage(event);
-      this.worker.onerror = () => {
-        console.error('[Stockfish] Worker error');
-        this.disable();
-      };
-      this.worker.postMessage('uci');
+      this.engine = new UciEngine(new Worker('/assets/stockfish/stockfish.js'), {
+        onReady: () => this.$ready.set(true),
+        onName: (name) => this.$engineName.set(name),
+        onSearching: (searching) => this.$isAnalyzing.set(searching),
+        onAnalysis: (fen, variations) => {
+          if (fen !== this.analyzedFen) return;
+          const lines = variations.map((line) => this.toAnalysisLine(fen, line));
+          this.$lines.set(lines);
+          const first = lines.find((line) => line.rank === 1);
+          if (first) {
+            this.$result.set({
+              evaluation: first.evaluation,
+              bestMove: first.bestMove,
+              pv: first.pv,
+              depth: first.depth,
+            });
+          }
+        },
+        onError: (error) => {
+          captureException(error, { tags: { engine: 'stockfish', operation: 'worker' } });
+          this.disable();
+          this.$error.set(error.message);
+        },
+      });
     } catch (error) {
-      console.error('[Stockfish] Failed to load worker:', error);
+      captureException(error, { tags: { engine: 'stockfish', operation: 'enable' } });
       this.disable();
+      this.$error.set('The local engine failed to load. Enable it to try again.');
     }
   }
 
   public disable(): void {
-    if (this.worker) {
-      try {
-        this.worker.postMessage('quit');
-      } catch {
-        /* ignore */
-      }
-      this.worker.terminate();
-      this.worker = null;
+    try {
+      this.engine?.dispose();
+    } catch (error) {
+      captureException(error, {
+        level: 'warning',
+        tags: { engine: 'stockfish', operation: 'dispose' },
+      });
     }
-    this.analyzedFen = null;
+    this.engine = null;
+    this.stopAnalysis();
     this.$ready.set(false);
     this.$enabled.set(false);
-    this.$isAnalyzing.set(false);
-    this.$result.set({ evaluation: null, bestMove: null, pv: [], depth: 0 });
+    this.$engineName.set('Stockfish');
   }
 
   public toggle(): void {
@@ -71,80 +102,82 @@ export class StockfishAnalysisService {
   }
 
   public setDepth(depth: number): void {
-    this.$depth.set(Math.max(1, Math.min(99, depth)));
+    this.$depth.set(this.clamp(depth, 1, 99, 18));
+    this.restart();
+  }
+
+  public setSearchMode(mode: string): void {
+    if (mode !== 'depth' && mode !== 'time') return;
+    this.$searchMode.set(mode);
+    this.restart();
+  }
+
+  public setSearchTime(milliseconds: number): void {
+    this.$searchTime.set(this.clamp(milliseconds, 500, 10000, 2000));
+    this.restart();
+  }
+
+  public setMultiPV(count: number): void {
+    this.$multiPV.set(this.clamp(count, 1, 5, 1));
+    this.restart();
+  }
+
+  public stopAnalysis(): void {
+    this.analyzedFen = null;
+    this.engine?.stop();
+    this.$isAnalyzing.set(false);
+    this.$result.set(emptyResult());
+    this.$lines.set([]);
   }
 
   public analyzePosition(fen: string): void {
-    if (!this.worker || !this.$enabled() || !this.$ready()) return;
-    this.analyzedFen = fen;
-    this.worker.postMessage('stop');
-    this.worker.postMessage(`position fen ${fen}`);
-    this.worker.postMessage(`go depth ${this.$depth()}`);
-    this.$isAnalyzing.set(true);
+    // Do not subscribe a caller's effect to result/settings reads inside this method.
+    untracked(() => {
+      if (!this.engine || !this.$enabled() || !this.$ready()) return;
+      this.analyzedFen = fen;
+      this.$result.set(emptyResult());
+      this.$lines.set([]);
+      this.engine.analyze({
+        fen,
+        limit: {
+          type: this.$searchMode(),
+          value: this.$searchMode() === 'depth' ? this.$depth() : this.$searchTime(),
+        },
+        multiPV: this.$multiPV(),
+      });
+    });
   }
 
-  private handleMessage(event: MessageEvent): void {
-    const line = event.data;
-    if (typeof line !== 'string') return;
+  private restart(): void {
+    if (this.analyzedFen) this.analyzePosition(this.analyzedFen);
+  }
 
-    if (line.startsWith('uciok')) {
-      this.worker?.postMessage('isready');
-      return;
-    }
-    if (line.startsWith('readyok')) {
-      this.$ready.set(true);
-      return;
-    }
-    if (line.startsWith('bestmove')) {
-      this.$isAnalyzing.set(false);
-      return;
-    }
+  private clamp(value: number, min: number, max: number, fallback: number): number {
+    return Number.isFinite(value) ? Math.max(min, Math.min(max, Math.round(value))) : fallback;
+  }
 
-    if (!line.startsWith('info') || !line.includes(' pv ')) return;
-
-    const pvIndex = line.indexOf(' pv ');
-    const pvString = line.substring(pvIndex + 4);
-    const uciMoves = pvString.split(' ').filter(Boolean);
-    if (uciMoves.length === 0) return;
-
-    let isBlackToMove = false;
-    if (this.analyzedFen) {
-      const parts = this.analyzedFen.split(' ');
-      if (parts.length > 1 && parts[1] === 'b') isBlackToMove = true;
-    }
-
-    let evaluation: AnalysisResult['evaluation'] = null;
-    const cpMatch = line.match(/score cp (-?\d+)/);
-    const mateMatch = line.match(/score mate (-?\d+)/);
-    if (mateMatch) {
-      let mate = parseInt(mateMatch[1], 10);
-      if (isBlackToMove) mate = -mate;
-      evaluation = { type: 'mate', value: mate };
-    } else if (cpMatch) {
-      let cp = parseInt(cpMatch[1], 10);
-      if (isBlackToMove) cp = -cp;
-      evaluation = { type: 'cp', value: cp };
-    }
-
-    const depthMatch = line.match(/depth (\d+)/);
-    const depth = depthMatch ? parseInt(depthMatch[1], 10) : 0;
-
+  private toAnalysisLine(fen: string, line: EngineVariation): AnalysisLine {
+    const sign = fen.split(' ')[1] === 'b' ? -1 : 1;
     let bestMove: AnalysisResult['bestMove'] = null;
-    if (this.analyzedFen && uciMoves[0]) {
-      try {
-        const chess = new Chess(this.analyzedFen);
-        const uci = uciMoves[0];
-        const m = chess.move({
-          from: uci.substring(0, 2),
-          to: uci.substring(2, 4),
-          promotion: uci.substring(4, 5),
-        });
-        if (m) bestMove = { uci, san: m.san };
-      } catch {
-        /* skip */
-      }
+    const uci = line.pv[0];
+    try {
+      const move = new Chess(fen).move({
+        from: uci.slice(0, 2),
+        to: uci.slice(2, 4),
+        promotion: uci.slice(4, 5),
+      });
+      if (move) bestMove = { uci, san: move.san };
+    } catch (error) {
+      captureException(error, {
+        tags: { engine: 'stockfish', operation: 'convert-analysis-move' },
+      });
     }
-
-    this.$result.set({ evaluation, bestMove, pv: uciMoves, depth });
+    return {
+      rank: line.rank,
+      evaluation: { type: line.evaluation.type, value: line.evaluation.value * sign },
+      bestMove,
+      pv: line.pv,
+      depth: line.depth,
+    };
   }
 }

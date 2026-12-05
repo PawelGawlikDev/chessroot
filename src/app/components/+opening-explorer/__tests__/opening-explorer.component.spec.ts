@@ -106,6 +106,16 @@ describe('OpeningExplorerComponent', () => {
       typeof signal<{ evaluation: null; bestMove: null; pv: string[]; depth: number }>
     >;
     $depth: ReturnType<typeof signal<number>>;
+    $lines: ReturnType<typeof signal<[]>>;
+    $engineName: ReturnType<typeof signal<string>>;
+    $error: ReturnType<typeof signal<string | null>>;
+    $searchMode: ReturnType<typeof signal<'depth' | 'time'>>;
+    $searchTime: ReturnType<typeof signal<number>>;
+    $multiPV: ReturnType<typeof signal<number>>;
+    stopAnalysis: ReturnType<typeof vi.fn>;
+    setSearchMode: ReturnType<typeof vi.fn>;
+    setSearchTime: ReturnType<typeof vi.fn>;
+    setMultiPV: ReturnType<typeof vi.fn>;
     analyzePosition: ReturnType<typeof vi.fn>;
     toggle: ReturnType<typeof vi.fn>;
     setDepth: ReturnType<typeof vi.fn>;
@@ -134,6 +144,16 @@ describe('OpeningExplorerComponent', () => {
       $isAnalyzing: signal(false),
       $result: signal({ evaluation: null, bestMove: null, pv: [], depth: 0 }),
       $depth: signal(18),
+      $lines: signal([]),
+      $engineName: signal('Stockfish'),
+      $error: signal(null),
+      $searchMode: signal('depth'),
+      $searchTime: signal(2000),
+      $multiPV: signal(1),
+      stopAnalysis: vi.fn(),
+      setSearchMode: vi.fn(),
+      setSearchTime: vi.fn(),
+      setMultiPV: vi.fn(),
       analyzePosition: vi.fn(),
       toggle: vi.fn(),
       setDepth: vi.fn(),
@@ -332,6 +352,35 @@ describe('OpeningExplorerComponent', () => {
       component.pvSan('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1', ['e7e5'], 0),
     ).toBe('e5');
     expect(component.pvSan('invalid', ['abcd'], 0)).toBe('abcd');
+  });
+
+  it('passes engine settings through and stops analysis when leaving its tab', () => {
+    const change = (value: string) => ({ target: { value } }) as unknown as Event;
+    component.onDepthChange(change('12'));
+    component.onSearchModeChange(change('time'));
+    component.onSearchTimeChange(change('3000'));
+    component.onMultiPVChange(change('3'));
+    expect(stockfish.setDepth).toHaveBeenCalledWith(12);
+    expect(stockfish.setSearchMode).toHaveBeenCalledWith('time');
+    expect(stockfish.setSearchTime).toHaveBeenCalledWith(3000);
+    expect(stockfish.setMultiPV).toHaveBeenCalledWith(3);
+    component.switchTab('book');
+    expect(stockfish.stopAnalysis).toHaveBeenCalledOnce();
+  });
+
+  it('analyzes when ready and follows board navigation without result-driven searches', () => {
+    stockfish.$enabled.set(true);
+    stockfish.$ready.set(true);
+    component.switchTab('analysis');
+    fixture.detectChanges();
+    expect(stockfish.analyzePosition).toHaveBeenCalledWith(component.$fen());
+    stockfish.analyzePosition.mockClear();
+    stockfish.$result.set({ evaluation: null, bestMove: null, pv: [], depth: 8 });
+    fixture.detectChanges();
+    expect(stockfish.analyzePosition).not.toHaveBeenCalled();
+    component.onBoardMove('e4');
+    fixture.detectChanges();
+    expect(stockfish.analyzePosition).toHaveBeenCalledExactlyOnceWith(component.$fen());
   });
 
   it('should open book settings and dispatch a refresh when config changes', () => {

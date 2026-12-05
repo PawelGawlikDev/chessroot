@@ -8,6 +8,7 @@ import {
   inject,
   DestroyRef,
 } from '@angular/core';
+import { captureException } from '@sentry/angular';
 import { Chess } from 'chess.js';
 import type { Api } from 'chessground/api';
 import type { Config } from 'chessground/config';
@@ -63,7 +64,10 @@ export class ChessBoardComponent {
             if (move) {
               this.movePlayed.emit(move.san);
             }
-          } catch {
+          } catch (error) {
+            captureException(error, {
+              tags: { component: 'ChessBoardComponent', operation: 'apply-board-move' },
+            });
             /* invalid move */
           }
         },
@@ -89,7 +93,10 @@ export class ChessBoardComponent {
       const chess = new Chess();
       try {
         chess.load(this.fen());
-      } catch {
+      } catch (error) {
+        captureException(error, {
+          tags: { component: 'ChessBoardComponent', operation: 'load-board-fen' },
+        });
         return;
       }
 

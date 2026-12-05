@@ -1,4 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
+import { captureException } from '@sentry/angular';
 
 import { LocalStorageService } from '@services/local-storage.service';
 
@@ -32,8 +33,17 @@ export class SoundService {
     if (!this.$enabled()) return;
     const audio = this.getAudio(effect);
     audio.currentTime = 0;
-    audio.play()?.catch(() => {
-      /* playback can be blocked before the first user interaction */
+    audio.play()?.catch((error: unknown) => {
+      // Autoplay restrictions and interrupted playback are expected browser behavior.
+      if (
+        error !== null &&
+        typeof error === 'object' &&
+        'name' in error &&
+        (error.name === 'NotAllowedError' || error.name === 'AbortError')
+      ) {
+        return;
+      }
+      captureException(error, { tags: { service: 'sound', operation: 'play' } });
     });
   }
 

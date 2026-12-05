@@ -150,6 +150,19 @@ both deployment workflows. Locally the token goes in `.sentryclirc` (gitignored)
 errors to the uploaded maps without a `SENTRY_RELEASE` environment variable. To inspect the build
 locally without Sentry credentials, run `yarn build:dev`; local `yarn start` also enables source maps.
 
+## Local engine analysis
+
+In **Explorer → Analysis**, enable the local engine and choose a depth limit or a search time
+(0.5–10 seconds), plus 1–5 candidate lines. Settings restart analysis of the current position and
+remain selected while switching tabs or toggling the engine during the session.
+Evaluations are shown from White's perspective. More candidate lines share the search budget.
+
+The framework-independent UCI worker controller is `src/app/utils/uci-engine.ts`, adapted from
+ChessInsights. `StockfishAnalysisService` wraps it with Angular signals and SAN conversion.
+Position changes wait for the previous search's `bestmove` acknowledgement before starting;
+intermediate requests are replaced by the latest position. Engine assets remain in
+`src/assets/stockfish/`; this integration does not upgrade the bundled engine.
+
 ## Tests
 
 ```bash

@@ -1,3 +1,4 @@
+import { captureException } from '@sentry/angular';
 import { Chess } from 'chess.js';
 
 import { Game } from '@model';
@@ -34,7 +35,10 @@ export function doubleCheckCheckmate(game: Game, fen: string): TrophyCheckResult
   let chess: Chess;
   try {
     chess = new Chess(fen);
-  } catch {
+  } catch (error) {
+    captureException(error, {
+      tags: { achievement: 'double-check-checkmate', operation: 'parseFen' },
+    });
     return [];
   }
 

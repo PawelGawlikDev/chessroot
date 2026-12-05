@@ -1,8 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-// Development deployments keep their source maps for browser debugging; production
-// deployments upload them to Sentry and then remove them from the bundle.
 const keepSourcemaps = process.argv.includes('--keep-sourcemaps');
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const release = (process.env.SENTRY_RELEASE ?? '').trim() || `v${version}`;
@@ -21,9 +19,9 @@ run('yarn', [
   '--configuration',
   'production',
   '--define',
-  `SENTRY_ENVIRONMENT="'${environment}'"`,
+  `SENTRY_ENVIRONMENT='${environment}'`,
   '--define',
-  `SENTRY_RELEASE="'${release}'"`,
+  `SENTRY_RELEASE='${release}'`,
 ]);
 
 run('yarn', ['sentry:sourcemaps:inject']);
