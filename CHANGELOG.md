@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.14.1](https://github.com/PawelGawlikDev/chessroot/compare/v1.14.0...v1.14.1) (2026-12-30)
+
+### Bug Fixes
+
+- fix test ([40f3a69](https://github.com/PawelGawlikDev/chessroot/commit/40f3a69391ddd619a6792699ecf629c0bbf013a8))
+
 ## [1.14.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.13.0...v1.14.0) (2026-12-30)
 
 ### Features
