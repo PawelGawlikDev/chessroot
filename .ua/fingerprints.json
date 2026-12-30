@@ -1,0 +1,4635 @@
+{
+  "version": "1.0.0",
+  "analysisPolicy": "raw-bytes-v3",
+  "gitCommitHash": "8b6d6ddbd92b58b9c4b56fcb817b4c110ee8f3be",
+  "generatedAt": "2026-12-22T20:07:48.239Z",
+  "files": {
+    "src/app/achievements/avoid-the-flag-checkmate.ts": {
+      "filePath": "src/app/achievements/avoid-the-flag-checkmate.ts",
+      "contentHash": "c33d89c94d1570ee27518e3d877a18fa163ce1fbd2a2ae2fe7efee419cae983b",
+      "functions": [
+        {
+          "name": "checkmateWithTenthSecondLeft",
+          "params": ["game"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "avoidTheFlagCheckmate",
+          "params": ["game"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@model",
+          "specifiers": ["Game"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["checkmateWithTenthSecondLeft", "avoidTheFlagCheckmate"],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/block-check-with-checkmate.ts": {
+      "filePath": "src/app/achievements/block-check-with-checkmate.ts",
+      "contentHash": "4be57e7e50a73da05258b3a4a492101554f235ea105310d352badd83b174da64",
+      "functions": [
+        {
+          "name": "blockCheckWithCheckmate",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["blockCheckWithCheckmate"],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/castle-fork.ts": {
+      "filePath": "src/app/achievements/castle-fork.ts",
+      "contentHash": "aa32d2c9f4b583e694c99816fbab4131333fda911e720e870d523ed30654bd92",
+      "functions": [
+        {
+          "name": "castleFork",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 36
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["castleFork"],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/checkmate-at-move-number.ts": {
+      "filePath": "src/app/achievements/checkmate-at-move-number.ts",
+      "contentHash": "ad583529da8599f22da42e4d7b4eb0ce14df0b1fc159cb35b83925caa94865d7",
+      "functions": [
+        {
+          "name": "checkmateAtMoveNumber",
+          "params": ["moves", "moveNumber"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["checkmateAtMoveNumber"],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/consecutive-captures.ts": {
+      "filePath": "src/app/achievements/consecutive-captures.ts",
+      "contentHash": "0192b38070c99abb1f30441264984297b55603d466b2dbbd4aef1b3b6d00a9b6",
+      "functions": [
+        {
+          "name": "consecutiveCapturesAnySquare",
+          "params": ["moves", "count"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "consecutiveCapturesSameSquare",
+          "params": ["moves", "count"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["consecutiveCapturesAnySquare", "consecutiveCapturesSameSquare"],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/dirty-wins.ts": {
+      "filePath": "src/app/achievements/dirty-wins.ts",
+      "contentHash": "9d429a4b34e3ec5129b29099ef5f7d3a12b6540f152c76a29fc79d8b55eb89bb",
+      "functions": [
+        {
+          "name": "flagOpponentWhoHadMateInOne",
+          "params": ["game", "moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "winInsufficientMaterial",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "clutchPawn",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["Game"]
+        },
+        {
+          "source": "@utils",
+          "specifiers": ["calculateMaterialImbalance", "fenToPosition"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["flagOpponentWhoHadMateInOne", "winInsufficientMaterial", "clutchPawn"],
+      "totalLines": 90,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/double-check-checkmate.ts": {
+      "filePath": "src/app/achievements/double-check-checkmate.ts",
+      "contentHash": "4aa98db45e1ad9dca2f3a09b068b9484e31727bde8aeced9eba4c08a3f53f91f",
+      "functions": [
+        {
+          "name": "isPathClear",
+          "params": ["board", "fromR", "fromC", "toR", "toC"],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "doubleCheckCheckmate",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 100
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@sentry/angular",
+          "specifiers": ["captureException"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["Game"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["doubleCheckCheckmate"],
+      "totalLines": 130,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/first-capture.ts": {
+      "filePath": "src/app/achievements/first-capture.ts",
+      "contentHash": "e74d9135c03187f9151aee4a222d47ae641d9197dc0d5e9d242a5fdb09722669",
+      "functions": [
+        {
+          "name": "getMoveNumberOfFirstCapture",
+          "params": ["moves"],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "noCapturesBeforeMoveNumber",
+          "params": ["moves", "beforeMoveNumber"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 34
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["getMoveNumberOfFirstCapture", "noCapturesBeforeMoveNumber"],
+      "totalLines": 43,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/game-checks.ts": {
+      "filePath": "src/app/achievements/game-checks.ts",
+      "contentHash": "208835b7099ca4394e48c0e56f4837a8022bfbd1b27e17b99febf6aa857ea9bc",
+      "functions": [
+        {
+          "name": "stalemateTricks",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "bishopAndKnightMate",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "specificPieceComboMate",
+          "params": ["game", "fen", "pieces"],
+          "returnType": "TrophyCheckResult",
+          "exported": false,
+          "lineCount": 31
+        },
+        {
+          "name": "singleBishopMate",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "singleKnightMate",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "twoBishopMate",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "fourKnightMate",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "fourKnightCubeMate",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "sixKnightRectangleMate",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@model",
+          "specifiers": ["Game"]
+        },
+        {
+          "source": "@utils",
+          "specifiers": ["fenToPosition", "calculateMaterialImbalance"]
+        },
+        {
+          "source": "./piece-structures",
+          "specifiers": ["knightCube", "knightRectangle"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": [
+        "stalemateTricks",
+        "bishopAndKnightMate",
+        "singleBishopMate",
+        "singleKnightMate",
+        "twoBishopMate",
+        "fourKnightMate",
+        "fourKnightCubeMate",
+        "sixKnightRectangleMate"
+      ],
+      "totalLines": 140,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/index.ts": {
+      "filePath": "src/app/achievements/index.ts",
+      "contentHash": "f23d7d3d62b912734ade045c013d0d40f5b755fe7e76cf1f232124ea784cbc1b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./types",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./metadata",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./avoid-the-flag-checkmate",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./block-check-with-checkmate",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./castle-fork",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./checkmate-at-move-number",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./consecutive-captures",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./dirty-wins",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./double-check-checkmate",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./first-capture",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./game-checks",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./lefong-trap",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./mona-lisa-checkmate",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./move-checks",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./oh-no-my-queen",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./pawn-storm-opening",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./piece-structures",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./rosen-trap",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./royal-family-fork",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./smothered-mate",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/lefong-trap.ts": {
+      "filePath": "src/app/achievements/lefong-trap.ts",
+      "contentHash": "0342f58bea46938e54953558cca611d8ca16409031122289c5677fbca3c39973",
+      "functions": [
+        {
+          "name": "lefongTrap",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 84
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["lefongTrap"],
+      "totalLines": 90,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/metadata.ts": {
+      "filePath": "src/app/achievements/metadata.ts",
+      "contentHash": "a4b857e7be162cf9aaba3c29ee2f8fbb1ad81e611c07cfa4f326503e1031b383",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": ["ACHIEVEMENTS_METADATA", "ACHIEVEMENT_CATEGORIES"],
+      "totalLines": 276,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/mona-lisa-checkmate.ts": {
+      "filePath": "src/app/achievements/mona-lisa-checkmate.ts",
+      "contentHash": "5dd8d5f5b35ed09e33c0b76abb944e831c5d88fac860f9d83362127bbc27e6e1",
+      "functions": [
+        {
+          "name": "monaLisaCheckmate",
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@model",
+          "specifiers": ["Game"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["monaLisaCheckmate"],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/move-checks.ts": {
+      "filePath": "src/app/achievements/move-checks.ts",
+      "contentHash": "17c74788e7ad4083c3d4d7adeb64d0a46ac4f87849c79c8be9f46400115d1d43",
+      "functions": [
+        {
+          "name": "castleAfterMove40",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "pawnCheckmate",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "g5mate",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "knightCornerMate",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "enPassantCheckmate",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "castleKingsideWithCheckmate",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "castleQueensideWithCheckmate",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "checkmateWithKing",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "promoteToBishopCheckmate",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "promoteToKnightCheckmate",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "promotePawnBeforeMoveNumber",
+          "params": ["moves", "beforeMove"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": [
+        "castleAfterMove40",
+        "pawnCheckmate",
+        "g5mate",
+        "knightCornerMate",
+        "enPassantCheckmate",
+        "castleKingsideWithCheckmate",
+        "castleQueensideWithCheckmate",
+        "checkmateWithKing",
+        "promoteToBishopCheckmate",
+        "promoteToKnightCheckmate",
+        "promotePawnBeforeMoveNumber"
+      ],
+      "totalLines": 227,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/oh-no-my-queen.ts": {
+      "filePath": "src/app/achievements/oh-no-my-queen.ts",
+      "contentHash": "317b2179b4d545350a1edab3ece80da18626618c04d4cbaa255e15bc7a9bef1d",
+      "functions": [
+        {
+          "name": "ohNoMyQueen",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 56
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "@utils",
+          "specifiers": ["fenToPosition"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["ohNoMyQueen"],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/pawn-storm-opening.ts": {
+      "filePath": "src/app/achievements/pawn-storm-opening.ts",
+      "contentHash": "d8da68e5ea6d58aea13ac4563053b458370bdd16ba80c1e8d5bca4b3f77bc397",
+      "functions": [
+        {
+          "name": "pawnStormOpening",
+          "params": ["game", "moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["Game"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["pawnStormOpening"],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/piece-structures.ts": {
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "contentHash": "5afcf5922440db0c92c505801e7944193d901f2acb2105e7757d280d0fbd0035",
+      "functions": [
+        {
+          "name": "quadrupledPawns",
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "sixPawnsInTheSameFile",
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "pawnCube",
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "pawnCubeCenter",
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "pawnX",
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "knightCube",
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "knightRectangle",
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "pawnDiamond",
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "pawnDiamondSolid",
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "doublePawnDiamond",
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "connectEightOnRank",
+          "params": ["fen", "rank"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "_convertPositionToDiagonalStringA1toH8",
+          "params": ["position"],
+          "exported": false,
+          "lineCount": 68
+        },
+        {
+          "name": "_convertPositionToDiagonalStringH1toA8",
+          "params": ["position"],
+          "exported": false,
+          "lineCount": 68
+        },
+        {
+          "name": "connectDiagonally",
+          "params": ["fen", "times"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "pawnTrapezoid",
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@utils",
+          "specifiers": ["fenToPosition", "positionToFiles"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": [
+        "quadrupledPawns",
+        "sixPawnsInTheSameFile",
+        "pawnCube",
+        "pawnCubeCenter",
+        "pawnX",
+        "knightCube",
+        "knightRectangle",
+        "pawnDiamond",
+        "pawnDiamondSolid",
+        "doublePawnDiamond",
+        "connectEightOnRank",
+        "connectDiagonally",
+        "pawnTrapezoid"
+      ],
+      "totalLines": 444,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/rosen-trap.ts": {
+      "filePath": "src/app/achievements/rosen-trap.ts",
+      "contentHash": "5d95afb4e76c9da0cbceae9903631d0effdf6bd278ececed7d00ccaefa2eebe4",
+      "functions": [
+        {
+          "name": "rosenTrap",
+          "params": ["game", "moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 53
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["Game"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["rosenTrap"],
+      "totalLines": 61,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/royal-family-fork.ts": {
+      "filePath": "src/app/achievements/royal-family-fork.ts",
+      "contentHash": "5edf75bde8979485111604f0b95e36874fa2f7bd13c1ad71cb3864582613de7d",
+      "functions": [
+        {
+          "name": "royalFamilyFork",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 56
+        },
+        {
+          "name": "pieceCanBeCaptured",
+          "params": ["chessJS", "square"],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess", "Square"]
+        },
+        {
+          "source": "@utils",
+          "specifiers": ["knightMoves"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["royalFamilyFork"],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/smothered-mate.ts": {
+      "filePath": "src/app/achievements/smothered-mate.ts",
+      "contentHash": "811bfc25cff6f33dc611bd4cff4c24b7c014e35dfbf7e2f81718988be93e1973",
+      "functions": [
+        {
+          "name": "get_piece_positions",
+          "params": ["chessJs", "piece"],
+          "returnType": "Square[]",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "smotheredMate",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "smotheredPorkMate",
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult",
+          "exported": true,
+          "lineCount": 45
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@mliebelt/pgn-types",
+          "specifiers": ["PgnMove"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess", "Color", "Piece", "Square"]
+        },
+        {
+          "source": "@utils",
+          "specifiers": ["knightMoves", "neighboringSquares", "pawnCaptures"]
+        },
+        {
+          "source": "./types",
+          "specifiers": ["TrophyCheckResult"]
+        }
+      ],
+      "exports": ["smotheredMate", "smotheredPorkMate"],
+      "totalLines": 107,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/achievements/types.ts": {
+      "filePath": "src/app/achievements/types.ts",
+      "contentHash": "a69438fc9c88ebfc02ce8698813dc20fd91fb1491336f118c8e9a0e225071d73",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/app.component.ts": {
+      "filePath": "src/app/app.component.ts",
+      "contentHash": "c167e7818fb0b6cd716c6ed0930a9b46b8f9094c0938ff9e20c47d6b6940dcb1",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ChessRoot",
+          "methods": [
+            "constructor",
+            "toggleTheme",
+            "openAcknowledgements",
+            "openContact",
+            "onRouteAttach",
+            "onWindowScroll",
+            "onWindowWheel",
+            "onWindowTouchStart",
+            "onWindowTouchMove",
+            "onWindowTouchEnd",
+            "onWindowKeydown",
+            "setScrollIntent",
+            "hasRecentScrollIntent"
+          ],
+          "properties": [
+            "$isDarkTheme",
+            "$hasHydrated",
+            "$isHeaderHidden",
+            "auth",
+            "router",
+            "iconRegistry",
+            "dialog",
+            "storage",
+            "injector",
+            "lastScrollY",
+            "lastTouchY",
+            "lastScrollIntent",
+            "lastScrollIntentAt",
+            "scrollIntentTtlMs",
+            "version"
+          ],
+          "exported": true,
+          "lineCount": 128
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/common",
+          "specifiers": ["NgOptimizedImage"]
+        },
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "signal", "effect", "inject", "afterNextRender", "Injector"]
+        },
+        {
+          "source": "@angular/material/button",
+          "specifiers": ["MatButtonModule"]
+        },
+        {
+          "source": "@angular/material/dialog",
+          "specifiers": ["MatDialog"]
+        },
+        {
+          "source": "@angular/material/icon",
+          "specifiers": ["MatIconModule", "MatIconRegistry"]
+        },
+        {
+          "source": "@angular/material/menu",
+          "specifiers": ["MatMenuModule"]
+        },
+        {
+          "source": "@angular/material/toolbar",
+          "specifiers": ["MatToolbarModule"]
+        },
+        {
+          "source": "@angular/material/tooltip",
+          "specifiers": ["MatTooltipModule"]
+        },
+        {
+          "source": "@angular/router",
+          "specifiers": ["Router", "RouterLink", "RouterLinkActive", "RouterOutlet"]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["LichessAuthService", "LocalStorageService"]
+        },
+        {
+          "source": "../../package.json",
+          "specifiers": ["pkg"]
+        },
+        {
+          "source": "./components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component",
+          "specifiers": ["AcknowledgementsDialogComponent"]
+        },
+        {
+          "source": "./components/dialogs/contact-dialog/contact-dialog.component",
+          "specifiers": ["ContactDialogComponent"]
+        },
+        {
+          "source": "./components/kofi-banner/kofi-banner.component",
+          "specifiers": ["KofiBannerComponent"]
+        },
+        {
+          "source": "./route-reuse-strategy",
+          "specifiers": ["isRouteReactivatable"]
+        }
+      ],
+      "exports": ["ChessRoot"],
+      "totalLines": 172,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/app.config.server.ts": {
+      "filePath": "src/app/app.config.server.ts",
+      "contentHash": "019b16f9b6834504060726e0b7360bf98e4034836bd7448895c8bdf1ab65345a",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@angular/common/http",
+          "specifiers": ["provideHttpClient"]
+        },
+        {
+          "source": "@angular/core",
+          "specifiers": ["ApplicationConfig"]
+        },
+        {
+          "source": "@angular/platform-browser",
+          "specifiers": ["provideClientHydration", "withEventReplay"]
+        },
+        {
+          "source": "@angular/router",
+          "specifiers": ["provideRouter"]
+        },
+        {
+          "source": "@angular/ssr",
+          "specifiers": ["provideServerRendering", "withRoutes"]
+        },
+        {
+          "source": "./app.routes",
+          "specifiers": ["routes"]
+        },
+        {
+          "source": "./app.routes.server",
+          "specifiers": ["serverRoutes"]
+        }
+      ],
+      "exports": ["config"],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/app.config.ts": {
+      "filePath": "src/app/app.config.ts",
+      "contentHash": "a9e313b0839d246ccb2e623e6b85c656640d3b0e0ac2c8f4a79f143eb702d68c",
+      "functions": [
+        {
+          "name": "appConfig.providers[6].arguments[0]",
+          "params": [],
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@angular/common/http",
+          "specifiers": ["provideHttpClient"]
+        },
+        {
+          "source": "@angular/core",
+          "specifiers": [
+            "ApplicationConfig",
+            "isDevMode",
+            "provideAppInitializer",
+            "provideBrowserGlobalErrorListeners",
+            "inject",
+            "ErrorHandler"
+          ]
+        },
+        {
+          "source": "@angular/material/core",
+          "specifiers": ["provideNativeDateAdapter"]
+        },
+        {
+          "source": "@angular/platform-browser",
+          "specifiers": ["provideClientHydration", "withEventReplay"]
+        },
+        {
+          "source": "@angular/router",
+          "specifiers": ["provideRouter", "RouteReuseStrategy", "withInMemoryScrolling"]
+        },
+        {
+          "source": "@ngrx/effects",
+          "specifiers": ["provideEffects"]
+        },
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["provideStore"]
+        },
+        {
+          "source": "@ngrx/store-devtools",
+          "specifiers": ["provideStoreDevtools"]
+        },
+        {
+          "source": "@sentry/angular",
+          "specifiers": ["* as Sentry"]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["LichessAuthService"]
+        },
+        {
+          "source": "@state/effects",
+          "specifiers": ["ExplorerEffects"]
+        },
+        {
+          "source": "@state/reducers",
+          "specifiers": ["userDataReducer", "explorerReducer", "EXPLORER_FEATURE_KEY"]
+        },
+        {
+          "source": "@state/selectors",
+          "specifiers": ["USER_DATA_FEATURE_KEY"]
+        },
+        {
+          "source": "./app.routes",
+          "specifiers": ["routes"]
+        },
+        {
+          "source": "./route-reuse-strategy",
+          "specifiers": ["ChessRootRouteReuseStrategy"]
+        }
+      ],
+      "exports": ["appConfig"],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/app.routes.server.ts": {
+      "filePath": "src/app/app.routes.server.ts",
+      "contentHash": "b546c50a5cea78e6723157258675fae263c2f3cbaa0f5b86c01bfde5bc8c03d9",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@angular/ssr",
+          "specifiers": ["RenderMode", "ServerRoute"]
+        }
+      ],
+      "exports": ["serverRoutes"],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/app.routes.ts": {
+      "filePath": "src/app/app.routes.ts",
+      "contentHash": "f377a7085edbcc82248e7aa8e0a4d1c570476a066cb651ceea94e505ea3ca7ba",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@angular/router",
+          "specifiers": ["Routes"]
+        },
+        {
+          "source": "@components/+landing/landing.component",
+          "specifiers": ["LandingComponent"]
+        },
+        {
+          "source": "@components/tool-page/tool-page",
+          "specifiers": ["ToolPage"]
+        }
+      ],
+      "exports": ["routes"],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/+achivements/achievements.component.ts": {
+      "filePath": "src/app/components/+achivements/achievements.component.ts",
+      "contentHash": "a09966b604460d5779c556e38a38052a6c81e46568fd4452153cf0433d0c13a3",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AchievementsComponent",
+          "methods": [
+            "ngOnInit",
+            "onRouteReactivated",
+            "updateSeo",
+            "fetchGames",
+            "onGameReceived",
+            "processGameBuffer",
+            "drainBuffer",
+            "toggleAchievement",
+            "applyFilters",
+            "analyzeGame"
+          ],
+          "properties": [
+            "seo",
+            "lichessService",
+            "chessComService",
+            "gameChecker",
+            "cdr",
+            "store",
+            "$username",
+            "$usernameInvalid",
+            "$platform",
+            "$fromDate",
+            "$toDate",
+            "$timeControls",
+            "$isLoading",
+            "$isButtonDisabled",
+            "$gameCount",
+            "$gamesAnalyzed",
+            "$totalGames",
+            "$positionCount",
+            "$successVersion",
+            "$results",
+            "$expandedAchievements",
+            "achievementKeys",
+            "gameBuffer",
+            "isProcessing",
+            "$progress",
+            "$totalTrophies",
+            "$totalAchievementTypes",
+            "$summary",
+            "$categories"
+          ],
+          "exported": true,
+          "lineCount": 288
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": [
+            "Component",
+            "inject",
+            "ChangeDetectionStrategy",
+            "signal",
+            "computed",
+            "ChangeDetectorRef",
+            "OnInit"
+          ]
+        },
+        {
+          "source": "@components/game-fetch-panel/game-fetch-panel.component",
+          "specifiers": ["GameFetchPanelComponent"]
+        },
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["Store"]
+        },
+        {
+          "source": "@achievements",
+          "specifiers": ["ACHIEVEMENTS_METADATA", "ACHIEVEMENT_CATEGORIES", "AchievementMetadata"]
+        },
+        {
+          "source": "@enums",
+          "specifiers": ["Platform"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["Game", "BATCH_SIZE", "GameTrophy", "CategoryResult", "AchievementResult"]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["LichessService", "GameCheckerService", "SeoService", "ChessComService"]
+        },
+        {
+          "source": "@state",
+          "specifiers": ["selectPlatform", "selectFromDate", "selectToDate", "selectTimeControls"]
+        },
+        {
+          "source": "@utils",
+          "specifiers": ["mapGameToTimeControlKey", "timeControlsToPerfType"]
+        },
+        {
+          "source": "../../route-reuse-strategy",
+          "specifiers": ["RouteReactivatable"]
+        },
+        {
+          "source": "../../seo-pages",
+          "specifiers": ["SEO_PAGES"]
+        },
+        {
+          "source": "./components/achievement-category/achievement-category.component",
+          "specifiers": ["AchievementCategoryComponent"]
+        }
+      ],
+      "exports": ["AchievementsComponent"],
+      "totalLines": 319,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/+achivements/components/achievement-card/achievement-card.component.ts": {
+      "filePath": "src/app/components/+achivements/components/achievement-card/achievement-card.component.ts",
+      "contentHash": "0bc7825a75c48700b626c9fe360f7f146053d6d2baa3dc0271596a49f2c4229e",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AchievementCardComponent",
+          "methods": ["onKeydown"],
+          "properties": ["achievement", "isExpanded", "toggle"],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "ChangeDetectionStrategy", "input", "output"]
+        },
+        {
+          "source": "@components/trophy-collection/trophy-collection.component",
+          "specifiers": ["TrophyCollectionComponent"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["AchievementResult"]
+        }
+      ],
+      "exports": ["AchievementCardComponent"],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/+achivements/components/achievement-category/achievement-category.component.ts": {
+      "filePath": "src/app/components/+achivements/components/achievement-category/achievement-category.component.ts",
+      "contentHash": "09c2258f29cf57c20f2843b902b1813e053fa41cc69d092d5e1f35f8924fd6f4",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AchievementCategoryComponent",
+          "methods": [],
+          "properties": ["category", "expandedKeys", "toggle"],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "ChangeDetectionStrategy", "input", "output"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["CategoryResult"]
+        },
+        {
+          "source": "../achievement-card/achievement-card.component",
+          "specifiers": ["AchievementCardComponent"]
+        }
+      ],
+      "exports": ["AchievementCategoryComponent"],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/+landing/landing.component.ts": {
+      "filePath": "src/app/components/+landing/landing.component.ts",
+      "contentHash": "0eaeee15374b4454a07003c827fe870860044293542182d785d33cfe4b44076b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LandingComponent",
+          "methods": ["constructor", "ngOnInit"],
+          "properties": ["seo", "auth", "$hasHydrated"],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": [
+            "Component",
+            "ChangeDetectionStrategy",
+            "inject",
+            "OnInit",
+            "afterNextRender",
+            "signal"
+          ]
+        },
+        {
+          "source": "@angular/material/button",
+          "specifiers": ["MatButtonModule"]
+        },
+        {
+          "source": "@angular/material/icon",
+          "specifiers": ["MatIconModule"]
+        },
+        {
+          "source": "@angular/router",
+          "specifiers": ["RouterLink"]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["LichessAuthService", "SeoService"]
+        },
+        {
+          "source": "../../seo-pages",
+          "specifiers": ["SEO_PAGES"]
+        }
+      ],
+      "exports": ["LandingComponent"],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/+opening-explorer/components/book-settings-dialog/book-settings-dialog.component.ts": {
+      "filePath": "src/app/components/+opening-explorer/components/book-settings-dialog/book-settings-dialog.component.ts",
+      "contentHash": "d5e6fe33f7fe8b20f83bf282cf6abc9368bf1fc194bb72269db8f306056b65da",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BookSettingsDialogComponent",
+          "methods": ["setBookType", "toggleRating", "toggleSpeed", "save"],
+          "properties": ["ref", "data", "ratingOptions", "speedOptions", "config"],
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "ChangeDetectionStrategy", "inject", "signal"]
+        },
+        {
+          "source": "@angular/material/button",
+          "specifiers": ["MatButtonModule"]
+        },
+        {
+          "source": "@angular/material/button-toggle",
+          "specifiers": ["MatButtonToggleModule"]
+        },
+        {
+          "source": "@angular/material/chips",
+          "specifiers": ["MatChipsModule"]
+        },
+        {
+          "source": "@angular/material/dialog",
+          "specifiers": ["MatDialogModule", "MAT_DIALOG_DATA", "MatDialogRef"]
+        },
+        {
+          "source": "@model/opening-explorer.model",
+          "specifiers": ["OpeningBookConfig"]
+        },
+        {
+          "source": "@model/opening-explorer.model",
+          "specifiers": ["RATING_OPTIONS", "SPEED_OPTIONS"]
+        }
+      ],
+      "exports": ["BookSettingsDialogComponent"],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/+opening-explorer/opening-explorer.component.ts": {
+      "filePath": "src/app/components/+opening-explorer/opening-explorer.component.ts",
+      "contentHash": "c89427e28df7d5710ac96aa6e40326789afa82fc4259ed3209226f4336407357",
+      "functions": [
+        {
+          "name": "score",
+          "params": ["move"],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "values",
+          "params": ["move"],
+          "returnType": "[number, number]",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "OpeningExplorerComponent",
+          "methods": [
+            "constructor",
+            "ngOnInit",
+            "onRouteReactivated",
+            "updateSeo",
+            "flipBoard",
+            "fetchGames",
+            "resolvePlayerColor",
+            "onBoardMove",
+            "onTableMove",
+            "onNavigateTo",
+            "onGoForward",
+            "onGoBack",
+            "onReset",
+            "onNavigateNode",
+            "onChooseContinuation",
+            "onRemoveNode",
+            "onPromoteNode",
+            "onGoEnd",
+            "onHighlightMove",
+            "toggleSound",
+            "switchTab",
+            "toggleEngine",
+            "onDepthChange",
+            "onSearchModeChange",
+            "onSearchTimeChange",
+            "onMultiPVChange",
+            "evalScore",
+            "evalText",
+            "evalFlexWhite",
+            "evalFlexBlack",
+            "pvSan",
+            "openBookSettings",
+            "onKeydown",
+            "onPointerdown"
+          ],
+          "properties": [
+            "seo",
+            "lichessService",
+            "chessComService",
+            "graph",
+            "bookService",
+            "manager",
+            "store",
+            "dialog",
+            "stockfish",
+            "sound",
+            "cdr",
+            "$username",
+            "$usernameInvalid",
+            "$platform",
+            "$playerColor",
+            "$fromDate",
+            "$toDate",
+            "$timeControls",
+            "$isButtonDisabled",
+            "$isLoading",
+            "$gameCount",
+            "$gamesAnalyzed",
+            "$totalGames",
+            "$loaded",
+            "$successVersion",
+            "$activeTab",
+            "$engineEnabled",
+            "$engineReady",
+            "$isAnalyzing",
+            "$analysisResult",
+            "$analysisDepth",
+            "$analysisLines",
+            "$engineName",
+            "$engineError",
+            "$searchMode",
+            "$searchTime",
+            "$multiPV",
+            "DEPTH_OPTIONS",
+            "$bookMoves",
+            "$highlightedMove",
+            "$soundEnabled",
+            "$boardHeight",
+            "boardSection",
+            "$progress",
+            "$fen",
+            "$plys",
+            "$moveNodes",
+            "$activeNodeId",
+            "$continuations",
+            "$pickerOpen",
+            "$selectedContinuation",
+            "$currentIndex",
+            "$orientation",
+            "$turnColor",
+            "$lastMove",
+            "$playerMoves",
+            "$bookMovesList",
+            "$mergedMoves",
+            "$arrows"
+          ],
+          "exported": true,
+          "lineCount": 534
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": [
+            "Component",
+            "ChangeDetectionStrategy",
+            "ChangeDetectorRef",
+            "inject",
+            "signal",
+            "computed",
+            "OnInit",
+            "effect",
+            "viewChild",
+            "ElementRef",
+            "afterRenderEffect"
+          ]
+        },
+        {
+          "source": "@angular/material/button",
+          "specifiers": ["MatButtonModule"]
+        },
+        {
+          "source": "@angular/material/dialog",
+          "specifiers": ["MatDialog"]
+        },
+        {
+          "source": "@angular/material/icon",
+          "specifiers": ["MatIconModule"]
+        },
+        {
+          "source": "@angular/material/tooltip",
+          "specifiers": ["MatTooltipModule"]
+        },
+        {
+          "source": "@components/+opening-explorer/components/book-settings-dialog/book-settings-dialog.component",
+          "specifiers": ["BookSettingsDialogComponent"]
+        },
+        {
+          "source": "@components/chessboard/chessboard.component",
+          "specifiers": ["ChessBoardComponent"]
+        },
+        {
+          "source": "@components/game-fetch-panel/game-fetch-panel.component",
+          "specifiers": ["GameFetchPanelComponent"]
+        },
+        {
+          "source": "@components/move-navigation/move-navigation.component",
+          "specifiers": ["MoveNavigationComponent"]
+        },
+        {
+          "source": "@components/moves-table/moves-table.component",
+          "specifiers": ["MovesTableComponent"]
+        },
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["Store"]
+        },
+        {
+          "source": "@sentry/angular",
+          "specifiers": ["captureException"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "chessground/draw",
+          "specifiers": ["DrawShape"]
+        },
+        {
+          "source": "@enums",
+          "specifiers": ["Platform"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["Game", "LichessGameParameters"]
+        },
+        {
+          "source": "@model/opening-explorer.model",
+          "specifiers": ["ExplorerMove", "CompareInfo", "OpeningBookConfig"]
+        },
+        {
+          "source": "@services",
+          "specifiers": [
+            "LichessService",
+            "ChessComService",
+            "OpeningGraphService",
+            "OpeningBookService",
+            "OpeningManagerService",
+            "SoundService"
+          ]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["StockfishAnalysisService", "SeoService"]
+        },
+        {
+          "source": "@state",
+          "specifiers": [
+            "selectPlatform",
+            "selectPlayerColor",
+            "selectFromDate",
+            "selectToDate",
+            "selectTimeControls",
+            "selectBookMoves",
+            "ExplorerActions"
+          ]
+        },
+        {
+          "source": "@utils",
+          "specifiers": ["mapGameToTimeControlKey", "timeControlsToPerfType"]
+        },
+        {
+          "source": "../../route-reuse-strategy",
+          "specifiers": ["RouteReactivatable"]
+        },
+        {
+          "source": "../../seo-pages",
+          "specifiers": ["SEO_PAGES"]
+        }
+      ],
+      "exports": ["OpeningExplorerComponent"],
+      "totalLines": 619,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/+tools/components/insights-donut/insights-donut.component.ts": {
+      "filePath": "src/app/components/+tools/components/insights-donut/insights-donut.component.ts",
+      "contentHash": "dc1bcd6333a31e844b83235c85f4da91b8e97144b0750e43ae321959238d5f92",
+      "functions": [],
+      "classes": [
+        {
+          "name": "InsightsDonutComponent",
+          "methods": ["constructor", "updateChart"],
+          "properties": [
+            "totalGames",
+            "wins",
+            "losses",
+            "draws",
+            "whiteWins",
+            "whiteLosses",
+            "whiteDraws",
+            "whiteGames",
+            "blackWins",
+            "blackLosses",
+            "blackDraws",
+            "blackGames",
+            "$whiteWinRate",
+            "$blackWinRate",
+            "$segments",
+            "donutCanvas",
+            "chart"
+          ],
+          "exported": true,
+          "lineCount": 88
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": [
+            "Component",
+            "ChangeDetectionStrategy",
+            "computed",
+            "input",
+            "viewChild",
+            "ElementRef",
+            "afterNextRender"
+          ]
+        },
+        {
+          "source": "@angular/material/card",
+          "specifiers": ["MatCardModule"]
+        },
+        {
+          "source": "chart.js",
+          "specifiers": ["Chart", "DoughnutController", "ArcElement", "Tooltip", "Legend"]
+        }
+      ],
+      "exports": ["InsightsDonutComponent"],
+      "totalLines": 110,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/+tools/components/insights-summary/insights-summary.component.ts": {
+      "filePath": "src/app/components/+tools/components/insights-summary/insights-summary.component.ts",
+      "contentHash": "1addfcd06184d0d7fb97da2f46d8fb26c0e2f6b943e77cb7df47bfc22cc8c3a5",
+      "functions": [],
+      "classes": [
+        {
+          "name": "InsightsSummaryComponent",
+          "methods": [],
+          "properties": ["totalGames", "winRate", "wins", "losses", "draws"],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "ChangeDetectionStrategy", "input"]
+        },
+        {
+          "source": "@components/stat-card/stat-card.component",
+          "specifiers": ["StatCardComponent"]
+        }
+      ],
+      "exports": ["InsightsSummaryComponent"],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/+tools/models/index.ts": {
+      "filePath": "src/app/components/+tools/models/index.ts",
+      "contentHash": "b25012c16807b167d43327a07ad8b9587fff7603ce3c35925da0f53d8355aabd",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./insights.model",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/+tools/models/insights.model.ts": {
+      "filePath": "src/app/components/+tools/models/insights.model.ts",
+      "contentHash": "4b97b4dc01180184f195b19aeac6c6ca343ade6d06238553f5a52a9d10bf85dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/+tools/tools.component.ts": {
+      "filePath": "src/app/components/+tools/tools.component.ts",
+      "contentHash": "10ace5b2f8eb561be0b395781bba15e0527df0729f684551fb3748945fdd809b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ToolsComponent",
+          "methods": [
+            "ngOnInit",
+            "onRouteReactivated",
+            "updateSeo",
+            "processGame",
+            "fetchGames",
+            "processGameBuffer",
+            "drainBuffer",
+            "applyFilters"
+          ],
+          "properties": [
+            "seo",
+            "lichessService",
+            "chessComService",
+            "store",
+            "cdr",
+            "$username",
+            "$usernameInvalid",
+            "$platform",
+            "$fromDate",
+            "$toDate",
+            "$timeControls",
+            "$isLoading",
+            "$insights",
+            "$isButtonDisabled",
+            "$gameCount",
+            "$gamesAnalyzed",
+            "$totalGames",
+            "$successVersion",
+            "$progress",
+            "$winRate",
+            "$topOpenings",
+            "$topOpponentsList",
+            "$timeControlStats",
+            "insights",
+            "openingMap",
+            "opponentMap",
+            "tcMap",
+            "gameBuffer",
+            "isProcessing"
+          ],
+          "exported": true,
+          "lineCount": 340
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": [
+            "Component",
+            "inject",
+            "ChangeDetectionStrategy",
+            "signal",
+            "computed",
+            "ChangeDetectorRef",
+            "OnInit"
+          ]
+        },
+        {
+          "source": "@components/bar-chart/bar-chart.component",
+          "specifiers": ["BarChartComponent", "BarChartRow"]
+        },
+        {
+          "source": "@components/game-fetch-panel/game-fetch-panel.component",
+          "specifiers": ["GameFetchPanelComponent"]
+        },
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["Store"]
+        },
+        {
+          "source": "@enums",
+          "specifiers": ["Platform"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["Game", "BATCH_SIZE"]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["LichessService", "ChessComService", "SeoService"]
+        },
+        {
+          "source": "@state",
+          "specifiers": ["selectPlatform", "selectFromDate", "selectToDate", "selectTimeControls"]
+        },
+        {
+          "source": "@utils",
+          "specifiers": ["mapGameToTimeControlKey", "timeControlsToPerfType"]
+        },
+        {
+          "source": "./components/insights-donut/insights-donut.component",
+          "specifiers": ["InsightsDonutComponent"]
+        },
+        {
+          "source": "./components/insights-summary/insights-summary.component",
+          "specifiers": ["InsightsSummaryComponent"]
+        },
+        {
+          "source": "./models",
+          "specifiers": ["Insights", "OpeningStat", "OpponentStat", "TimeControlStat"]
+        },
+        {
+          "source": "../../route-reuse-strategy",
+          "specifiers": ["RouteReactivatable"]
+        },
+        {
+          "source": "../../seo-pages",
+          "specifiers": ["SEO_PAGES"]
+        }
+      ],
+      "exports": ["ToolsComponent"],
+      "totalLines": 378,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/bar-chart/bar-chart.component.ts": {
+      "filePath": "src/app/components/bar-chart/bar-chart.component.ts",
+      "contentHash": "aa0aa01054c3135cb8d06d7d1d18cb955ca372797c54119dbe336703c94c4c41",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BarChartComponent",
+          "methods": [],
+          "properties": ["title", "rows", "barColor"],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "ChangeDetectionStrategy", "input"]
+        },
+        {
+          "source": "@angular/material/card",
+          "specifiers": ["MatCardModule"]
+        }
+      ],
+      "exports": ["BarChartComponent"],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/chessboard/chessboard.component.ts": {
+      "filePath": "src/app/components/chessboard/chessboard.component.ts",
+      "contentHash": "f6ce2b9207fa545311a71c330efe80e8006b984bb896cd627094dfa97f189a54",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ChessBoardComponent",
+          "methods": ["constructor"],
+          "properties": [
+            "fen",
+            "orientation",
+            "turnColor",
+            "lastMove",
+            "arrows",
+            "interactive",
+            "movePlayed",
+            "groundApi",
+            "destroyRef",
+            "createGround",
+            "runFn"
+          ],
+          "exported": true,
+          "lineCount": 101
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": [
+            "Component",
+            "ChangeDetectionStrategy",
+            "input",
+            "output",
+            "signal",
+            "effect",
+            "inject",
+            "DestroyRef"
+          ]
+        },
+        {
+          "source": "@sentry/angular",
+          "specifiers": ["captureException"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "chessground/api",
+          "specifiers": ["Api"]
+        },
+        {
+          "source": "chessground/config",
+          "specifiers": ["Config"]
+        },
+        {
+          "source": "chessground/draw",
+          "specifiers": ["DrawShape"]
+        },
+        {
+          "source": "chessground/types",
+          "specifiers": ["Key"]
+        },
+        {
+          "source": "ngx-chessground",
+          "specifiers": ["NgxChessgroundComponent"]
+        },
+        {
+          "source": "ngx-chessground",
+          "specifiers": ["toDests"]
+        },
+        {
+          "source": "./chessground-factory",
+          "specifiers": ["CHESSGROUND_FACTORY"]
+        }
+      ],
+      "exports": ["ChessBoardComponent"],
+      "totalLines": 130,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/chessboard/chessground-factory.ts": {
+      "filePath": "src/app/components/chessboard/chessground-factory.ts",
+      "contentHash": "4530e493d317eeab6b00e0ce71559d2f10a8f3335e5451ed4205101763d0c332",
+      "functions": [
+        {
+          "name": "CHESSGROUND_FACTORY.arguments[1].factory",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["InjectionToken"]
+        },
+        {
+          "source": "chessground",
+          "specifiers": ["Chessground"]
+        },
+        {
+          "source": "chessground/api",
+          "specifiers": ["Api"]
+        },
+        {
+          "source": "chessground/config",
+          "specifiers": ["Config"]
+        }
+      ],
+      "exports": ["CHESSGROUND_FACTORY"],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts": {
+      "filePath": "src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts",
+      "contentHash": "90d7b6f66d991dd8823ae8b9494a4ec515579f1bdabfb463a8dda4c4b3c895ab",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AcknowledgementsDialogComponent",
+          "methods": [],
+          "properties": ["acknowledgements"],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "ChangeDetectionStrategy"]
+        },
+        {
+          "source": "@angular/material/button",
+          "specifiers": ["MatButtonModule"]
+        },
+        {
+          "source": "@angular/material/dialog",
+          "specifiers": ["MatDialogModule"]
+        },
+        {
+          "source": "@angular/material/list",
+          "specifiers": ["MatListModule"]
+        }
+      ],
+      "exports": ["AcknowledgementsDialogComponent"],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/dialogs/contact-dialog/contact-dialog.component.ts": {
+      "filePath": "src/app/components/dialogs/contact-dialog/contact-dialog.component.ts",
+      "contentHash": "6609c3f08f0f9317a28283ef95d8d9f26d7931f56f06f8d437cd260773040feb",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ContactDialogComponent",
+          "methods": [],
+          "properties": ["contacts"],
+          "exported": true,
+          "lineCount": 28
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "ChangeDetectionStrategy"]
+        },
+        {
+          "source": "@angular/material/button",
+          "specifiers": ["MatButtonModule"]
+        },
+        {
+          "source": "@angular/material/dialog",
+          "specifiers": ["MatDialogModule"]
+        },
+        {
+          "source": "@angular/material/icon",
+          "specifiers": ["MatIconModule"]
+        },
+        {
+          "source": "@angular/material/list",
+          "specifiers": ["MatListModule"]
+        }
+      ],
+      "exports": ["ContactDialogComponent"],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/game-fetch-panel/game-fetch-panel.component.ts": {
+      "filePath": "src/app/components/game-fetch-panel/game-fetch-panel.component.ts",
+      "contentHash": "ad722754eaa8040708ce82bb546feaeba4cf93e058fc3157dc621a8a5e15262d",
+      "functions": [],
+      "classes": [
+        {
+          "name": "GameFetchPanelComponent",
+          "methods": ["constructor", "toggleForm", "showGuide", "hideGuide", "setFormCollapsed"],
+          "properties": [
+            "router",
+            "storage",
+            "store",
+            "lastSuccessVersion",
+            "controls",
+            "title",
+            "panelKey",
+            "username",
+            "usernameError",
+            "headerIcon",
+            "buttonLabel",
+            "buttonIcon",
+            "intro",
+            "helperTitle",
+            "helperText",
+            "helperItems",
+            "helperNote",
+            "successVersion",
+            "isLoading",
+            "isButtonDisabled",
+            "progress",
+            "gameCount",
+            "gamesAnalyzed",
+            "totalGames",
+            "extraStat",
+            "summary",
+            "showColorFilter",
+            "fetch",
+            "$platform",
+            "$playerColor",
+            "$fromDate",
+            "$toDate",
+            "$timeControls",
+            "$isFormCollapsed",
+            "$isGuideHidden",
+            "$isExplorerPage",
+            "$visibleTimeControls",
+            "$collapsedSummary"
+          ],
+          "exported": true,
+          "lineCount": 125
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": [
+            "Component",
+            "ElementRef",
+            "input",
+            "output",
+            "inject",
+            "computed",
+            "model",
+            "linkedSignal",
+            "effect",
+            "viewChild"
+          ]
+        },
+        {
+          "source": "@angular/material/button",
+          "specifiers": ["MatButtonModule"]
+        },
+        {
+          "source": "@angular/material/icon",
+          "specifiers": ["MatIconModule"]
+        },
+        {
+          "source": "@angular/material/progress-spinner",
+          "specifiers": ["MatProgressSpinnerModule"]
+        },
+        {
+          "source": "@angular/router",
+          "specifiers": ["Router"]
+        },
+        {
+          "source": "@components/user-data-form/user-data-form.component",
+          "specifiers": ["UserDataFormComponent"]
+        },
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["Store"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["TIME_CONTROL_FILTERS"]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["LocalStorageService"]
+        },
+        {
+          "source": "@state",
+          "specifiers": [
+            "selectFromDate",
+            "selectPlatform",
+            "selectPlayerColor",
+            "selectTimeControls",
+            "selectToDate"
+          ]
+        }
+      ],
+      "exports": ["GameFetchPanelComponent"],
+      "totalLines": 161,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/kofi-banner/kofi-banner.component.ts": {
+      "filePath": "src/app/components/kofi-banner/kofi-banner.component.ts",
+      "contentHash": "5c25808ade4929f52df732cf319405d28d949ef28060b565e58e48f1c47c7616",
+      "functions": [],
+      "classes": [
+        {
+          "name": "KofiBannerComponent",
+          "methods": ["constructor", "dismiss"],
+          "properties": ["storage", "visible", "dismissed"],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "inject", "signal", "effect", "afterNextRender"]
+        },
+        {
+          "source": "@angular/material/button",
+          "specifiers": ["MatButtonModule"]
+        },
+        {
+          "source": "@angular/material/icon",
+          "specifiers": ["MatIconModule"]
+        },
+        {
+          "source": "@angular/material/tooltip",
+          "specifiers": ["MatTooltipModule"]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["LocalStorageService"]
+        }
+      ],
+      "exports": ["KofiBannerComponent"],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/move-navigation/models/index.ts": {
+      "filePath": "src/app/components/move-navigation/models/index.ts",
+      "contentHash": "451081716eaa578ed3c80374df0838f41940cb43a7389c78998bf764468ce8d3",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./png-move-entry.model",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/move-navigation/models/png-move-entry.model.ts": {
+      "filePath": "src/app/components/move-navigation/models/png-move-entry.model.ts",
+      "contentHash": "54c3ffe8b75590d2e92d5cd1c2d08daad54b14b22a8b82896ee05cc10287321c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/move-navigation/move-navigation.component.ts": {
+      "filePath": "src/app/components/move-navigation/move-navigation.component.ts",
+      "contentHash": "6fc8c318e5242e8ead3eec138d13795447d0350747d92902432d3a504d7a469d",
+      "functions": [],
+      "classes": [
+        {
+          "name": "MoveNavigationComponent",
+          "methods": [
+            "constructor",
+            "isFolded",
+            "toggleLine",
+            "moveLabel",
+            "preview",
+            "activePlyIndex"
+          ],
+          "properties": [
+            "plys",
+            "currentIndex",
+            "nodes",
+            "activeNodeId",
+            "continuations",
+            "pickerOpen",
+            "selectedContinuation",
+            "navigateNode",
+            "chooseContinuation",
+            "goEnd",
+            "removeNode",
+            "promoteNode",
+            "$mainLineIds",
+            "folded",
+            "moveList",
+            "$rows",
+            "$activeAncestors",
+            "isExpanded",
+            "isCollapsed",
+            "goForward",
+            "goBack",
+            "reset",
+            "navigate",
+            "$canGoForward",
+            "$canGoBack",
+            "$pgnList"
+          ],
+          "exported": true,
+          "lineCount": 129
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": [
+            "Component",
+            "input",
+            "output",
+            "computed",
+            "signal",
+            "viewChild",
+            "ElementRef",
+            "afterRenderEffect"
+          ]
+        },
+        {
+          "source": "@angular/material/icon",
+          "specifiers": ["MatIconModule"]
+        },
+        {
+          "source": "@angular/material/menu",
+          "specifiers": ["MatMenuModule"]
+        },
+        {
+          "source": "@model/opening-explorer.model",
+          "specifiers": ["NavigatorNode", "NavigatorPly"]
+        },
+        {
+          "source": "./utils",
+          "specifiers": ["buildPgnList"]
+        }
+      ],
+      "exports": ["MoveNavigationComponent"],
+      "totalLines": 153,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/move-navigation/utils/build-png-list.util.ts": {
+      "filePath": "src/app/components/move-navigation/utils/build-png-list.util.ts",
+      "contentHash": "93b3c645bfa83a15fa5d3ce3b10236db1c9b67efd8960e1c9dfd8e7fd46ae559",
+      "functions": [
+        {
+          "name": "buildPgnList",
+          "params": ["plys"],
+          "returnType": "PgnMoveEntry[]",
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@model",
+          "specifiers": ["NavigatorPly"]
+        },
+        {
+          "source": "../models",
+          "specifiers": ["PgnMoveEntry"]
+        }
+      ],
+      "exports": ["buildPgnList"],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/move-navigation/utils/index.ts": {
+      "filePath": "src/app/components/move-navigation/utils/index.ts",
+      "contentHash": "16ed86b2762bfb67bc77c9a6b464fdd58097b46da36025b1114db335a67c2745",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./build-png-list.util",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/moves-table/moves-table.component.ts": {
+      "filePath": "src/app/components/moves-table/moves-table.component.ts",
+      "contentHash": "f55e7e017ac3fcc9496122db054c87ed9d7fc81dcf8e6197f8a9a6ad67affb71",
+      "functions": [],
+      "classes": [
+        {
+          "name": "MovesTableComponent",
+          "methods": ["pct", "label"],
+          "properties": [
+            "moves",
+            "showAsPercentage",
+            "highlightSan",
+            "showSettings",
+            "playMove",
+            "highlight",
+            "settingsClick",
+            "simplify"
+          ],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "ChangeDetectionStrategy", "input", "output"]
+        },
+        {
+          "source": "@model/opening-explorer.model",
+          "specifiers": ["ExplorerMove"]
+        },
+        {
+          "source": "./utils",
+          "specifiers": ["simplifyCount"]
+        }
+      ],
+      "exports": ["MovesTableComponent"],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/moves-table/utils/index.ts": {
+      "filePath": "src/app/components/moves-table/utils/index.ts",
+      "contentHash": "d6fc8a515a46bd8bf976f0d740473ad2bdee8f53e9639c7046dbebd8f78f8c94",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./simple-count.util",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/moves-table/utils/simple-count.util.ts": {
+      "filePath": "src/app/components/moves-table/utils/simple-count.util.ts",
+      "contentHash": "6f60f825063caff932c9be50b4f4457a98d736d8d56d1142430c07b28d8d9214",
+      "functions": [
+        {
+          "name": "simplifyCount",
+          "params": ["count"],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": ["simplifyCount"],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/stat-card/stat-card.component.ts": {
+      "filePath": "src/app/components/stat-card/stat-card.component.ts",
+      "contentHash": "efe982d7eb63c32914d07bba32ce1b806ba39cc09190b7639f7bdfdea76db48b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "StatCardComponent",
+          "methods": [],
+          "properties": ["value", "label"],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "ChangeDetectionStrategy", "input"]
+        },
+        {
+          "source": "@angular/material/card",
+          "specifiers": ["MatCardModule"]
+        }
+      ],
+      "exports": ["StatCardComponent"],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/tool-page/tool-page.ts": {
+      "filePath": "src/app/components/tool-page/tool-page.ts",
+      "contentHash": "e8691a3c7ff6f3c6426197bdaef9dc26ec57adae7fecdc8a465d09b894feaa85",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ToolPage",
+          "methods": ["ngOnInit", "onRouteReactivated"],
+          "properties": ["seo", "tool", "page"],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "inject", "OnInit"]
+        },
+        {
+          "source": "@angular/router",
+          "specifiers": ["ActivatedRoute"]
+        },
+        {
+          "source": "../+achivements/achievements.component",
+          "specifiers": ["AchievementsComponent"]
+        },
+        {
+          "source": "../+opening-explorer/opening-explorer.component",
+          "specifiers": ["OpeningExplorerComponent"]
+        },
+        {
+          "source": "../+tools/tools.component",
+          "specifiers": ["ToolsComponent"]
+        },
+        {
+          "source": "../../route-reuse-strategy",
+          "specifiers": ["RouteReactivatable"]
+        },
+        {
+          "source": "../../seo-pages",
+          "specifiers": ["SEO_PAGES"]
+        },
+        {
+          "source": "../../services/seo.service",
+          "specifiers": ["SeoService"]
+        }
+      ],
+      "exports": ["ToolPage"],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/trophy-collection/trophy-collection.component.ts": {
+      "filePath": "src/app/components/trophy-collection/trophy-collection.component.ts",
+      "contentHash": "284d84bf3c6cc34fdc781d4535c2bfb6db51e19e3349242eb14d8e5c1b9e8e0c",
+      "functions": [],
+      "classes": [
+        {
+          "name": "TrophyCollectionComponent",
+          "methods": ["getTrophiesArray"],
+          "properties": ["count", "size"],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "input"]
+        }
+      ],
+      "exports": ["TrophyCollectionComponent"],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/components/user-data-form/user-data-form.component.ts": {
+      "filePath": "src/app/components/user-data-form/user-data-form.component.ts",
+      "contentHash": "928ff4d61bda3a6124818f7e57d43497c04905161525933ef702f980df2d67bb",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UserDataFormComponent",
+          "methods": ["constructor", "onTimeControlChange"],
+          "properties": [
+            "store",
+            "username",
+            "usernameError",
+            "timeControlFilters",
+            "platformOptions",
+            "colorOptions",
+            "showColorFilter",
+            "$filtersOpen",
+            "userDataForm",
+            "$timeControls"
+          ],
+          "exported": true,
+          "lineCount": 78
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Component", "effect", "inject", "input", "model", "signal"]
+        },
+        {
+          "source": "@angular/core/rxjs-interop",
+          "specifiers": ["takeUntilDestroyed"]
+        },
+        {
+          "source": "@angular/forms",
+          "specifiers": ["FormControl", "FormGroup", "ReactiveFormsModule"]
+        },
+        {
+          "source": "@angular/material/checkbox",
+          "specifiers": ["MatCheckboxModule"]
+        },
+        {
+          "source": "@angular/material/datepicker",
+          "specifiers": ["MatDatepickerModule"]
+        },
+        {
+          "source": "@angular/material/expansion",
+          "specifiers": ["MatExpansionModule"]
+        },
+        {
+          "source": "@angular/material/form-field",
+          "specifiers": ["MatFormFieldModule"]
+        },
+        {
+          "source": "@angular/material/icon",
+          "specifiers": ["MatIconModule"]
+        },
+        {
+          "source": "@angular/material/input",
+          "specifiers": ["MatInputModule"]
+        },
+        {
+          "source": "@angular/material/select",
+          "specifiers": ["MatSelectModule"]
+        },
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["Store"]
+        },
+        {
+          "source": "@enums",
+          "specifiers": ["Platform"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["TIME_CONTROL_FILTERS", "ChessColor"]
+        },
+        {
+          "source": "@state",
+          "specifiers": ["UserActions", "selectTimeControls"]
+        },
+        {
+          "source": "@utils",
+          "specifiers": ["formatDate"]
+        }
+      ],
+      "exports": ["UserDataFormComponent"],
+      "totalLines": 112,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/enums/index.ts": {
+      "filePath": "src/app/enums/index.ts",
+      "contentHash": "87a5c5ea002df9cfc6680646dbe6c75f6ad9d3ad82568fd65ef83af9cbad53e3",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./platform.enum",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/enums/platform.enum.ts": {
+      "filePath": "src/app/enums/platform.enum.ts",
+      "contentHash": "19e9e84d715a8cb8d6d4d25bbc648030ef5519863767b59fd70858fef312e7b7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/achievement-result.model.ts": {
+      "filePath": "src/app/model/achievement-result.model.ts",
+      "contentHash": "b2237d0800695d10a59389b92aee424984fa4fdfd4e2d8c98fe83094e5def9d5",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@achievements",
+          "specifiers": ["AchievementMetadata"]
+        },
+        {
+          "source": "./game-trophy.model",
+          "specifiers": ["GameTrophy"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/category-result.model.ts": {
+      "filePath": "src/app/model/category-result.model.ts",
+      "contentHash": "1453302d41fb0a5f5842cec61ce605a9a9912ce2b6fb12a726b0c217c5e24d80",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@achievements",
+          "specifiers": ["AchievementMetadata"]
+        },
+        {
+          "source": "./achievement-result.model",
+          "specifiers": ["AchievementResult"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/chess-com.model.ts": {
+      "filePath": "src/app/model/chess-com.model.ts",
+      "contentHash": "2fcc03de5d476746d9ef7ef7e4dc80698ef5373f364b1682ac0127289365348b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 110,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/chess-site.model.ts": {
+      "filePath": "src/app/model/chess-site.model.ts",
+      "contentHash": "22b29141631248b626a9d663f552d2d55c68e6f632d4bd83706af320cab7f6e1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/constants.ts": {
+      "filePath": "src/app/model/constants.ts",
+      "contentHash": "7d0a3c64d4eb01db16bc83230c984ab150b99c64e327d26f0c8ce2ac634ca7c7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": ["BATCH_SIZE", "CIRC", "TIME_CONTROL_FILTERS", "INITIAL_TIME_CONTROLS"],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/fetch.model.ts": {
+      "filePath": "src/app/model/fetch.model.ts",
+      "contentHash": "4392718431a920523497cbda35ee269f136d556499107c36455deab514a82e0f",
+      "functions": [],
+      "classes": [
+        {
+          "name": "FetchError",
+          "methods": ["constructor"],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "NetworkError",
+          "methods": ["constructor"],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [],
+      "exports": ["FetchError", "NetworkError"],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/game-trophy.model.ts": {
+      "filePath": "src/app/model/game-trophy.model.ts",
+      "contentHash": "76fe5b78745016a6c994be58c1cba370f0c261a2cfbaad4478df81facda0e857",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/game.model.ts": {
+      "filePath": "src/app/model/game.model.ts",
+      "contentHash": "4f7250a6d8f4033d8f4eca4f593ee5796fc18ed3345d4142a57af173fd9aec84",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./chess-site.model",
+          "specifiers": ["ChessSite"]
+        },
+        {
+          "source": "./result.model",
+          "specifiers": ["Result"]
+        },
+        {
+          "source": "./time-control.model",
+          "specifiers": ["TimeControl"]
+        },
+        {
+          "source": "./title.model",
+          "specifiers": ["Title"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/index.ts": {
+      "filePath": "src/app/model/index.ts",
+      "contentHash": "696e0ebeb2f49ab86e2d7def51dbfd1359b4f06ba8ff788b81275e3673586361",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./chess-site.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./title.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./time-control.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./result.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./game.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./profile.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./tournament.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./lichess.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./chess-com.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./fetch.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./constants",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./game-trophy.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./achievement-result.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./category-result.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./user-data-state.model",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./opening-explorer.model",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/lichess.model.ts": {
+      "filePath": "src/app/model/lichess.model.ts",
+      "contentHash": "85c6028404a92d3ebd5c064bacded297331ba9e31f726787f8922d68f9ccd61d",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./chess-site.model",
+          "specifiers": ["ChessColor"]
+        },
+        {
+          "source": "./time-control.model",
+          "specifiers": ["LichessTimeControl"]
+        },
+        {
+          "source": "./title.model",
+          "specifiers": ["Title"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 216,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/opening-explorer.model.ts": {
+      "filePath": "src/app/model/opening-explorer.model.ts",
+      "contentHash": "ded7e4f532760d5a0b36697b38cea564b395c7537fe688ac8491a59f89a40b2b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": ["DEFAULT_BOOK_CONFIG", "RATING_OPTIONS", "SPEED_OPTIONS"],
+      "totalLines": 106,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/profile.model.ts": {
+      "filePath": "src/app/model/profile.model.ts",
+      "contentHash": "271bd8d0e1d3785e93c2e8b1ef4fc3b48f1b2f35ef9267d71fa3af67e85dc369",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./chess-site.model",
+          "specifiers": ["ChessSite"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/result.model.ts": {
+      "filePath": "src/app/model/result.model.ts",
+      "contentHash": "e1da84ffd29641866e588137c6721319e60cf406782e5d4d460eecb331a61627",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./chess-site.model",
+          "specifiers": ["ChessColor"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/time-control.model.ts": {
+      "filePath": "src/app/model/time-control.model.ts",
+      "contentHash": "4758decb9c6e40d518c14e715b4f6661b018bf57c25367861beea24c2afb62a9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/title.model.ts": {
+      "filePath": "src/app/model/title.model.ts",
+      "contentHash": "e732151b3b71e4897b92f31a811710ce3085bcba5caea9a163ac004fd42c9f1c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/tournament.model.ts": {
+      "filePath": "src/app/model/tournament.model.ts",
+      "contentHash": "e0b8ac00d6763d844b185125b419e53a2f6cc1261fd0be23914a64e8b8d5e5ca",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./chess-site.model",
+          "specifiers": ["ChessSite"]
+        },
+        {
+          "source": "./time-control.model",
+          "specifiers": ["TimeControl"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/model/user-data-state.model.ts": {
+      "filePath": "src/app/model/user-data-state.model.ts",
+      "contentHash": "3cb1c0eba0aaf20b467627d47336d3382959866805cee5594d4468360aaf785f",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@enums",
+          "specifiers": ["Platform"]
+        },
+        {
+          "source": "./chess-site.model",
+          "specifiers": ["ChessColor"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/pipes/camelCaseToTitle.pipe.ts": {
+      "filePath": "src/app/pipes/camelCaseToTitle.pipe.ts",
+      "contentHash": "c130008cd40eae88d9c13fb37b67f00f89e7037eeaca9740497af35a15b6ba38",
+      "functions": [],
+      "classes": [
+        {
+          "name": "CamelCaseToTitlePipe",
+          "methods": ["transform"],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Pipe"]
+        }
+      ],
+      "exports": ["CamelCaseToTitlePipe"],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/pipes/index.ts": {
+      "filePath": "src/app/pipes/index.ts",
+      "contentHash": "d2883deddf2db1bbb9981c9e675527bac0743d2ecdb875171c5bef5fa01868a8",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./camelCaseToTitle.pipe",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/route-reuse-strategy.ts": {
+      "filePath": "src/app/route-reuse-strategy.ts",
+      "contentHash": "09f98cac186e077ef278aaee3075529e13867eeffaf17d2cc5f1d4b073be03d2",
+      "functions": [
+        {
+          "name": "isRouteReactivatable",
+          "params": ["component"],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [
+        {
+          "name": "ChessRootRouteReuseStrategy",
+          "methods": ["shouldDetach", "store", "shouldAttach", "retrieve", "routeKey"],
+          "properties": ["handles"],
+          "exported": true,
+          "lineCount": 33
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Injectable"]
+        },
+        {
+          "source": "@angular/router",
+          "specifiers": ["ActivatedRouteSnapshot", "BaseRouteReuseStrategy", "DetachedRouteHandle"]
+        }
+      ],
+      "exports": ["isRouteReactivatable", "ChessRootRouteReuseStrategy"],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/seo-pages.ts": {
+      "filePath": "src/app/seo-pages.ts",
+      "contentHash": "7497fdf9c2b9c19e5a1d9948726297f294b1c26b7a875c9809cb28a2180b59b9",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./services/seo.service",
+          "specifiers": ["SeoData"]
+        }
+      ],
+      "exports": ["SEO_PAGES"],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/chess-com.service.ts": {
+      "filePath": "src/app/services/chess-com.service.ts",
+      "contentHash": "b6bd6ee09daa467e985a7a3410e894b9e21601bdcea58a92ff5f25a4f2cb089b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ChessComService",
+          "methods": [
+            "normalizeUsername",
+            "profile",
+            "archives",
+            "archive",
+            "playerGamesForMonth",
+            "playerGames",
+            "tournamentGames",
+            "game",
+            "botAccounts",
+            "titledPlayers",
+            "stats",
+            "tournament",
+            "formatTournament",
+            "getLinkToGame",
+            "formatGame",
+            "getResult",
+            "getTimeControl",
+            "swapColor",
+            "formatGamePlayer",
+            "formatProfile",
+            "sumValuesOfObject",
+            "getResultStringForColor"
+          ],
+          "properties": ["fetchService"],
+          "exported": true,
+          "lineCount": 409
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["inject", "Injectable"]
+        },
+        {
+          "source": "@mliebelt/pgn-parser",
+          "specifiers": ["parseGame"]
+        },
+        {
+          "source": "@model",
+          "specifiers": [
+            "ChessComArchive",
+            "ChessComArchives",
+            "ChesscomGameParameters",
+            "Profile",
+            "Title",
+            "TitledPlayers",
+            "Tournament",
+            "ChesscomStats",
+            "GameCallback",
+            "Game",
+            "ChessColor",
+            "TimeControl",
+            "Result",
+            "GamePlayer",
+            "ChessComGame",
+            "ChessComTournament",
+            "ChessComPlayer"
+          ]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["ChessFetchService"]
+        }
+      ],
+      "exports": ["ChessComService"],
+      "totalLines": 437,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/chess-fetch.service.ts": {
+      "filePath": "src/app/services/chess-fetch.service.ts",
+      "contentHash": "e32e0957c28ac242f7c9ac3ffe9f96df7ad7258dd92a8cc0689419bcfee3cc7e",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ChessFetchService",
+          "methods": [
+            "addLichessOauthToken",
+            "resetOauthToken",
+            "cancelFetch",
+            "fetchFromEndpoint",
+            "checkForServerError",
+            "buildHeaders",
+            "fetchStream",
+            "createJsonResponse"
+          ],
+          "properties": ["http", "lichessOauthToken", "abortController"],
+          "exported": true,
+          "lineCount": 110
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/common/http",
+          "specifiers": ["HttpClient", "HttpErrorResponse"]
+        },
+        {
+          "source": "@angular/core",
+          "specifiers": ["Injectable", "inject"]
+        },
+        {
+          "source": "rxjs",
+          "specifiers": ["catchError", "firstValueFrom", "retry"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["FetchOptions", "FetchError", "NetworkError"]
+        }
+      ],
+      "exports": ["ChessFetchService"],
+      "totalLines": 128,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/game-checker.service.ts": {
+      "filePath": "src/app/services/game-checker.service.ts",
+      "contentHash": "25d03722c9f4ab5141f39b1136d64efb902cff82cc54f77ad0c65e0f6d4078c1",
+      "functions": [],
+      "classes": [
+        {
+          "name": "GameCheckerService",
+          "methods": ["checkGame", "mergeResults"],
+          "properties": [],
+          "exported": true,
+          "lineCount": 200
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Injectable"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "@achievements",
+          "specifiers": ["TrophyCheckResult"]
+        },
+        {
+          "source": "@achievements",
+          "specifiers": [
+            "avoidTheFlagCheckmate",
+            "checkmateWithTenthSecondLeft",
+            "blockCheckWithCheckmate",
+            "castleFork",
+            "checkmateAtMoveNumber",
+            "consecutiveCapturesSameSquare",
+            "doubleCheckCheckmate",
+            "noCapturesBeforeMoveNumber",
+            "lefongTrap",
+            "monaLisaCheckmate",
+            "pawnStormOpening",
+            "rosenTrap",
+            "royalFamilyFork",
+            "smotheredMate",
+            "smotheredPorkMate",
+            "ohNoMyQueen"
+          ]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["Game"]
+        },
+        {
+          "source": "../achievements/dirty-wins",
+          "specifiers": ["* as dirtyWins"]
+        },
+        {
+          "source": "../achievements/game-checks",
+          "specifiers": ["* as gameChecks"]
+        },
+        {
+          "source": "../achievements/move-checks",
+          "specifiers": ["* as moveChecks"]
+        },
+        {
+          "source": "../achievements/piece-structures",
+          "specifiers": ["* as pieceStructures"]
+        }
+      ],
+      "exports": ["GameCheckerService"],
+      "totalLines": 233,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/index.ts": {
+      "filePath": "src/app/services/index.ts",
+      "contentHash": "96297d4e65fcd03f80b1f4652fcce04374e6fc1501e8599e770aa87b30d5de15",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./chess-com.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./lichess.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./lichess-auth.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./stockfish-analysis.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./seo.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./chess-fetch.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./stockfish-analysis.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./seo.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./opening-graph.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./opening-book.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./opening-manager.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./game-checker.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./local-storage.service",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./sound.service",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/lichess-auth.service.ts": {
+      "filePath": "src/app/services/lichess-auth.service.ts",
+      "contentHash": "1c945bc8a1c8017700862301bd9d58ece81168b3ad312afd6798d908328287ef",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LichessAuthService",
+          "methods": ["isLoggedIn", "getUsername", "init", "login", "logout", "fetchUsername"],
+          "properties": ["router", "fetchService", "http", "isBrowser", "oauth"],
+          "exported": true,
+          "lineCount": 104
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/common",
+          "specifiers": ["isPlatformBrowser"]
+        },
+        {
+          "source": "@angular/common/http",
+          "specifiers": ["HttpClient"]
+        },
+        {
+          "source": "@angular/core",
+          "specifiers": ["Injectable", "inject", "PLATFORM_ID"]
+        },
+        {
+          "source": "@angular/router",
+          "specifiers": ["Router"]
+        },
+        {
+          "source": "@bity/oauth2-auth-code-pkce",
+          "specifiers": ["ErrorAccessDenied", "OAuth2AuthCodePKCE"]
+        },
+        {
+          "source": "@sentry/angular",
+          "specifiers": ["captureException"]
+        },
+        {
+          "source": "rxjs",
+          "specifiers": ["firstValueFrom"]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["ChessFetchService"]
+        }
+      ],
+      "exports": ["LichessAuthService"],
+      "totalLines": 124,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/lichess.service.ts": {
+      "filePath": "src/app/services/lichess.service.ts",
+      "contentHash": "36a35d595eed4af3cabbb4ff2cc0a4e6943cfc712e1ab6f173761a4e78739f22",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LichessService",
+          "methods": [
+            "qs",
+            "profile",
+            "arena",
+            "swiss",
+            "tournament",
+            "playerGames",
+            "arenaGames",
+            "swissGames",
+            "games",
+            "teamMembers",
+            "game",
+            "formatTournament",
+            "formatGame",
+            "getResult",
+            "getTimeControl",
+            "formatProfile",
+            "getResultStringForColor"
+          ],
+          "properties": ["fetchService"],
+          "exported": true,
+          "lineCount": 343
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["inject", "Injectable"]
+        },
+        {
+          "source": "@mliebelt/pgn-parser",
+          "specifiers": ["parseGame"]
+        },
+        {
+          "source": "@sentry/angular",
+          "specifiers": ["captureException"]
+        },
+        {
+          "source": "@model",
+          "specifiers": [
+            "Game",
+            "GameCallback",
+            "LichessGameParameters",
+            "Profile",
+            "Tournament",
+            "LichessGame",
+            "LichessArena",
+            "LichessSwiss",
+            "LichessPlayer",
+            "ChessColor",
+            "TimeControl",
+            "Result",
+            "NetworkError"
+          ]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["ChessFetchService"]
+        }
+      ],
+      "exports": ["LichessService"],
+      "totalLines": 368,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/local-storage.service.ts": {
+      "filePath": "src/app/services/local-storage.service.ts",
+      "contentHash": "0f277ede6227a8fa2407d67a89002232119f1991c6dabfcbdcfa333b66ec7e65",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LocalStorageService",
+          "methods": ["getStorage", "getItem", "setItem", "removeItem", "has", "clear"],
+          "properties": ["isBrowser"],
+          "exported": true,
+          "lineCount": 42
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/common",
+          "specifiers": ["isPlatformBrowser"]
+        },
+        {
+          "source": "@angular/core",
+          "specifiers": ["Injectable", "inject", "PLATFORM_ID"]
+        }
+      ],
+      "exports": ["LocalStorageService"],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/opening-book.service.ts": {
+      "filePath": "src/app/services/opening-book.service.ts",
+      "contentHash": "99a1036a2652ca81ccbef800a035cc004ec303c239fadfb3ca56ebb51c0e12eb",
+      "functions": [],
+      "classes": [
+        {
+          "name": "OpeningBookService",
+          "methods": ["updateConfig", "fetchBookMoves", "clearCache"],
+          "properties": ["fetchService", "cache", "lastOpeningName", "config"],
+          "exported": true,
+          "lineCount": 75
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["inject", "Injectable", "signal"]
+        },
+        {
+          "source": "@sentry/angular",
+          "specifiers": ["captureException"]
+        },
+        {
+          "source": "@model/opening-explorer.model",
+          "specifiers": ["BookApiResponse", "BookMovesData", "MoveStats", "OpeningBookConfig"]
+        },
+        {
+          "source": "@model/opening-explorer.model",
+          "specifiers": ["DEFAULT_BOOK_CONFIG"]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["ChessFetchService"]
+        }
+      ],
+      "exports": ["OpeningBookService"],
+      "totalLines": 89,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/opening-graph.service.ts": {
+      "filePath": "src/app/services/opening-graph.service.ts",
+      "contentHash": "a4af838c224b3100bcb01e87a9729fa73df5ee638c17283f880929e6b6e9145c",
+      "functions": [
+        {
+          "name": "simplifiedFen",
+          "params": ["fen"],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "emptyStats",
+          "params": [],
+          "returnType": "MoveStats",
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [
+        {
+          "name": "OpeningGraphService",
+          "methods": [
+            "clear",
+            "clearBookNodes",
+            "addGame",
+            "addGameResultOnFen",
+            "addStatsToRoot",
+            "addMoveForFen",
+            "mergeStats",
+            "getDetailsForFen",
+            "movesForFen",
+            "gameResultsForFen",
+            "levelFor",
+            "getNode",
+            "getBookNode",
+            "addBookNode"
+          ],
+          "properties": ["nodes", "bookCache", "pgnStats", "playerColor", "hasMoves"],
+          "exported": true,
+          "lineCount": 199
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Injectable"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["Game"]
+        },
+        {
+          "source": "@model/opening-explorer.model",
+          "specifiers": ["MoveStats", "PgnStats", "ExplorerMove"]
+        }
+      ],
+      "exports": ["OpeningGraphService"],
+      "totalLines": 232,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/opening-manager.service.ts": {
+      "filePath": "src/app/services/opening-manager.service.ts",
+      "contentHash": "00c824576eb013f26b06bb01b1498e204c21740bfc715fea7abecd7578989ad8",
+      "functions": [],
+      "classes": [
+        {
+          "name": "OpeningManagerService",
+          "methods": [
+            "constructor",
+            "reset",
+            "fen",
+            "currentMove",
+            "canGoForward",
+            "canGoBack",
+            "moveForward",
+            "moveBack",
+            "moveTo",
+            "moveToNode",
+            "addPly",
+            "removeNode",
+            "promoteNode",
+            "children"
+          ],
+          "properties": [
+            "$nodes",
+            "$currentId",
+            "nextId",
+            "nodes",
+            "currentId",
+            "currentNode",
+            "currentIndex",
+            "continuations",
+            "line"
+          ],
+          "exported": true,
+          "lineCount": 132
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Injectable", "computed", "signal"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "@model/opening-explorer.model",
+          "specifiers": ["NavigatorNode", "NavigatorPly"]
+        }
+      ],
+      "exports": ["OpeningManagerService"],
+      "totalLines": 139,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/seo.service.ts": {
+      "filePath": "src/app/services/seo.service.ts",
+      "contentHash": "ef6810330e9e822a8aaa1e5df5bbe2996ec77fe33d122788fcbe0d322d45f8db",
+      "functions": [],
+      "classes": [
+        {
+          "name": "SeoService",
+          "methods": ["setSeo", "setCanonical"],
+          "properties": ["title", "meta", "document", "siteName", "defaultImage"],
+          "exported": true,
+          "lineCount": 46
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["DOCUMENT", "inject", "Injectable"]
+        },
+        {
+          "source": "@angular/platform-browser",
+          "specifiers": ["Meta", "Title"]
+        }
+      ],
+      "exports": ["SeoService"],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/sound.service.ts": {
+      "filePath": "src/app/services/sound.service.ts",
+      "contentHash": "351a8637c803907ee420594723c2cf59d584641d3ee42d02d7e83c4a1ca0f287",
+      "functions": [
+        {
+          "name": "effectForSan",
+          "params": ["san"],
+          "returnType": "SoundEffect",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "SoundService",
+          "methods": ["toggle", "playForSan", "play", "getAudio"],
+          "properties": ["localStorage", "audioCache", "$enabled", "enabled"],
+          "exported": true,
+          "lineCount": 42
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Injectable", "inject", "signal"]
+        },
+        {
+          "source": "@sentry/angular",
+          "specifiers": ["captureException"]
+        },
+        {
+          "source": "@services/local-storage.service",
+          "specifiers": ["LocalStorageService"]
+        }
+      ],
+      "exports": ["SoundService"],
+      "totalLines": 65,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/services/stockfish-analysis.service.ts": {
+      "filePath": "src/app/services/stockfish-analysis.service.ts",
+      "contentHash": "3edcdeed6a86164f0d0c5b0727a7ac24188f7a027960bae380f3976b60500185",
+      "functions": [
+        {
+          "name": "emptyResult",
+          "params": [],
+          "returnType": "AnalysisResult",
+          "exported": false,
+          "lineCount": 6
+        }
+      ],
+      "classes": [
+        {
+          "name": "StockfishAnalysisService",
+          "methods": [
+            "constructor",
+            "enable",
+            "disable",
+            "toggle",
+            "setDepth",
+            "setSearchMode",
+            "setSearchTime",
+            "setMultiPV",
+            "stopAnalysis",
+            "analyzePosition",
+            "restart",
+            "clamp",
+            "toAnalysisLine"
+          ],
+          "properties": [
+            "destroyRef",
+            "$enabled",
+            "$ready",
+            "$isAnalyzing",
+            "$result",
+            "$lines",
+            "$engineName",
+            "$error",
+            "$depth",
+            "$searchMode",
+            "$searchTime",
+            "$multiPV",
+            "engine",
+            "analyzedFen"
+          ],
+          "exported": true,
+          "lineCount": 158
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["Injectable", "signal", "DestroyRef", "inject", "untracked"]
+        },
+        {
+          "source": "@sentry/angular",
+          "specifiers": ["captureException"]
+        },
+        {
+          "source": "chess.js",
+          "specifiers": ["Chess"]
+        },
+        {
+          "source": "../utils/uci-engine",
+          "specifiers": ["UciEngine", "EngineVariation"]
+        }
+      ],
+      "exports": ["StockfishAnalysisService"],
+      "totalLines": 184,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/actions/explorer.actions.ts": {
+      "filePath": "src/app/state/actions/explorer.actions.ts",
+      "contentHash": "12a78c29b08ca914e67d2b2bac8915a9c2fa6de87012a5ee2011982298ca4ba4",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["createActionGroup", "emptyProps", "props"]
+        },
+        {
+          "source": "@model/opening-explorer.model",
+          "specifiers": ["BookMovesData"]
+        }
+      ],
+      "exports": ["ExplorerActions"],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/actions/index.ts": {
+      "filePath": "src/app/state/actions/index.ts",
+      "contentHash": "f31c65bc79042930ccb3790874183947c543f4fec86fbbc624632867a9223f15",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./user-data.actions",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./explorer.actions",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/actions/user-data.actions.ts": {
+      "filePath": "src/app/state/actions/user-data.actions.ts",
+      "contentHash": "d73963bd4e67b048efd7fea3bc2d27a86b903bb14c376d027a60bd33aafd0700",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["createActionGroup", "props"]
+        },
+        {
+          "source": "@enums",
+          "specifiers": ["Platform"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["ChessColor"]
+        }
+      ],
+      "exports": ["UserActions"],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/effects/explorer.effects.ts": {
+      "filePath": "src/app/state/effects/explorer.effects.ts",
+      "contentHash": "83da32ba9feaad4225473c4556ae570023ef32353c2de4372aa239d255e09915",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ExplorerEffects",
+          "methods": [],
+          "properties": ["actions$", "bookService", "lichessAuthService", "fetchBook$"],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["inject", "Injectable"]
+        },
+        {
+          "source": "@ngrx/effects",
+          "specifiers": ["Actions", "createEffect", "ofType"]
+        },
+        {
+          "source": "@state/actions/explorer.actions",
+          "specifiers": ["ExplorerActions"]
+        },
+        {
+          "source": "rxjs",
+          "specifiers": ["from", "of"]
+        },
+        {
+          "source": "rxjs/operators",
+          "specifiers": ["map", "switchMap", "catchError"]
+        },
+        {
+          "source": "@services",
+          "specifiers": ["OpeningBookService", "LichessAuthService"]
+        }
+      ],
+      "exports": ["ExplorerEffects"],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/effects/index.ts": {
+      "filePath": "src/app/state/effects/index.ts",
+      "contentHash": "f5d227682e15017df8fd3e5c16e5a00e4b78db1d4cfa58c5e1691a3bc0b8ee39",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./explorer.effects",
+          "specifiers": ["ExplorerEffects"]
+        }
+      ],
+      "exports": ["ExplorerEffects"],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/index.ts": {
+      "filePath": "src/app/state/index.ts",
+      "contentHash": "22658bba6f802ad6e2fd5bf182e2fc6bbf113761a371fcd1fd2a9543c852d715",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./actions",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./effects",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./reducers",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./selectors",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/reducers/explorer.reducer.ts": {
+      "filePath": "src/app/state/reducers/explorer.reducer.ts",
+      "contentHash": "50a04da5d6d61eb5cf0a15bb187710d08824443be16750ecf6ff6865d04cb5b9",
+      "functions": [
+        {
+          "name": "explorerReducer.arguments[1].arguments[1]",
+          "params": ["state"],
+          "returnType": "ExplorerState",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "explorerReducer.arguments[2].arguments[1]",
+          "params": ["state", "{ bookMoves }"],
+          "returnType": "ExplorerState",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "explorerReducer.arguments[3].arguments[1]",
+          "params": ["state"],
+          "returnType": "ExplorerState",
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["createReducer", "on"]
+        },
+        {
+          "source": "@state/actions/explorer.actions",
+          "specifiers": ["ExplorerActions"]
+        },
+        {
+          "source": "@model/opening-explorer.model",
+          "specifiers": ["BookMovesData"]
+        }
+      ],
+      "exports": ["EXPLORER_FEATURE_KEY", "initialExplorerState", "explorerReducer"],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/reducers/index.ts": {
+      "filePath": "src/app/state/reducers/index.ts",
+      "contentHash": "cc5bebb9980ca93b45ecfdaabd1457e77a5d7eb425a67cff00566ef01ea8769b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./user-data.reducer",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./explorer.reducer",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/reducers/user-data.reducer.ts": {
+      "filePath": "src/app/state/reducers/user-data.reducer.ts",
+      "contentHash": "d589071b5ff7d52fa1f9ca0229ddaa595d139cabe22b7db3fec377231dee26cd",
+      "functions": [
+        {
+          "name": "userDataReducer.arguments[1].arguments[1]",
+          "params": ["state", "{ platform }"],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "userDataReducer.arguments[2].arguments[1]",
+          "params": ["state", "{ playerColor }"],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "userDataReducer.arguments[3].arguments[1]",
+          "params": ["state", "{ fromDate }"],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "userDataReducer.arguments[4].arguments[1]",
+          "params": ["state", "{ toDate }"],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "userDataReducer.arguments[5].arguments[1]",
+          "params": ["state", "{ timeControls }"],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["createReducer", "on"]
+        },
+        {
+          "source": "@enums",
+          "specifiers": ["Platform"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["UserDataState", "INITIAL_TIME_CONTROLS"]
+        },
+        {
+          "source": "@state/actions",
+          "specifiers": ["UserActions"]
+        }
+      ],
+      "exports": ["initialUserDataState", "userDataReducer"],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/selectors/explorer.selectors.ts": {
+      "filePath": "src/app/state/selectors/explorer.selectors.ts",
+      "contentHash": "2ad9ab11bf8d2c083c1222833f4cfb79e99ca1d43a254d0948fb1e2a7c35d6bb",
+      "functions": [
+        {
+          "name": "selectBookMoves.arguments[1]",
+          "params": ["state"],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["createFeatureSelector", "createSelector"]
+        },
+        {
+          "source": "@state/reducers/explorer.reducer",
+          "specifiers": ["EXPLORER_FEATURE_KEY", "ExplorerState"]
+        }
+      ],
+      "exports": ["selectExplorerState", "selectBookMoves"],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/selectors/index.ts": {
+      "filePath": "src/app/state/selectors/index.ts",
+      "contentHash": "3e8685d650958591faa5a94a9911015d640ef0a154a5259974bc429c5de8f9a2",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./user-data.selectors",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./explorer.selectors",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/state/selectors/user-data.selectors.ts": {
+      "filePath": "src/app/state/selectors/user-data.selectors.ts",
+      "contentHash": "a19f27c0acd62ce26baf76f6b7f2fe1294ef71ab567ce2e2273754a2d6a6989c",
+      "functions": [
+        {
+          "name": "selectPlatform.arguments[1]",
+          "params": ["state"],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "selectPlayerColor.arguments[1]",
+          "params": ["state"],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "selectFromDate.arguments[1]",
+          "params": ["state"],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "selectToDate.arguments[1]",
+          "params": ["state"],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "selectTimeControls.arguments[1]",
+          "params": ["state"],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@ngrx/store",
+          "specifiers": ["createFeatureSelector", "createSelector"]
+        },
+        {
+          "source": "@model",
+          "specifiers": ["UserDataState"]
+        }
+      ],
+      "exports": [
+        "USER_DATA_FEATURE_KEY",
+        "selectUserDataState",
+        "selectPlatform",
+        "selectPlayerColor",
+        "selectFromDate",
+        "selectToDate",
+        "selectTimeControls"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/utils/calculate-material-imbalance.util.ts": {
+      "filePath": "src/app/utils/calculate-material-imbalance.util.ts",
+      "contentHash": "2e82c038c4097cd6d44e840ddfe8f57c6feba2afb6437bee82e02ce2f9018438",
+      "functions": [
+        {
+          "name": "calculateMaterialImbalance",
+          "params": ["position"],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": ["calculateMaterialImbalance"],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/utils/fen-to-position.utils.ts": {
+      "filePath": "src/app/utils/fen-to-position.utils.ts",
+      "contentHash": "049f7d2d9ce53c2881ff52e823605c572c886663f9929ec0ffe1db287cc3909a",
+      "functions": [
+        {
+          "name": "fenToPosition",
+          "params": ["fen"],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "positionToFiles",
+          "params": ["position"],
+          "returnType": "string[]",
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": ["fenToPosition", "positionToFiles"],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/utils/format-date.util.ts": {
+      "filePath": "src/app/utils/format-date.util.ts",
+      "contentHash": "a19523586f813520ebd418688ba0a79b1f198dd28ce30a12f50c7c79894b71f6",
+      "functions": [
+        {
+          "name": "formatDate",
+          "params": ["date"],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": ["formatDate"],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/utils/index.ts": {
+      "filePath": "src/app/utils/index.ts",
+      "contentHash": "291b2c6262658ce02688370aa76fc7d0b18d4ac3ebc8d0f9e2ba24e0017379d4",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./calculate-material-imbalance.util",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./fen-to-position.utils",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./knight-moves.util",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./neighboring-squares.util",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./pawn-captures.util",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./time-control.util",
+          "specifiers": ["*"]
+        },
+        {
+          "source": "./format-date.util",
+          "specifiers": ["*"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/utils/knight-moves.util.ts": {
+      "filePath": "src/app/utils/knight-moves.util.ts",
+      "contentHash": "bce1d635a0db4ba722e22b2e8351b3c2812a2a0a72d0b5c0aa9f6471743b282c",
+      "functions": [
+        {
+          "name": "knightMoves",
+          "params": ["square"],
+          "returnType": "Square[]",
+          "exported": true,
+          "lineCount": 33
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "chess.js",
+          "specifiers": ["Square"]
+        }
+      ],
+      "exports": ["knightMoves"],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/utils/neighboring-squares.util.ts": {
+      "filePath": "src/app/utils/neighboring-squares.util.ts",
+      "contentHash": "7e15979a32c7f79621e78435c0e14d55a54d064945f5be4d936f662dcd5b759f",
+      "functions": [
+        {
+          "name": "neighboringSquares",
+          "params": ["square"],
+          "returnType": "Square[]",
+          "exported": true,
+          "lineCount": 33
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "chess.js",
+          "specifiers": ["Square"]
+        }
+      ],
+      "exports": ["neighboringSquares"],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/utils/pawn-captures.util.ts": {
+      "filePath": "src/app/utils/pawn-captures.util.ts",
+      "contentHash": "89c5a37b565def8f7a21a2ff5cb84719b645caf7a23ea15a1c9c38e897dcd003",
+      "functions": [
+        {
+          "name": "pawnCaptures",
+          "params": ["colorToMove", "squareToAttack"],
+          "returnType": "Square[]",
+          "exported": true,
+          "lineCount": 36
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "chess.js",
+          "specifiers": ["Color", "Square"]
+        }
+      ],
+      "exports": ["pawnCaptures"],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/utils/time-control.util.ts": {
+      "filePath": "src/app/utils/time-control.util.ts",
+      "contentHash": "987e1243040a3a214eac25470881fc44f0e4c1e04f92adbbc013edbbf1232146",
+      "functions": [
+        {
+          "name": "mapGameToTimeControlKey",
+          "params": ["tc"],
+          "returnType": "string | null",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "timeControlsToPerfType",
+          "params": ["timeControls"],
+          "returnType": "string | undefined",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@model",
+          "specifiers": ["TimeControl", "TIME_CONTROL_FILTERS"]
+        }
+      ],
+      "exports": ["mapGameToTimeControlKey", "timeControlsToPerfType"],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/utils/uci-engine.ts": {
+      "filePath": "src/app/utils/uci-engine.ts",
+      "contentHash": "9808ec9b8de3ed59302cc0fd5d90aba132b3eccf71909309260cf51461bc7a92",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UciEngine",
+          "methods": [
+            "constructor",
+            "analyze",
+            "stop",
+            "dispose",
+            "fail",
+            "startPending",
+            "handleLine"
+          ],
+          "properties": [
+            "ready",
+            "disposed",
+            "searching",
+            "pending",
+            "active",
+            "lines",
+            "startupTimer"
+          ],
+          "exported": true,
+          "lineCount": 139
+        }
+      ],
+      "imports": [],
+      "exports": ["UciEngine"],
+      "totalLines": 161,
+      "hasStructuralAnalysis": true
+    },
+    "src/main.server.ts": {
+      "filePath": "src/main.server.ts",
+      "contentHash": "55438ee717f84dbaa4a48440ac2ad2f62c7fce4095e62fde2df18c0fffcf8394",
+      "functions": [
+        {
+          "name": "bootstrap",
+          "params": ["context"],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@angular/platform-browser",
+          "specifiers": ["BootstrapContext", "bootstrapApplication"]
+        },
+        {
+          "source": "./app/app.component",
+          "specifiers": ["ChessRoot"]
+        },
+        {
+          "source": "./app/app.config.server",
+          "specifiers": ["config"]
+        }
+      ],
+      "exports": ["default"],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "src/main.ts": {
+      "filePath": "src/main.ts",
+      "contentHash": "f09c6d5aa6807ef314f64a7582ecf58b022f17edf9ccf3051d10cb2ef2a814fb",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@angular/core",
+          "specifiers": ["isDevMode"]
+        },
+        {
+          "source": "@angular/platform-browser",
+          "specifiers": ["bootstrapApplication"]
+        },
+        {
+          "source": "@sentry/angular",
+          "specifiers": ["* as Sentry"]
+        },
+        {
+          "source": "../package.json",
+          "specifiers": ["version"]
+        },
+        {
+          "source": "./app/app.component",
+          "specifiers": ["ChessRoot"]
+        },
+        {
+          "source": "./app/app.config",
+          "specifiers": ["appConfig"]
+        }
+      ],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "worker.ts": {
+      "filePath": "worker.ts",
+      "contentHash": "fa795c11b4ba777d561ea304a6e326190269e9e534093fd7f155b581100f4a1a",
+      "functions": [
+        {
+          "name": "default.fetch",
+          "params": ["request", "env"],
+          "returnType": "Promise<Response>",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": ["default"],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

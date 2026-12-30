@@ -1,0 +1,167 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/services/chess-com.service.ts",
+      "summary": "Implements a Chess.com API client that fetches player profiles, archives, games, tournaments, and titled-player data and maps responses into the app's shared game and profile models.",
+      "tags": ["service", "api-client", "chess-com", "data-mapping"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/services/chess-com.service.ts:ChessComService",
+      "summary": "Angular service that wraps Chess.com endpoints and normalizes usernames, games, tournaments, ratings, and results for downstream consumers.",
+      "tags": ["service", "chess-com", "normalization", "http"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/services/chess-fetch.service.ts",
+      "summary": "Provides a shared HTTP fetch layer for chess platform APIs with retry handling, auth header injection, NDJSON streaming support, and normalized error conversion.",
+      "tags": ["service", "http-client", "error-handling", "streaming"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/services/chess-fetch.service.ts:ChessFetchService",
+      "summary": "Central Angular HTTP service used by chess integrations to perform JSON or streamed requests, attach Lichess OAuth tokens, and translate HTTP failures into app errors.",
+      "tags": ["service", "http", "retry", "oauth"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/services/index.ts",
+      "summary": "Barrel file that re-exports application services to provide a single import surface for the services module.",
+      "tags": ["barrel", "exports", "service-index"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/services/lichess-auth.service.ts",
+      "summary": "Handles Lichess OAuth PKCE login, token persistence, account lookup, and logout flow for browser sessions.",
+      "tags": ["service", "authentication", "oauth", "lichess"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/services/lichess-auth.service.ts:LichessAuthService",
+      "summary": "Angular service coordinating Lichess sign-in state, token storage, username retrieval, and navigation/cleanup around OAuth redirects.",
+      "tags": ["auth", "lichess", "oauth-pkce", "session"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/services/lichess.service.ts",
+      "summary": "Implements a Lichess API client for profiles, tournaments, streamed game imports, team members, and conversion of Lichess payloads into shared app models.",
+      "tags": ["service", "api-client", "lichess", "ndjson"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/services/lichess.service.ts:LichessService",
+      "summary": "Angular service that queries Lichess endpoints, reads NDJSON streams, and formats game, tournament, and profile data for the application.",
+      "tags": ["service", "lichess", "streaming", "data-mapping"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/services/local-storage.service.ts",
+      "summary": "Provides a small SSR-safe wrapper around browser local and session storage with JSON serialization helpers.",
+      "tags": ["service", "storage", "ssr-safe", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/services/local-storage.service.ts:LocalStorageService",
+      "summary": "Angular service that guards storage access for browser-only execution and exposes typed get/set/remove operations for local and session storage.",
+      "tags": ["storage", "browser-api", "wrapper", "ssr"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/services/opening-book.service.ts",
+      "summary": "Fetches opening explorer book moves from Lichess, caches results by FEN, and transforms API responses into explorer move statistics.",
+      "tags": ["service", "opening-book", "cache", "lichess-api"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/services/opening-book.service.ts:OpeningBookService",
+      "summary": "Angular service managing opening-book configuration, request caching, and normalization of Lichess explorer move data for the opening explorer UI.",
+      "tags": ["opening-explorer", "service", "cache", "api-client"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/services/opening-graph.service.ts",
+      "summary": "Builds an in-memory opening graph from imported games, tracking move frequencies, aggregated results, and per-FEN explorer statistics.",
+      "tags": ["service", "opening-graph", "chess-analysis", "state"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/services/opening-graph.service.ts:OpeningGraphService",
+      "summary": "Angular service that accumulates game-derived opening nodes, merges win/draw statistics, and answers explorer queries for positions and moves.",
+      "tags": ["opening-explorer", "graph", "statistics", "chess-js"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/services/opening-graph.service.ts:simplifiedFen",
+      "summary": "Reduces a FEN string to the board, side-to-move, and castling components used as the graph's position key.",
+      "tags": ["fen", "normalization", "helper"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/services/opening-graph.service.ts:emptyStats",
+      "summary": "Creates a zeroed MoveStats object used as the default aggregate record for unseen positions.",
+      "tags": ["statistics", "factory", "helper"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/services/opening-manager.service.ts",
+      "summary": "Manages the current opening-navigation line as signal-based state, supporting move traversal, branching, node deletion, and promotion.",
+      "tags": ["service", "opening-navigation", "signals", "state-management"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/services/opening-manager.service.ts:OpeningManagerService",
+      "summary": "Angular signal service that maintains the opening move tree, current position, and operations for moving through or editing the selected line.",
+      "tags": ["signals", "opening-explorer", "navigation", "tree"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/services/sound.service.ts",
+      "summary": "Plays chess move sound effects based on SAN notation while respecting user-enabled settings stored in local storage.",
+      "tags": ["service", "audio", "ui-feedback", "settings"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/services/sound.service.ts:SoundService",
+      "summary": "Angular service that caches audio elements, toggles sound preference persistence, and selects move, capture, or check effects for played moves.",
+      "tags": ["audio", "signals", "preferences", "chess-ui"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/services/sound.service.ts:effectForSan",
+      "summary": "Maps a SAN move string to the appropriate sound effect category for check, capture, or regular moves.",
+      "tags": ["audio", "san", "helper"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/services/stockfish-analysis.service.ts",
+      "summary": "Coordinates a Stockfish Web Worker through the UCI engine wrapper to analyze positions and expose analysis state as Angular signals.",
+      "tags": ["service", "stockfish", "analysis", "signals"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/services/stockfish-analysis.service.ts:StockfishAnalysisService",
+      "summary": "Angular service that manages engine lifecycle, search settings, and reactive analysis results for on-demand Stockfish position evaluation.",
+      "tags": ["engine", "analysis", "web-worker", "signals"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/services/stockfish-analysis.service.ts:emptyResult",
+      "summary": "Returns the default empty analysis result used when no engine evaluation is available.",
+      "tags": ["analysis", "factory", "helper"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/utils/uci-engine.ts",
+      "summary": "Wraps a UCI chess engine Web Worker with message parsing, search lifecycle management, and callback-based delivery of readiness and analysis lines.",
+      "tags": ["utility", "uci", "web-worker", "chess-engine"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/utils/uci-engine.ts:UciEngine",
+      "summary": "Low-level engine adapter that sends UCI commands, tracks pending/active searches, parses info lines, and reports engine state and errors to callers.",
+      "tags": ["uci", "engine-adapter", "parser", "worker"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": []
+}

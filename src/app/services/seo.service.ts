@@ -16,7 +16,7 @@ export class SeoService {
   private defaultImage = 'https://chessroot.org/social-preview.png';
 
   public setSeo(data: SeoData, path: string): void {
-    const fullTitle = `${data.title} — ${this.siteName}`;
+    const fullTitle = `${data.title} | ${this.siteName}`;
     const url = `https://chessroot.org${path.split(/[?#]/)[0] || '/'}`;
     const image = data.image || this.defaultImage;
 
@@ -29,7 +29,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:image', content: image });
     this.meta.updateTag({
       property: 'og:image:alt',
-      content: 'ChessRoot — chess opening explorer and game analysis',
+      content: 'ChessRoot chess opening explorer and game analysis',
     });
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:type', content: 'website' });

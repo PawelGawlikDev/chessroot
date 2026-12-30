@@ -1,0 +1,131 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/app.component.ts",
+      "summary": "Root Angular component that hosts application navigation and shared UI, manages theme persistence, opens global dialogs, and controls header visibility from scroll intent.",
+      "tags": ["component", "application-shell", "theme", "navigation"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/app.component.ts:ChessRoot",
+      "summary": "Root component coordinating application-wide services, theme state, dialog actions, route reactivation, and accessible scroll-driven header behavior.",
+      "tags": ["component", "application-shell", "state-management"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/app.config.server.ts",
+      "summary": "Server-side Angular application configuration providing routing, HTTP, hydration event replay, and SSR route rendering.",
+      "tags": ["configuration", "angular-ssr", "server-rendering"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/app.config.ts",
+      "summary": "Browser application provider configuration wiring routing, NgRx state and effects, authentication initialization, hydration, date handling, route reuse, and Sentry error handling.",
+      "tags": ["configuration", "angular", "state-management", "monitoring"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/app.routes.server.ts",
+      "summary": "Defines the server rendering policy to prerender every route through a wildcard server route.",
+      "tags": ["routing", "angular-ssr", "prerendering"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/app.routes.ts",
+      "summary": "Maps the landing, achievements, tools, and explorer paths to their Angular components and redirects unmatched paths to the landing page.",
+      "tags": ["routing", "navigation", "application"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts",
+      "summary": "Standalone dialog component presenting acknowledgements and links to the chess APIs, libraries, and related services used by ChessRoot.",
+      "tags": ["component", "dialog", "acknowledgements"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts:AcknowledgementsDialogComponent",
+      "summary": "Provides a fixed list of named project and library acknowledgements for the acknowledgements dialog template.",
+      "tags": ["component", "dialog", "data-model"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/dialogs/contact-dialog/contact-dialog.component.ts",
+      "summary": "Standalone contact dialog exposing the project's chess-platform, Reddit, and GitHub profiles for display in its template.",
+      "tags": ["component", "dialog", "contact"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/components/dialogs/contact-dialog/contact-dialog.component.ts:ContactDialogComponent",
+      "summary": "Supplies platform names, usernames, profile URLs, and icon identifiers for the contact dialog.",
+      "tags": ["component", "dialog", "contact"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/kofi-banner/kofi-banner.component.ts",
+      "summary": "Displays a dismissible Ko-fi support banner and persists the user's dismissal through local storage after browser rendering.",
+      "tags": ["component", "support", "local-storage", "interaction"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/components/kofi-banner/kofi-banner.component.ts:KofiBannerComponent",
+      "summary": "Controls Ko-fi banner visibility using signals, restores dismissal state after render, and stores dismissal when the user closes it.",
+      "tags": ["component", "signals", "local-storage"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main.server.ts",
+      "summary": "Exports the Angular SSR bootstrap function, applying the server application configuration and request bootstrap context.",
+      "tags": ["entry-point", "angular-ssr", "bootstrap"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main.server.ts:bootstrap",
+      "summary": "Bootstraps the ChessRoot application for server rendering with the supplied context and server configuration.",
+      "tags": ["entry-point", "bootstrap", "server-rendering"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main.ts",
+      "summary": "Browser entry point that initializes Sentry with the compiled environment and release metadata, then bootstraps the Angular application.",
+      "tags": ["entry-point", "bootstrap", "monitoring", "angular"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/app.component.ts",
+      "target": "class:src/app/app.component.ts:ChessRoot",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts",
+      "target": "class:src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts:AcknowledgementsDialogComponent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/components/dialogs/contact-dialog/contact-dialog.component.ts",
+      "target": "class:src/app/components/dialogs/contact-dialog/contact-dialog.component.ts:ContactDialogComponent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/components/kofi-banner/kofi-banner.component.ts",
+      "target": "class:src/app/components/kofi-banner/kofi-banner.component.ts:KofiBannerComponent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main.server.ts",
+      "target": "function:src/main.server.ts:bootstrap",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

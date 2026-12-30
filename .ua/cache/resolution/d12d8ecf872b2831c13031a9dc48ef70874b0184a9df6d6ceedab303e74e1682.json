@@ -1,0 +1,27 @@
+{
+  "input": "6785d805305986190daa4502d75caefd8eb3fef5dd39f9d38a499c232cf76ffd",
+  "dependencies": [
+    {
+      "name": "tsConfigsByFile",
+      "operation": "get",
+      "key": "src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "get",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "workspacePackages",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    }
+  ],
+  "result": []
+}

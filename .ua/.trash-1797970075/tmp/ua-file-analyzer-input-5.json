@@ -1,0 +1,105 @@
+{
+  "projectRoot": "/Users/pawel/chessroot",
+  "batchFiles": [
+    {
+      "path": "src/app/state/actions/explorer.actions.ts",
+      "language": "typescript",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/state/actions/index.ts",
+      "language": "typescript",
+      "sizeLines": 2,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/state/actions/user-data.actions.ts",
+      "language": "typescript",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/state/effects/explorer.effects.ts",
+      "language": "typescript",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/state/effects/index.ts",
+      "language": "typescript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/state/index.ts",
+      "language": "typescript",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/state/reducers/explorer.reducer.ts",
+      "language": "typescript",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/state/reducers/index.ts",
+      "language": "typescript",
+      "sizeLines": 2,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/state/reducers/user-data.reducer.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/state/selectors/explorer.selectors.ts",
+      "language": "typescript",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/state/selectors/index.ts",
+      "language": "typescript",
+      "sizeLines": 2,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/state/selectors/user-data.selectors.ts",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/app/state/actions/explorer.actions.ts": [],
+    "src/app/state/actions/index.ts": [
+      "src/app/state/actions/explorer.actions.ts",
+      "src/app/state/actions/user-data.actions.ts"
+    ],
+    "src/app/state/actions/user-data.actions.ts": [],
+    "src/app/state/effects/explorer.effects.ts": [],
+    "src/app/state/effects/index.ts": ["src/app/state/effects/explorer.effects.ts"],
+    "src/app/state/index.ts": [
+      "src/app/state/actions/index.ts",
+      "src/app/state/effects/index.ts",
+      "src/app/state/reducers/index.ts",
+      "src/app/state/selectors/index.ts"
+    ],
+    "src/app/state/reducers/explorer.reducer.ts": [],
+    "src/app/state/reducers/index.ts": [
+      "src/app/state/reducers/explorer.reducer.ts",
+      "src/app/state/reducers/user-data.reducer.ts"
+    ],
+    "src/app/state/reducers/user-data.reducer.ts": [],
+    "src/app/state/selectors/explorer.selectors.ts": [],
+    "src/app/state/selectors/index.ts": [
+      "src/app/state/selectors/explorer.selectors.ts",
+      "src/app/state/selectors/user-data.selectors.ts"
+    ],
+    "src/app/state/selectors/user-data.selectors.ts": []
+  }
+}

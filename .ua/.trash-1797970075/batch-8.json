@@ -1,0 +1,92 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/components/move-navigation/models/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/app/components/move-navigation/models/index.ts",
+      "summary": "Barrel that re-exports the move-navigation PGN entry model.",
+      "tags": ["barrel", "type-definition", "move-navigation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/move-navigation/models/png-move-entry.model.ts",
+      "type": "file",
+      "name": "png-move-entry.model.ts",
+      "filePath": "src/app/components/move-navigation/models/png-move-entry.model.ts",
+      "summary": "Defines the move-number and white/black notation fields used for a displayed PGN move pair.",
+      "tags": ["type-definition", "pgn", "move-navigation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/move-navigation/move-navigation.component.ts",
+      "type": "file",
+      "name": "move-navigation.component.ts",
+      "filePath": "src/app/components/move-navigation/move-navigation.component.ts",
+      "summary": "Implements the move-navigation UI logic, deriving main-line rows and active ancestors, controlling variation folding and navigation outputs, and scrolling the active move into view.",
+      "tags": ["component", "chess-navigation", "signals", "move-variations"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/components/move-navigation/move-navigation.component.ts:MoveNavigationComponent",
+      "type": "class",
+      "name": "MoveNavigationComponent",
+      "filePath": "src/app/components/move-navigation/move-navigation.component.ts",
+      "lineRange": [24, 152],
+      "summary": "Angular component that presents and controls a chess move tree, including variation rows, active-move tracking, navigation events, and PGN move-list data.",
+      "tags": ["component", "chess-navigation", "move-variations"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/components/move-navigation/utils/build-png-list.util.ts",
+      "type": "file",
+      "name": "build-png-list.util.ts",
+      "filePath": "src/app/components/move-navigation/utils/build-png-list.util.ts",
+      "summary": "Converts navigator plies into numbered PGN move entries, pairing white and black SAN notation and leaving the final black move blank when needed.",
+      "tags": ["utility", "pgn", "move-navigation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/components/move-navigation/utils/build-png-list.util.ts:buildPgnList",
+      "type": "function",
+      "name": "buildPgnList",
+      "filePath": "src/app/components/move-navigation/utils/build-png-list.util.ts",
+      "lineRange": [5, 20],
+      "summary": "Groups SAN moves from a ply sequence into PGN rows with move numbers and separate white and black plies.",
+      "tags": ["utility", "pgn", "move-formatting"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/move-navigation/utils/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/app/components/move-navigation/utils/index.ts",
+      "summary": "Barrel that re-exports the PGN move-list builder for move-navigation consumers.",
+      "tags": ["barrel", "utility", "move-navigation"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/components/move-navigation/move-navigation.component.ts",
+      "target": "function:src/app/components/move-navigation/utils/build-png-list.util.ts:buildPgnList",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/components/move-navigation/move-navigation.component.ts",
+      "target": "class:src/app/components/move-navigation/move-navigation.component.ts:MoveNavigationComponent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/components/move-navigation/utils/build-png-list.util.ts",
+      "target": "function:src/app/components/move-navigation/utils/build-png-list.util.ts:buildPgnList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

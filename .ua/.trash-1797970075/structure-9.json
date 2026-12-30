@@ -1,0 +1,127 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": { "succeeded": 3, "failed": 0 },
+    "callGraph": { "succeeded": 3, "failed": 0, "skipped": 0 }
+  },
+  "sourceHashes": {
+    "src/app/components/moves-table/moves-table.component.ts": "f55e7e017ac3fcc9496122db054c87ed9d7fc81dcf8e6197f8a9a6ad67affb71",
+    "src/app/components/moves-table/utils/index.ts": "d6fc8a515a46bd8bf976f0d740473ad2bdee8f53e9639c7046dbebd8f78f8c94",
+    "src/app/components/moves-table/utils/simple-count.util.ts": "6f60f825063caff932c9be50b4f4457a98d736d8d56d1142430c07b28d8d9214"
+  },
+  "results": [
+    {
+      "path": "src/app/components/moves-table/moves-table.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 37,
+      "nonEmptyLines": 29,
+      "classes": [
+        {
+          "name": "MovesTableComponent",
+          "startLine": 13,
+          "endLine": 37,
+          "methods": ["pct", "label"],
+          "properties": [
+            "moves",
+            "showAsPercentage",
+            "highlightSan",
+            "showSettings",
+            "playMove",
+            "highlight",
+            "settingsClick",
+            "simplify"
+          ]
+        }
+      ],
+      "exports": [{ "name": "MovesTableComponent", "line": 7, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 7,
+          "callerId": "file:src/app/components/moves-table/moves-table.component.ts"
+        },
+        {
+          "caller": "MovesTableComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 14
+        },
+        {
+          "caller": "MovesTableComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 15
+        },
+        {
+          "caller": "MovesTableComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 16
+        },
+        {
+          "caller": "MovesTableComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 18
+        },
+        {
+          "caller": "MovesTableComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 20
+        },
+        {
+          "caller": "MovesTableComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 21
+        },
+        {
+          "caller": "MovesTableComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 22
+        },
+        { "caller": "label", "callee": "this.pct", "lineNumber": 32 },
+        { "caller": "label", "callee": "this.showAsPercentage", "lineNumber": 34 },
+        { "caller": "label", "callee": "p.toFixed", "lineNumber": 34 },
+        { "caller": "label", "callee": "simplifyCount", "lineNumber": 35 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/moves-table/utils/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": { "importCount": 1, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/components/moves-table/utils/simple-count.util.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 5,
+      "functions": [
+        {
+          "name": "simplifyCount",
+          "startLine": 1,
+          "endLine": 5,
+          "params": ["count"],
+          "returnType": "string"
+        }
+      ],
+      "exports": [{ "name": "simplifyCount", "line": 1, "isDefault": false }],
+      "callGraph": [
+        { "caller": "simplifyCount", "callee": "(count / 1_000_000).toFixed", "lineNumber": 2 },
+        { "caller": "simplifyCount", "callee": "Math.round", "lineNumber": 3 },
+        { "caller": "simplifyCount", "callee": "String", "lineNumber": 4 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    }
+  ],
+  "batchIndex": 9,
+  "runId": "84bc38f4-7ff2-4435-b6a4-adcf3881e136",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742"
+}

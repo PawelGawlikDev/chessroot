@@ -1,0 +1,220 @@
+{
+  "nodes": [
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:knightCube",
+      "type": "function",
+      "name": "knightCube",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [101, 121],
+      "summary": "Detects the knight cube pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:knightRectangle",
+      "type": "function",
+      "name": "knightRectangle",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [123, 159],
+      "summary": "Detects the knight rectangle pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:pawnDiamond",
+      "type": "function",
+      "name": "pawnDiamond",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [161, 181],
+      "summary": "Detects the pawn diamond pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:pawnDiamondSolid",
+      "type": "function",
+      "name": "pawnDiamondSolid",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [183, 203],
+      "summary": "Detects the pawn diamond solid pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:doublePawnDiamond",
+      "type": "function",
+      "name": "doublePawnDiamond",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [205, 233],
+      "summary": "Detects the double pawn diamond pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:connectEightOnRank",
+      "type": "function",
+      "name": "connectEightOnRank",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [235, 255],
+      "summary": "Detects the connect eight on rank pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:_convertPositionToDiagonalStringA1toH8",
+      "type": "function",
+      "name": "_convertPositionToDiagonalStringA1toH8",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [257, 324],
+      "summary": "Detects the _convert position to diagonal string a1to h8 pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "helper"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:_convertPositionToDiagonalStringH1toA8",
+      "type": "function",
+      "name": "_convertPositionToDiagonalStringH1toA8",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [326, 393],
+      "summary": "Detects the _convert position to diagonal string h1to a8 pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "helper"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:connectDiagonally",
+      "type": "function",
+      "name": "connectDiagonally",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [395, 416],
+      "summary": "Detects the connect diagonally pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:pawnTrapezoid",
+      "type": "function",
+      "name": "pawnTrapezoid",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [418, 443],
+      "summary": "Detects the pawn trapezoid pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/rosen-trap.ts",
+      "type": "file",
+      "name": "rosen-trap.ts",
+      "filePath": "src/app/achievements/rosen-trap.ts",
+      "summary": "Implements chess achievement checks for rosen trap by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/rosen-trap.ts:rosenTrap",
+      "type": "function",
+      "name": "rosenTrap",
+      "filePath": "src/app/achievements/rosen-trap.ts",
+      "lineRange": [8, 60],
+      "summary": "Evaluates chess game data for the rosen trap achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/achievements/royal-family-fork.ts",
+      "type": "file",
+      "name": "royal-family-fork.ts",
+      "filePath": "src/app/achievements/royal-family-fork.ts",
+      "summary": "Implements chess achievement checks for royal family fork by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/royal-family-fork.ts:royalFamilyFork",
+      "type": "function",
+      "name": "royalFamilyFork",
+      "filePath": "src/app/achievements/royal-family-fork.ts",
+      "lineRange": [8, 63],
+      "summary": "Evaluates chess game data for the royal family fork achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/achievements/royal-family-fork.ts:pieceCanBeCaptured",
+      "type": "function",
+      "name": "pieceCanBeCaptured",
+      "filePath": "src/app/achievements/royal-family-fork.ts",
+      "lineRange": [65, 74],
+      "summary": "Evaluates chess game data for the piece can be captured achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "helper"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/smothered-mate.ts",
+      "type": "file",
+      "name": "smothered-mate.ts",
+      "filePath": "src/app/achievements/smothered-mate.ts",
+      "summary": "Implements chess achievement checks for smothered mate by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/smothered-mate.ts:get_piece_positions",
+      "type": "function",
+      "name": "get_piece_positions",
+      "filePath": "src/app/achievements/smothered-mate.ts",
+      "lineRange": [9, 23],
+      "summary": "Evaluates chess game data for the get_piece_positions achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "helper"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/smothered-mate.ts:smotheredMate",
+      "type": "function",
+      "name": "smotheredMate",
+      "filePath": "src/app/achievements/smothered-mate.ts",
+      "lineRange": [25, 60],
+      "summary": "Evaluates chess game data for the smothered mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/smothered-mate.ts:smotheredPorkMate",
+      "type": "function",
+      "name": "smotheredPorkMate",
+      "filePath": "src/app/achievements/smothered-mate.ts",
+      "lineRange": [62, 106],
+      "summary": "Evaluates chess game data for the smothered pork mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/types.ts",
+      "type": "file",
+      "name": "types.ts",
+      "filePath": "src/app/achievements/types.ts",
+      "summary": "Declares shared TypeScript types for achievement checks and their result values.",
+      "tags": ["type-definition", "achievement", "shared-types"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/services/game-checker.service.ts",
+      "type": "file",
+      "name": "game-checker.service.ts",
+      "filePath": "src/app/services/game-checker.service.ts",
+      "summary": "Coordinates all achievement checks for a completed chess game, accumulating move-, position-, and checkmate-based trophy results.",
+      "tags": ["service", "achievement-analysis", "chess-game"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/services/game-checker.service.ts:GameCheckerService",
+      "type": "class",
+      "name": "GameCheckerService",
+      "filePath": "src/app/services/game-checker.service.ts",
+      "lineRange": [33, 232],
+      "summary": "Coordinates achievement evaluation and result aggregation for chess games.",
+      "tags": ["service", "achievement-analysis", "angular"],
+      "complexity": "complex"
+    }
+  ],
+  "edges": []
+}

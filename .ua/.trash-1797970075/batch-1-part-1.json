@@ -1,0 +1,1009 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/achievements/avoid-the-flag-checkmate.ts",
+      "type": "file",
+      "name": "avoid-the-flag-checkmate.ts",
+      "filePath": "src/app/achievements/avoid-the-flag-checkmate.ts",
+      "summary": "Implements chess achievement checks for avoid the flag checkmate by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/achievements/avoid-the-flag-checkmate.ts:checkmateWithTenthSecondLeft",
+      "type": "function",
+      "name": "checkmateWithTenthSecondLeft",
+      "filePath": "src/app/achievements/avoid-the-flag-checkmate.ts",
+      "lineRange": [5, 27],
+      "summary": "Evaluates chess game data for the checkmate with tenth second left achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/avoid-the-flag-checkmate.ts:avoidTheFlagCheckmate",
+      "type": "function",
+      "name": "avoidTheFlagCheckmate",
+      "filePath": "src/app/achievements/avoid-the-flag-checkmate.ts",
+      "lineRange": [29, 51],
+      "summary": "Evaluates chess game data for the avoid the flag checkmate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/block-check-with-checkmate.ts",
+      "type": "file",
+      "name": "block-check-with-checkmate.ts",
+      "filePath": "src/app/achievements/block-check-with-checkmate.ts",
+      "summary": "Implements chess achievement checks for block check with checkmate by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/achievements/block-check-with-checkmate.ts:blockCheckWithCheckmate",
+      "type": "function",
+      "name": "blockCheckWithCheckmate",
+      "filePath": "src/app/achievements/block-check-with-checkmate.ts",
+      "lineRange": [5, 26],
+      "summary": "Evaluates chess game data for the block check with checkmate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/castle-fork.ts",
+      "type": "file",
+      "name": "castle-fork.ts",
+      "filePath": "src/app/achievements/castle-fork.ts",
+      "summary": "Implements chess achievement checks for castle fork by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/achievements/castle-fork.ts:castleFork",
+      "type": "function",
+      "name": "castleFork",
+      "filePath": "src/app/achievements/castle-fork.ts",
+      "lineRange": [5, 40],
+      "summary": "Evaluates chess game data for the castle fork achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/checkmate-at-move-number.ts",
+      "type": "file",
+      "name": "checkmate-at-move-number.ts",
+      "filePath": "src/app/achievements/checkmate-at-move-number.ts",
+      "summary": "Implements chess achievement checks for checkmate at move number by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/achievements/checkmate-at-move-number.ts:checkmateAtMoveNumber",
+      "type": "function",
+      "name": "checkmateAtMoveNumber",
+      "filePath": "src/app/achievements/checkmate-at-move-number.ts",
+      "lineRange": [5, 18],
+      "summary": "Evaluates chess game data for the checkmate at move number achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/consecutive-captures.ts",
+      "type": "file",
+      "name": "consecutive-captures.ts",
+      "filePath": "src/app/achievements/consecutive-captures.ts",
+      "summary": "Implements chess achievement checks for consecutive captures by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/consecutive-captures.ts:consecutiveCapturesAnySquare",
+      "type": "function",
+      "name": "consecutiveCapturesAnySquare",
+      "filePath": "src/app/achievements/consecutive-captures.ts",
+      "lineRange": [11, 28],
+      "summary": "Evaluates chess game data for the consecutive captures any square achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/consecutive-captures.ts:consecutiveCapturesSameSquare",
+      "type": "function",
+      "name": "consecutiveCapturesSameSquare",
+      "filePath": "src/app/achievements/consecutive-captures.ts",
+      "lineRange": [30, 61],
+      "summary": "Evaluates chess game data for the consecutive captures same square achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/dirty-wins.ts",
+      "type": "file",
+      "name": "dirty-wins.ts",
+      "filePath": "src/app/achievements/dirty-wins.ts",
+      "summary": "Implements chess achievement checks for dirty wins by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/dirty-wins.ts:flagOpponentWhoHadMateInOne",
+      "type": "function",
+      "name": "flagOpponentWhoHadMateInOne",
+      "filePath": "src/app/achievements/dirty-wins.ts",
+      "lineRange": [9, 28],
+      "summary": "Evaluates the game for the flag opponent who had mate in one outcome and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/dirty-wins.ts:winInsufficientMaterial",
+      "type": "function",
+      "name": "winInsufficientMaterial",
+      "filePath": "src/app/achievements/dirty-wins.ts",
+      "lineRange": [30, 56],
+      "summary": "Evaluates the game for the win insufficient material outcome and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/dirty-wins.ts:clutchPawn",
+      "type": "function",
+      "name": "clutchPawn",
+      "filePath": "src/app/achievements/dirty-wins.ts",
+      "lineRange": [58, 89],
+      "summary": "Evaluates the game for the clutch pawn outcome and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/double-check-checkmate.ts",
+      "type": "file",
+      "name": "double-check-checkmate.ts",
+      "filePath": "src/app/achievements/double-check-checkmate.ts",
+      "summary": "Implements chess achievement checks for double check checkmate by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/double-check-checkmate.ts:isPathClear",
+      "type": "function",
+      "name": "isPathClear",
+      "filePath": "src/app/achievements/double-check-checkmate.ts",
+      "lineRange": [11, 28],
+      "summary": "Evaluates chess game data for the is path clear achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "helper"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/double-check-checkmate.ts:doubleCheckCheckmate",
+      "type": "function",
+      "name": "doubleCheckCheckmate",
+      "filePath": "src/app/achievements/double-check-checkmate.ts",
+      "lineRange": [30, 129],
+      "summary": "Evaluates chess game data for the double check checkmate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/achievements/first-capture.ts",
+      "type": "file",
+      "name": "first-capture.ts",
+      "filePath": "src/app/achievements/first-capture.ts",
+      "summary": "Implements chess achievement checks for first capture by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/achievements/first-capture.ts:getMoveNumberOfFirstCapture",
+      "type": "function",
+      "name": "getMoveNumberOfFirstCapture",
+      "filePath": "src/app/achievements/first-capture.ts",
+      "lineRange": [5, 7],
+      "summary": "Evaluates chess game data for the get move number of first capture achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/first-capture.ts:noCapturesBeforeMoveNumber",
+      "type": "function",
+      "name": "noCapturesBeforeMoveNumber",
+      "filePath": "src/app/achievements/first-capture.ts",
+      "lineRange": [9, 42],
+      "summary": "Evaluates chess game data for the no captures before move number achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/game-checks.ts",
+      "type": "file",
+      "name": "game-checks.ts",
+      "filePath": "src/app/achievements/game-checks.ts",
+      "summary": "Implements chess achievement checks for game checks by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/game-checks.ts:stalemateTricks",
+      "type": "function",
+      "name": "stalemateTricks",
+      "filePath": "src/app/achievements/game-checks.ts",
+      "lineRange": [7, 37],
+      "summary": "Checks a chess game position for the stalemate tricks achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/game-checks.ts:bishopAndKnightMate",
+      "type": "function",
+      "name": "bishopAndKnightMate",
+      "filePath": "src/app/achievements/game-checks.ts",
+      "lineRange": [39, 67],
+      "summary": "Checks a chess game position for the bishop and knight mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/game-checks.ts:specificPieceComboMate",
+      "type": "function",
+      "name": "specificPieceComboMate",
+      "filePath": "src/app/achievements/game-checks.ts",
+      "lineRange": [69, 99],
+      "summary": "Checks a chess game position for the specific piece combo mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "helper"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/game-checks.ts:singleBishopMate",
+      "type": "function",
+      "name": "singleBishopMate",
+      "filePath": "src/app/achievements/game-checks.ts",
+      "lineRange": [101, 103],
+      "summary": "Checks a chess game position for the single bishop mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/game-checks.ts:singleKnightMate",
+      "type": "function",
+      "name": "singleKnightMate",
+      "filePath": "src/app/achievements/game-checks.ts",
+      "lineRange": [105, 107],
+      "summary": "Checks a chess game position for the single knight mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/game-checks.ts:twoBishopMate",
+      "type": "function",
+      "name": "twoBishopMate",
+      "filePath": "src/app/achievements/game-checks.ts",
+      "lineRange": [109, 111],
+      "summary": "Checks a chess game position for the two bishop mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/game-checks.ts:fourKnightMate",
+      "type": "function",
+      "name": "fourKnightMate",
+      "filePath": "src/app/achievements/game-checks.ts",
+      "lineRange": [113, 115],
+      "summary": "Checks a chess game position for the four knight mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/game-checks.ts:fourKnightCubeMate",
+      "type": "function",
+      "name": "fourKnightCubeMate",
+      "filePath": "src/app/achievements/game-checks.ts",
+      "lineRange": [117, 127],
+      "summary": "Checks a chess game position for the four knight cube mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/game-checks.ts:sixKnightRectangleMate",
+      "type": "function",
+      "name": "sixKnightRectangleMate",
+      "filePath": "src/app/achievements/game-checks.ts",
+      "lineRange": [129, 139],
+      "summary": "Checks a chess game position for the six knight rectangle mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/app/achievements/index.ts",
+      "summary": "Barrel exporting achievement checkers, metadata, and shared trophy result types for consumers.",
+      "tags": ["barrel", "achievement", "exports"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/achievements/lefong-trap.ts",
+      "type": "file",
+      "name": "lefong-trap.ts",
+      "filePath": "src/app/achievements/lefong-trap.ts",
+      "summary": "Implements chess achievement checks for lefong trap by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/lefong-trap.ts:lefongTrap",
+      "type": "function",
+      "name": "lefongTrap",
+      "filePath": "src/app/achievements/lefong-trap.ts",
+      "lineRange": [6, 89],
+      "summary": "Evaluates chess game data for the lefong trap achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/achievements/metadata.ts",
+      "type": "file",
+      "name": "metadata.ts",
+      "filePath": "src/app/achievements/metadata.ts",
+      "summary": "Defines the achievement catalogue and category metadata used to present and organize chess-game trophies.",
+      "tags": ["achievement", "metadata", "catalogue"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/achievements/mona-lisa-checkmate.ts",
+      "type": "file",
+      "name": "mona-lisa-checkmate.ts",
+      "filePath": "src/app/achievements/mona-lisa-checkmate.ts",
+      "summary": "Implements chess achievement checks for mona lisa checkmate by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/achievements/mona-lisa-checkmate.ts:monaLisaCheckmate",
+      "type": "function",
+      "name": "monaLisaCheckmate",
+      "filePath": "src/app/achievements/mona-lisa-checkmate.ts",
+      "lineRange": [5, 19],
+      "summary": "Evaluates chess game data for the mona lisa checkmate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/move-checks.ts",
+      "type": "file",
+      "name": "move-checks.ts",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "summary": "Implements chess achievement checks for move checks by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/move-checks.ts:castleAfterMove40",
+      "type": "function",
+      "name": "castleAfterMove40",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "lineRange": [6, 31],
+      "summary": "Checks the move history for the castle after move40 achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/move-checks.ts:pawnCheckmate",
+      "type": "function",
+      "name": "pawnCheckmate",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "lineRange": [33, 51],
+      "summary": "Checks the move history for the pawn checkmate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/move-checks.ts:g5mate",
+      "type": "function",
+      "name": "g5mate",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "lineRange": [53, 70],
+      "summary": "Checks the move history for the g5mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/move-checks.ts:knightCornerMate",
+      "type": "function",
+      "name": "knightCornerMate",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "lineRange": [72, 92],
+      "summary": "Checks the move history for the knight corner mate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/move-checks.ts:enPassantCheckmate",
+      "type": "function",
+      "name": "enPassantCheckmate",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "lineRange": [94, 121],
+      "summary": "Checks the move history for the en passant checkmate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/move-checks.ts:castleKingsideWithCheckmate",
+      "type": "function",
+      "name": "castleKingsideWithCheckmate",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "lineRange": [123, 135],
+      "summary": "Checks the move history for the castle kingside with checkmate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/move-checks.ts:castleQueensideWithCheckmate",
+      "type": "function",
+      "name": "castleQueensideWithCheckmate",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "lineRange": [137, 149],
+      "summary": "Checks the move history for the castle queenside with checkmate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/move-checks.ts:checkmateWithKing",
+      "type": "function",
+      "name": "checkmateWithKing",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "lineRange": [151, 168],
+      "summary": "Checks the move history for the checkmate with king achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/move-checks.ts:promoteToBishopCheckmate",
+      "type": "function",
+      "name": "promoteToBishopCheckmate",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "lineRange": [170, 182],
+      "summary": "Checks the move history for the promote to bishop checkmate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/move-checks.ts:promoteToKnightCheckmate",
+      "type": "function",
+      "name": "promoteToKnightCheckmate",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "lineRange": [184, 196],
+      "summary": "Checks the move history for the promote to knight checkmate achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/move-checks.ts:promotePawnBeforeMoveNumber",
+      "type": "function",
+      "name": "promotePawnBeforeMoveNumber",
+      "filePath": "src/app/achievements/move-checks.ts",
+      "lineRange": [198, 226],
+      "summary": "Checks the move history for the promote pawn before move number achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/oh-no-my-queen.ts",
+      "type": "file",
+      "name": "oh-no-my-queen.ts",
+      "filePath": "src/app/achievements/oh-no-my-queen.ts",
+      "summary": "Implements chess achievement checks for oh no my queen by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/achievements/oh-no-my-queen.ts:ohNoMyQueen",
+      "type": "function",
+      "name": "ohNoMyQueen",
+      "filePath": "src/app/achievements/oh-no-my-queen.ts",
+      "lineRange": [8, 63],
+      "summary": "Evaluates chess game data for the oh no my queen achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/achievements/pawn-storm-opening.ts",
+      "type": "file",
+      "name": "pawn-storm-opening.ts",
+      "filePath": "src/app/achievements/pawn-storm-opening.ts",
+      "summary": "Implements chess achievement checks for pawn storm opening by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/achievements/pawn-storm-opening.ts:pawnStormOpening",
+      "type": "function",
+      "name": "pawnStormOpening",
+      "filePath": "src/app/achievements/pawn-storm-opening.ts",
+      "lineRange": [7, 31],
+      "summary": "Evaluates chess game data for the pawn storm opening achievement condition and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/achievements/piece-structures.ts",
+      "type": "file",
+      "name": "piece-structures.ts",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "summary": "Implements chess achievement checks for piece structures by inspecting game moves, notation, or board positions.",
+      "tags": ["achievement", "chess-rules", "game-analysis"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:quadrupledPawns",
+      "type": "function",
+      "name": "quadrupledPawns",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [5, 22],
+      "summary": "Detects the quadrupled pawns pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:sixPawnsInTheSameFile",
+      "type": "function",
+      "name": "sixPawnsInTheSameFile",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [24, 38],
+      "summary": "Detects the six pawns in the same file pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:pawnCube",
+      "type": "function",
+      "name": "pawnCube",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [40, 60],
+      "summary": "Detects the pawn cube pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:pawnCubeCenter",
+      "type": "function",
+      "name": "pawnCubeCenter",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [62, 77],
+      "summary": "Detects the pawn cube center pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/achievements/piece-structures.ts:pawnX",
+      "type": "function",
+      "name": "pawnX",
+      "filePath": "src/app/achievements/piece-structures.ts",
+      "lineRange": [79, 99],
+      "summary": "Detects the pawn x pattern in a chess position encoded as FEN and returns matching trophy results.",
+      "tags": ["achievement", "chess-analysis", "exported"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/achievements/avoid-the-flag-checkmate.ts",
+      "target": "function:src/app/achievements/avoid-the-flag-checkmate.ts:checkmateWithTenthSecondLeft",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/avoid-the-flag-checkmate.ts",
+      "target": "function:src/app/achievements/avoid-the-flag-checkmate.ts:avoidTheFlagCheckmate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/block-check-with-checkmate.ts",
+      "target": "function:src/app/achievements/block-check-with-checkmate.ts:blockCheckWithCheckmate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/castle-fork.ts",
+      "target": "function:src/app/achievements/castle-fork.ts:castleFork",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/checkmate-at-move-number.ts",
+      "target": "function:src/app/achievements/checkmate-at-move-number.ts:checkmateAtMoveNumber",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/consecutive-captures.ts",
+      "target": "function:src/app/achievements/consecutive-captures.ts:consecutiveCapturesAnySquare",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/consecutive-captures.ts",
+      "target": "function:src/app/achievements/consecutive-captures.ts:consecutiveCapturesSameSquare",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/dirty-wins.ts",
+      "target": "function:src/app/achievements/dirty-wins.ts:flagOpponentWhoHadMateInOne",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/dirty-wins.ts",
+      "target": "function:src/app/achievements/dirty-wins.ts:winInsufficientMaterial",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/dirty-wins.ts",
+      "target": "function:src/app/achievements/dirty-wins.ts:clutchPawn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/double-check-checkmate.ts",
+      "target": "function:src/app/achievements/double-check-checkmate.ts:isPathClear",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/double-check-checkmate.ts",
+      "target": "function:src/app/achievements/double-check-checkmate.ts:doubleCheckCheckmate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/first-capture.ts",
+      "target": "function:src/app/achievements/first-capture.ts:getMoveNumberOfFirstCapture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/first-capture.ts",
+      "target": "function:src/app/achievements/first-capture.ts:noCapturesBeforeMoveNumber",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/game-checks.ts",
+      "target": "function:src/app/achievements/game-checks.ts:stalemateTricks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/game-checks.ts",
+      "target": "function:src/app/achievements/game-checks.ts:bishopAndKnightMate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/game-checks.ts",
+      "target": "function:src/app/achievements/game-checks.ts:specificPieceComboMate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/game-checks.ts",
+      "target": "function:src/app/achievements/game-checks.ts:singleBishopMate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/game-checks.ts",
+      "target": "function:src/app/achievements/game-checks.ts:singleKnightMate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/game-checks.ts",
+      "target": "function:src/app/achievements/game-checks.ts:twoBishopMate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/game-checks.ts",
+      "target": "function:src/app/achievements/game-checks.ts:fourKnightMate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/game-checks.ts",
+      "target": "function:src/app/achievements/game-checks.ts:fourKnightCubeMate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/game-checks.ts",
+      "target": "function:src/app/achievements/game-checks.ts:sixKnightRectangleMate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/lefong-trap.ts",
+      "target": "function:src/app/achievements/lefong-trap.ts:lefongTrap",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/mona-lisa-checkmate.ts",
+      "target": "function:src/app/achievements/mona-lisa-checkmate.ts:monaLisaCheckmate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/move-checks.ts",
+      "target": "function:src/app/achievements/move-checks.ts:castleAfterMove40",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/move-checks.ts",
+      "target": "function:src/app/achievements/move-checks.ts:pawnCheckmate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/move-checks.ts",
+      "target": "function:src/app/achievements/move-checks.ts:g5mate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/move-checks.ts",
+      "target": "function:src/app/achievements/move-checks.ts:knightCornerMate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/move-checks.ts",
+      "target": "function:src/app/achievements/move-checks.ts:enPassantCheckmate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/move-checks.ts",
+      "target": "function:src/app/achievements/move-checks.ts:castleKingsideWithCheckmate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/move-checks.ts",
+      "target": "function:src/app/achievements/move-checks.ts:castleQueensideWithCheckmate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/move-checks.ts",
+      "target": "function:src/app/achievements/move-checks.ts:checkmateWithKing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/move-checks.ts",
+      "target": "function:src/app/achievements/move-checks.ts:promoteToBishopCheckmate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/move-checks.ts",
+      "target": "function:src/app/achievements/move-checks.ts:promoteToKnightCheckmate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/move-checks.ts",
+      "target": "function:src/app/achievements/move-checks.ts:promotePawnBeforeMoveNumber",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/oh-no-my-queen.ts",
+      "target": "function:src/app/achievements/oh-no-my-queen.ts:ohNoMyQueen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/pawn-storm-opening.ts",
+      "target": "function:src/app/achievements/pawn-storm-opening.ts:pawnStormOpening",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:quadrupledPawns",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:sixPawnsInTheSameFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:pawnCube",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:pawnCubeCenter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:pawnX",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:knightCube",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:knightRectangle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:pawnDiamond",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:pawnDiamondSolid",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:doublePawnDiamond",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:connectEightOnRank",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:_convertPositionToDiagonalStringA1toH8",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:_convertPositionToDiagonalStringH1toA8",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:connectDiagonally",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/piece-structures.ts",
+      "target": "function:src/app/achievements/piece-structures.ts:pawnTrapezoid",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/rosen-trap.ts",
+      "target": "function:src/app/achievements/rosen-trap.ts:rosenTrap",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/royal-family-fork.ts",
+      "target": "function:src/app/achievements/royal-family-fork.ts:royalFamilyFork",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/royal-family-fork.ts",
+      "target": "function:src/app/achievements/royal-family-fork.ts:pieceCanBeCaptured",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/smothered-mate.ts",
+      "target": "function:src/app/achievements/smothered-mate.ts:get_piece_positions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/smothered-mate.ts",
+      "target": "function:src/app/achievements/smothered-mate.ts:smotheredMate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/achievements/smothered-mate.ts",
+      "target": "function:src/app/achievements/smothered-mate.ts:smotheredPorkMate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/game-checker.service.ts",
+      "target": "class:src/app/services/game-checker.service.ts:GameCheckerService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

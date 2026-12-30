@@ -1,0 +1,1775 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 14,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": { "succeeded": 14, "failed": 0 },
+    "callGraph": { "succeeded": 14, "failed": 0, "skipped": 0 }
+  },
+  "sourceHashes": {
+    "src/app/components/+achivements/achievements.component.ts": "a09966b604460d5779c556e38a38052a6c81e46568fd4452153cf0433d0c13a3",
+    "src/app/components/+achivements/components/achievement-card/achievement-card.component.ts": "0bc7825a75c48700b626c9fe360f7f146053d6d2baa3dc0271596a49f2c4229e",
+    "src/app/components/+achivements/components/achievement-category/achievement-category.component.ts": "09c2258f29cf57c20f2843b902b1813e053fa41cc69d092d5e1f35f8924fd6f4",
+    "src/app/components/+landing/landing.component.ts": "0eaeee15374b4454a07003c827fe870860044293542182d785d33cfe4b44076b",
+    "src/app/components/+opening-explorer/opening-explorer.component.ts": "c89427e28df7d5710ac96aa6e40326789afa82fc4259ed3209226f4336407357",
+    "src/app/components/+tools/components/insights-donut/insights-donut.component.ts": "dc1bcd6333a31e844b83235c85f4da91b8e97144b0750e43ae321959238d5f92",
+    "src/app/components/+tools/components/insights-summary/insights-summary.component.ts": "1addfcd06184d0d7fb97da2f46d8fb26c0e2f6b943e77cb7df47bfc22cc8c3a5",
+    "src/app/components/+tools/models/index.ts": "b25012c16807b167d43327a07ad8b9587fff7603ce3c35925da0f53d8355aabd",
+    "src/app/components/+tools/models/insights.model.ts": "4b97b4dc01180184f195b19aeac6c6ca343ade6d06238553f5a52a9d10bf85dc",
+    "src/app/components/+tools/tools.component.ts": "10ace5b2f8eb561be0b395781bba15e0527df0729f684551fb3748945fdd809b",
+    "src/app/components/tool-page/tool-page.ts": "e8691a3c7ff6f3c6426197bdaef9dc26ec57adae7fecdc8a465d09b894feaa85",
+    "src/app/route-reuse-strategy.ts": "09f98cac186e077ef278aaee3075529e13867eeffaf17d2cc5f1d4b073be03d2",
+    "src/app/seo-pages.ts": "7497fdf9c2b9c19e5a1d9948726297f294b1c26b7a875c9809cb28a2180b59b9",
+    "src/app/services/seo.service.ts": "ef6810330e9e822a8aaa1e5df5bbe2996ec77fe33d122788fcbe0d322d45f8db"
+  },
+  "results": [
+    {
+      "path": "src/app/components/+achivements/achievements.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 318,
+      "nonEmptyLines": 278,
+      "classes": [
+        {
+          "name": "AchievementsComponent",
+          "startLine": 31,
+          "endLine": 318,
+          "methods": [
+            "ngOnInit",
+            "onRouteReactivated",
+            "updateSeo",
+            "fetchGames",
+            "onGameReceived",
+            "processGameBuffer",
+            "drainBuffer",
+            "toggleAchievement",
+            "applyFilters",
+            "analyzeGame"
+          ],
+          "properties": [
+            "seo",
+            "lichessService",
+            "chessComService",
+            "gameChecker",
+            "cdr",
+            "store",
+            "$username",
+            "$usernameInvalid",
+            "$platform",
+            "$fromDate",
+            "$toDate",
+            "$timeControls",
+            "$isLoading",
+            "$isButtonDisabled",
+            "$gameCount",
+            "$gamesAnalyzed",
+            "$totalGames",
+            "$positionCount",
+            "$successVersion",
+            "$results",
+            "$expandedAchievements",
+            "achievementKeys",
+            "gameBuffer",
+            "isProcessing",
+            "$progress",
+            "$totalTrophies",
+            "$totalAchievementTypes",
+            "$summary",
+            "$categories"
+          ]
+        }
+      ],
+      "exports": [{ "name": "AchievementsComponent", "line": 24, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 24,
+          "callerId": "file:src/app/components/+achivements/achievements.component.ts"
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 32
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 33
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 34
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 35
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 36
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 37
+        },
+        { "caller": "ngOnInit", "callee": "this.updateSeo", "lineNumber": 40 },
+        { "caller": "onRouteReactivated", "callee": "this.updateSeo", "lineNumber": 44 },
+        { "caller": "updateSeo", "callee": "this.seo.setSeo", "lineNumber": 48 },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 51
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 52
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 53
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 54
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 55
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 56
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 58
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 59
+        },
+        { "caller": "<anonymous@59:39>", "callee": "this.$isLoading", "lineNumber": 59 },
+        { "caller": "<anonymous@59:39>", "callee": "this.$username().trim", "lineNumber": 59 },
+        { "caller": "<anonymous@59:39>", "callee": "this.$username", "lineNumber": 59 },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 60
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 61
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 62
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 63
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 64
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 65
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 66
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "Object.keys",
+          "lineNumber": 68
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 73
+        },
+        { "caller": "<anonymous@73:31>", "callee": "this.$totalGames", "lineNumber": 74 },
+        { "caller": "<anonymous@73:31>", "callee": "this.$gamesAnalyzed", "lineNumber": 75 },
+        { "caller": "<anonymous@73:31>", "callee": "this.$gameCount", "lineNumber": 77 },
+        { "caller": "<anonymous@73:31>", "callee": "Math.round", "lineNumber": 78 },
+        { "caller": "<anonymous@73:31>", "callee": "Math.min", "lineNumber": 80 },
+        { "caller": "<anonymous@73:31>", "callee": "Math.round", "lineNumber": 80 },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 83
+        },
+        { "caller": "<anonymous@83:37>", "callee": "this.$results().forEach", "lineNumber": 85 },
+        { "caller": "<anonymous@83:37>", "callee": "this.$results", "lineNumber": 85 },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 91
+        },
+        { "caller": "<anonymous@91:45>", "callee": "this.$results().forEach", "lineNumber": 93 },
+        { "caller": "<anonymous@91:45>", "callee": "this.$results", "lineNumber": 93 },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 99
+        },
+        { "caller": "<anonymous@99:30>", "callee": "this.$totalTrophies", "lineNumber": 100 },
+        {
+          "caller": "<anonymous@99:30>",
+          "callee": "this.$totalAchievementTypes",
+          "lineNumber": 101
+        },
+        {
+          "caller": "AchievementsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 106
+        },
+        { "caller": "<anonymous@106:51>", "callee": "categoryOrder.forEach", "lineNumber": 118 },
+        {
+          "caller": "<anonymous@106:51>",
+          "callee": "this.achievementKeys.forEach",
+          "lineNumber": 122
+        },
+        { "caller": "<anonymous@122:34>", "callee": "this.$results().get", "lineNumber": 124 },
+        { "caller": "<anonymous@122:34>", "callee": "this.$results", "lineNumber": 124 },
+        {
+          "caller": "<anonymous@122:34>",
+          "callee": "categories[metadata.category].push",
+          "lineNumber": 125
+        },
+        {
+          "caller": "<anonymous@106:51>",
+          "callee": "categoryOrder\n      .filter((cat) => categories[cat]?.length > 0)\n      .map",
+          "lineNumber": 128
+        },
+        {
+          "caller": "<anonymous@106:51>",
+          "callee": "categoryOrder\n      .filter",
+          "lineNumber": 128
+        },
+        { "caller": "<anonymous@130:12>", "callee": "categories[cat].sort", "lineNumber": 133 },
+        { "caller": "fetchGames", "callee": "this.$username().trim", "lineNumber": 142 },
+        { "caller": "fetchGames", "callee": "this.$username", "lineNumber": 142 },
+        { "caller": "fetchGames", "callee": "this.$isLoading.set", "lineNumber": 144 },
+        { "caller": "fetchGames", "callee": "this.$usernameInvalid.set", "lineNumber": 145 },
+        { "caller": "fetchGames", "callee": "this.$results.set", "lineNumber": 146 },
+        { "caller": "fetchGames", "callee": "this.$gameCount.set", "lineNumber": 147 },
+        { "caller": "fetchGames", "callee": "this.$gamesAnalyzed.set", "lineNumber": 148 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 149 },
+        { "caller": "fetchGames", "callee": "this.$positionCount.set", "lineNumber": 150 },
+        { "caller": "fetchGames", "callee": "this.$platform", "lineNumber": 155 },
+        { "caller": "fetchGames", "callee": "this.lichessService.profile", "lineNumber": 157 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 158 },
+        { "caller": "fetchGames", "callee": "this.chessComService.profile", "lineNumber": 160 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 161 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 164 },
+        { "caller": "fetchGames", "callee": "this.$usernameInvalid.set", "lineNumber": 165 },
+        { "caller": "fetchGames", "callee": "this.$isLoading.set", "lineNumber": 166 },
+        { "caller": "fetchGames", "callee": "this.cdr.markForCheck", "lineNumber": 167 },
+        { "caller": "fetchGames", "callee": "this.$fromDate", "lineNumber": 171 },
+        { "caller": "fetchGames", "callee": "this.$toDate", "lineNumber": 172 },
+        { "caller": "fetchGames", "callee": "this.$timeControls", "lineNumber": 173 },
+        { "caller": "fetchGames", "callee": "new Date(fromDate).getTime", "lineNumber": 175 },
+        { "caller": "fetchGames", "callee": "new Date(toDate).getTime", "lineNumber": 176 },
+        { "caller": "fetchGames", "callee": "timeControlsToPerfType", "lineNumber": 177 },
+        { "caller": "fetchGames", "callee": "this.$platform", "lineNumber": 180 },
+        { "caller": "fetchGames", "callee": "this.lichessService.playerGames", "lineNumber": 181 },
+        { "caller": "<anonymous@183:11>", "callee": "this.onGameReceived", "lineNumber": 184 },
+        { "caller": "onGame", "callee": "this.applyFilters", "lineNumber": 190 },
+        { "caller": "onGame", "callee": "this.onGameReceived", "lineNumber": 191 },
+        { "caller": "fetchGames", "callee": "this.chessComService.playerGames", "lineNumber": 193 },
+        { "caller": "fetchGames", "callee": "this.drainBuffer", "lineNumber": 195 },
+        { "caller": "fetchGames", "callee": "this.$successVersion.update", "lineNumber": 196 },
+        { "caller": "fetchGames", "callee": "this.cdr.markForCheck", "lineNumber": 197 },
+        { "caller": "fetchGames", "callee": "console.error", "lineNumber": 199 },
+        { "caller": "fetchGames", "callee": "this.$isLoading.set", "lineNumber": 201 },
+        { "caller": "fetchGames", "callee": "this.cdr.markForCheck", "lineNumber": 202 },
+        { "caller": "onGameReceived", "callee": "this.gameBuffer.push", "lineNumber": 207 },
+        { "caller": "onGameReceived", "callee": "this.$gameCount.update", "lineNumber": 208 },
+        { "caller": "onGameReceived", "callee": "this.processGameBuffer", "lineNumber": 210 },
+        { "caller": "processGameBuffer", "callee": "this.gameBuffer.splice", "lineNumber": 217 },
+        { "caller": "processGameBuffer", "callee": "this.analyzeGame", "lineNumber": 219 },
+        {
+          "caller": "processGameBuffer",
+          "callee": "this.$positionCount.update",
+          "lineNumber": 220
+        },
+        {
+          "caller": "processGameBuffer",
+          "callee": "this.$gamesAnalyzed.update",
+          "lineNumber": 221
+        },
+        { "caller": "processGameBuffer", "callee": "this.cdr.markForCheck", "lineNumber": 223 },
+        { "caller": "<anonymous@224:25>", "callee": "setTimeout", "lineNumber": 224 },
+        { "caller": "drainBuffer", "callee": "Promise.resolve", "lineNumber": 230 },
+        { "caller": "check", "callee": "resolve", "lineNumber": 234 },
+        { "caller": "check", "callee": "requestAnimationFrame", "lineNumber": 236 },
+        { "caller": "<anonymous@231:24>", "callee": "requestAnimationFrame", "lineNumber": 239 },
+        {
+          "caller": "toggleAchievement",
+          "callee": "this.$expandedAchievements",
+          "lineNumber": 244
+        },
+        { "caller": "toggleAchievement", "callee": "expanded.has", "lineNumber": 245 },
+        { "caller": "toggleAchievement", "callee": "expanded.delete", "lineNumber": 245 },
+        { "caller": "toggleAchievement", "callee": "expanded.add", "lineNumber": 246 },
+        {
+          "caller": "toggleAchievement",
+          "callee": "this.$expandedAchievements.set",
+          "lineNumber": 247
+        },
+        { "caller": "applyFilters", "callee": "new Date(fromDate).getTime", "lineNumber": 256 },
+        { "caller": "applyFilters", "callee": "toEnd.setHours", "lineNumber": 259 },
+        { "caller": "applyFilters", "callee": "toEnd.getTime", "lineNumber": 260 },
+        { "caller": "applyFilters", "callee": "mapGameToTimeControlKey", "lineNumber": 263 },
+        { "caller": "analyzeGame", "callee": "this.gameChecker.checkGame", "lineNumber": 270 },
+        { "caller": "analyzeGame", "callee": "result.forEach", "lineNumber": 275 },
+        {
+          "caller": "<anonymous@275:20>",
+          "callee": "game.players.white.username?.toLowerCase",
+          "lineNumber": 278
+        },
+        {
+          "caller": "<anonymous@275:20>",
+          "callee": "this.$username().trim().toLowerCase",
+          "lineNumber": 278
+        },
+        { "caller": "<anonymous@275:20>", "callee": "this.$username().trim", "lineNumber": 278 },
+        { "caller": "<anonymous@275:20>", "callee": "this.$username", "lineNumber": 278 },
+        {
+          "caller": "<anonymous@275:20>",
+          "callee": "new Date(game.timestamp).toISOString().split",
+          "lineNumber": 295
+        },
+        {
+          "caller": "<anonymous@275:20>",
+          "callee": "new Date(game.timestamp).toISOString",
+          "lineNumber": 295
+        },
+        { "caller": "<anonymous@275:20>", "callee": "newTrophies.push", "lineNumber": 300 },
+        { "caller": "analyzeGame", "callee": "this.$results.update", "lineNumber": 306 },
+        { "caller": "<anonymous@306:28>", "callee": "newTrophies.forEach", "lineNumber": 308 },
+        { "caller": "<anonymous@308:29>", "callee": "updated.get", "lineNumber": 309 },
+        { "caller": "<anonymous@308:29>", "callee": "updated.set", "lineNumber": 310 }
+      ],
+      "metrics": { "importCount": 3, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/+achivements/components/achievement-card/achievement-card.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 21,
+      "classes": [
+        {
+          "name": "AchievementCardComponent",
+          "startLine": 13,
+          "endLine": 24,
+          "methods": ["onKeydown"],
+          "properties": ["achievement", "isExpanded", "toggle"]
+        }
+      ],
+      "exports": [{ "name": "AchievementCardComponent", "line": 6, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 6,
+          "callerId": "file:src/app/components/+achivements/components/achievement-card/achievement-card.component.ts"
+        },
+        {
+          "caller": "AchievementCardComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 14
+        },
+        {
+          "caller": "AchievementCardComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 15
+        },
+        {
+          "caller": "AchievementCardComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 16
+        },
+        { "caller": "onKeydown", "callee": "event.preventDefault", "lineNumber": 20 },
+        { "caller": "onKeydown", "callee": "this.toggle.emit", "lineNumber": 21 },
+        { "caller": "onKeydown", "callee": "this.achievement", "lineNumber": 21 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/+achivements/components/achievement-category/achievement-category.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 15,
+      "classes": [
+        {
+          "name": "AchievementCategoryComponent",
+          "startLine": 14,
+          "endLine": 18,
+          "methods": [],
+          "properties": ["category", "expandedKeys", "toggle"]
+        }
+      ],
+      "exports": [{ "name": "AchievementCategoryComponent", "line": 7, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 7,
+          "callerId": "file:src/app/components/+achivements/components/achievement-category/achievement-category.component.ts"
+        },
+        {
+          "caller": "AchievementCategoryComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 15
+        },
+        {
+          "caller": "AchievementCategoryComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 16
+        },
+        {
+          "caller": "AchievementCategoryComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 17
+        }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/+landing/landing.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 31,
+      "classes": [
+        {
+          "name": "LandingComponent",
+          "startLine": 24,
+          "endLine": 36,
+          "methods": ["constructor", "ngOnInit"],
+          "properties": ["seo", "auth", "$hasHydrated"]
+        }
+      ],
+      "exports": [{ "name": "LandingComponent", "line": 17, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 17,
+          "callerId": "file:src/app/components/+landing/landing.component.ts"
+        },
+        {
+          "caller": "LandingComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 25
+        },
+        {
+          "caller": "LandingComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 26
+        },
+        {
+          "caller": "LandingComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 27
+        },
+        { "caller": "constructor", "callee": "afterNextRender", "lineNumber": 30 },
+        { "caller": "<anonymous@30:21>", "callee": "this.$hasHydrated.set", "lineNumber": 30 },
+        { "caller": "ngOnInit", "callee": "this.seo.setSeo", "lineNumber": 34 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/+opening-explorer/opening-explorer.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 618,
+      "nonEmptyLines": 555,
+      "functions": [
+        {
+          "name": "score",
+          "startLine": 608,
+          "endLine": 612,
+          "params": ["move"],
+          "returnType": "number"
+        },
+        {
+          "name": "values",
+          "startLine": 614,
+          "endLine": 618,
+          "params": ["move"],
+          "returnType": "[number, number]"
+        }
+      ],
+      "classes": [
+        {
+          "name": "OpeningExplorerComponent",
+          "startLine": 73,
+          "endLine": 606,
+          "methods": [
+            "constructor",
+            "ngOnInit",
+            "onRouteReactivated",
+            "updateSeo",
+            "flipBoard",
+            "fetchGames",
+            "resolvePlayerColor",
+            "onBoardMove",
+            "onTableMove",
+            "onNavigateTo",
+            "onGoForward",
+            "onGoBack",
+            "onReset",
+            "onNavigateNode",
+            "onChooseContinuation",
+            "onRemoveNode",
+            "onPromoteNode",
+            "onGoEnd",
+            "onHighlightMove",
+            "toggleSound",
+            "switchTab",
+            "toggleEngine",
+            "onDepthChange",
+            "onSearchModeChange",
+            "onSearchTimeChange",
+            "onMultiPVChange",
+            "evalScore",
+            "evalText",
+            "evalFlexWhite",
+            "evalFlexBlack",
+            "pvSan",
+            "openBookSettings",
+            "onKeydown",
+            "onPointerdown"
+          ],
+          "properties": [
+            "seo",
+            "lichessService",
+            "chessComService",
+            "graph",
+            "bookService",
+            "manager",
+            "store",
+            "dialog",
+            "stockfish",
+            "sound",
+            "cdr",
+            "$username",
+            "$usernameInvalid",
+            "$platform",
+            "$playerColor",
+            "$fromDate",
+            "$toDate",
+            "$timeControls",
+            "$isButtonDisabled",
+            "$isLoading",
+            "$gameCount",
+            "$gamesAnalyzed",
+            "$totalGames",
+            "$loaded",
+            "$successVersion",
+            "$activeTab",
+            "$engineEnabled",
+            "$engineReady",
+            "$isAnalyzing",
+            "$analysisResult",
+            "$analysisDepth",
+            "$analysisLines",
+            "$engineName",
+            "$engineError",
+            "$searchMode",
+            "$searchTime",
+            "$multiPV",
+            "DEPTH_OPTIONS",
+            "$bookMoves",
+            "$highlightedMove",
+            "$soundEnabled",
+            "$boardHeight",
+            "boardSection",
+            "$progress",
+            "$fen",
+            "$plys",
+            "$moveNodes",
+            "$activeNodeId",
+            "$continuations",
+            "$pickerOpen",
+            "$selectedContinuation",
+            "$currentIndex",
+            "$orientation",
+            "$turnColor",
+            "$lastMove",
+            "$playerMoves",
+            "$bookMovesList",
+            "$mergedMoves",
+            "$arrows"
+          ]
+        }
+      ],
+      "exports": [{ "name": "OpeningExplorerComponent", "line": 54, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 54,
+          "callerId": "file:src/app/components/+opening-explorer/opening-explorer.component.ts"
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 74
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 75
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 76
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 77
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 78
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 79
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 80
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 81
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 82
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 83
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 84
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 86
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 87
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 88
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 89
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 90
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 91
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 92
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 94
+        },
+        { "caller": "<anonymous@94:39>", "callee": "this.$isLoading", "lineNumber": 94 },
+        { "caller": "<anonymous@94:39>", "callee": "this.$username().trim", "lineNumber": 94 },
+        { "caller": "<anonymous@94:39>", "callee": "this.$username", "lineNumber": 94 },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 95
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 96
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 97
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 98
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 99
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 100
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 101
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 115
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 116
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 118
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "viewChild",
+          "lineNumber": 119
+        },
+        { "caller": "constructor", "callee": "afterRenderEffect", "lineNumber": 122 },
+        { "caller": "<anonymous@122:23>", "callee": "this.boardSection", "lineNumber": 123 },
+        { "caller": "updateHeight", "callee": "board.getBoundingClientRect", "lineNumber": 126 },
+        { "caller": "updateHeight", "callee": "this.$boardHeight.set", "lineNumber": 127 },
+        { "caller": "<anonymous@122:23>", "callee": "updateHeight", "lineNumber": 129 },
+        { "caller": "<anonymous@122:23>", "callee": "observer.observe", "lineNumber": 131 },
+        { "caller": "<anonymous@122:23>", "callee": "onCleanup", "lineNumber": 132 },
+        { "caller": "<anonymous@132:17>", "callee": "observer.disconnect", "lineNumber": 132 },
+        { "caller": "constructor", "callee": "effect", "lineNumber": 134 },
+        { "caller": "<anonymous@134:12>", "callee": "this.$fen", "lineNumber": 135 },
+        { "caller": "<anonymous@134:12>", "callee": "this.stockfish.$ready", "lineNumber": 136 },
+        { "caller": "<anonymous@134:12>", "callee": "this.$engineEnabled", "lineNumber": 137 },
+        { "caller": "<anonymous@134:12>", "callee": "this.$activeTab", "lineNumber": 138 },
+        {
+          "caller": "<anonymous@134:12>",
+          "callee": "this.stockfish.analyzePosition",
+          "lineNumber": 139
+        },
+        { "caller": "ngOnInit", "callee": "this.updateSeo", "lineNumber": 145 },
+        { "caller": "ngOnInit", "callee": "this.store.dispatch", "lineNumber": 146 },
+        { "caller": "ngOnInit", "callee": "ExplorerActions.fetchBook", "lineNumber": 146 },
+        { "caller": "ngOnInit", "callee": "this.$fen", "lineNumber": 146 },
+        { "caller": "onRouteReactivated", "callee": "this.updateSeo", "lineNumber": 150 },
+        { "caller": "updateSeo", "callee": "this.seo.setSeo", "lineNumber": 154 },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 157
+        },
+        { "caller": "<anonymous@157:31>", "callee": "this.$totalGames", "lineNumber": 158 },
+        { "caller": "<anonymous@157:31>", "callee": "this.$gamesAnalyzed", "lineNumber": 159 },
+        { "caller": "<anonymous@157:31>", "callee": "this.$gameCount", "lineNumber": 161 },
+        { "caller": "<anonymous@157:31>", "callee": "Math.round", "lineNumber": 162 },
+        { "caller": "<anonymous@157:31>", "callee": "Math.min", "lineNumber": 164 },
+        { "caller": "<anonymous@157:31>", "callee": "Math.round", "lineNumber": 164 },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 167
+        },
+        { "caller": "<anonymous@167:26>", "callee": "this.manager.fen", "lineNumber": 167 },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 172
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 173
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 174
+        },
+        {
+          "caller": "<anonymous@174:35>",
+          "callee": "this.manager.currentIndex",
+          "lineNumber": 174
+        },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 175
+        },
+        { "caller": "flipBoard", "callee": "this.$orientation.update", "lineNumber": 178 },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 180
+        },
+        { "caller": "<anonymous@180:32>", "callee": "this.$fen", "lineNumber": 182 },
+        { "caller": "<anonymous@180:32>", "callee": "chess.turn", "lineNumber": 183 },
+        { "caller": "<anonymous@180:32>", "callee": "captureException", "lineNumber": 185 },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 191
+        },
+        { "caller": "<anonymous@191:31>", "callee": "this.$plys", "lineNumber": 192 },
+        { "caller": "<anonymous@191:31>", "callee": "this.$currentIndex", "lineNumber": 193 },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 201
+        },
+        { "caller": "<anonymous@201:51>", "callee": "this.$loaded", "lineNumber": 202 },
+        { "caller": "<anonymous@201:51>", "callee": "this.graph.movesForFen", "lineNumber": 204 },
+        { "caller": "<anonymous@201:51>", "callee": "this.$fen", "lineNumber": 204 },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 208
+        },
+        { "caller": "<anonymous@208:36>", "callee": "this.$bookMoves", "lineNumber": 209 },
+        { "caller": "<anonymous@208:36>", "callee": "bm.moves.map", "lineNumber": 211 },
+        { "caller": "<anonymous@211:25>", "callee": "this.$fen", "lineNumber": 212 },
+        { "caller": "<anonymous@211:25>", "callee": "chess.move", "lineNumber": 216 },
+        { "caller": "<anonymous@211:25>", "callee": "captureException", "lineNumber": 222 },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 238
+        },
+        { "caller": "<anonymous@238:50>", "callee": "this.$playerMoves", "lineNumber": 239 },
+        { "caller": "<anonymous@238:50>", "callee": "this.$bookMovesList", "lineNumber": 240 },
+        { "caller": "<anonymous@238:50>", "callee": "this.$activeTab", "lineNumber": 241 },
+        { "caller": "<anonymous@238:50>", "callee": "bookMap.set", "lineNumber": 244 },
+        { "caller": "<anonymous@238:50>", "callee": "playerMoves.map", "lineNumber": 246 },
+        { "caller": "<anonymous@246:28>", "callee": "bookMap.get", "lineNumber": 247 },
+        { "caller": "<anonymous@246:28>", "callee": "score", "lineNumber": 250 },
+        { "caller": "<anonymous@246:28>", "callee": "score", "lineNumber": 251 },
+        { "caller": "<anonymous@246:28>", "callee": "values", "lineNumber": 252 },
+        {
+          "caller": "OpeningExplorerComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 258
+        },
+        { "caller": "<anonymous@258:42>", "callee": "this.$activeTab", "lineNumber": 259 },
+        { "caller": "<anonymous@258:42>", "callee": "this.$bookMovesList", "lineNumber": 259 },
+        { "caller": "<anonymous@258:42>", "callee": "this.$playerMoves", "lineNumber": 259 },
+        { "caller": "<anonymous@258:42>", "callee": "this.$highlightedMove", "lineNumber": 260 },
+        { "caller": "<anonymous@258:42>", "callee": "shapes.push", "lineNumber": 264 },
+        { "caller": "<anonymous@258:42>", "callee": "this.$turnColor", "lineNumber": 271 },
+        { "caller": "<anonymous@258:42>", "callee": "moves.slice", "lineNumber": 272 },
+        { "caller": "<anonymous@258:42>", "callee": "this.$activeTab", "lineNumber": 274 },
+        { "caller": "<anonymous@258:42>", "callee": "shapes.push", "lineNumber": 280 },
+        { "caller": "fetchGames", "callee": "this.$username().trim", "lineNumber": 286 },
+        { "caller": "fetchGames", "callee": "this.$username", "lineNumber": 286 },
+        { "caller": "fetchGames", "callee": "this.$isLoading.set", "lineNumber": 288 },
+        { "caller": "fetchGames", "callee": "this.$usernameInvalid.set", "lineNumber": 289 },
+        { "caller": "fetchGames", "callee": "this.$loaded.set", "lineNumber": 290 },
+        { "caller": "fetchGames", "callee": "this.$gameCount.set", "lineNumber": 291 },
+        { "caller": "fetchGames", "callee": "this.$gamesAnalyzed.set", "lineNumber": 292 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 293 },
+        { "caller": "fetchGames", "callee": "this.graph.clear", "lineNumber": 294 },
+        { "caller": "fetchGames", "callee": "this.bookService.clearCache", "lineNumber": 295 },
+        { "caller": "fetchGames", "callee": "this.manager.reset", "lineNumber": 296 },
+        { "caller": "fetchGames", "callee": "this.$pickerOpen.set", "lineNumber": 297 },
+        { "caller": "fetchGames", "callee": "this.$highlightedMove.set", "lineNumber": 298 },
+        { "caller": "fetchGames", "callee": "this.$platform", "lineNumber": 301 },
+        { "caller": "fetchGames", "callee": "this.lichessService.profile", "lineNumber": 303 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 304 },
+        { "caller": "fetchGames", "callee": "this.chessComService.profile", "lineNumber": 306 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 307 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 310 },
+        { "caller": "fetchGames", "callee": "this.$usernameInvalid.set", "lineNumber": 311 },
+        { "caller": "fetchGames", "callee": "this.$isLoading.set", "lineNumber": 312 },
+        { "caller": "fetchGames", "callee": "this.cdr.markForCheck", "lineNumber": 313 },
+        { "caller": "fetchGames", "callee": "this.$playerColor", "lineNumber": 317 },
+        { "caller": "fetchGames", "callee": "this.$fromDate", "lineNumber": 318 },
+        { "caller": "fetchGames", "callee": "this.$toDate", "lineNumber": 319 },
+        { "caller": "fetchGames", "callee": "this.$timeControls", "lineNumber": 320 },
+        { "caller": "fetchGames", "callee": "new Date(fromDate).getTime", "lineNumber": 322 },
+        { "caller": "fetchGames", "callee": "new Date(toDate).getTime", "lineNumber": 323 },
+        { "caller": "fetchGames", "callee": "timeControlsToPerfType", "lineNumber": 324 },
+        { "caller": "fetchGames", "callee": "this.$platform", "lineNumber": 327 },
+        { "caller": "onGame", "callee": "this.$gameCount.update", "lineNumber": 329 },
+        { "caller": "onGame", "callee": "this.resolvePlayerColor", "lineNumber": 330 },
+        { "caller": "onGame", "callee": "this.graph.addGame", "lineNumber": 331 },
+        { "caller": "onGame", "callee": "this.$gamesAnalyzed.update", "lineNumber": 332 },
+        { "caller": "fetchGames", "callee": "this.lichessService.playerGames", "lineNumber": 334 },
+        { "caller": "onGame", "callee": "this.$gameCount.update", "lineNumber": 343 },
+        { "caller": "onGame", "callee": "this.resolvePlayerColor", "lineNumber": 345 },
+        { "caller": "onGame", "callee": "new Date(fromDate).getTime", "lineNumber": 348 },
+        { "caller": "onGame", "callee": "toEnd.setHours", "lineNumber": 351 },
+        { "caller": "onGame", "callee": "toEnd.getTime", "lineNumber": 352 },
+        { "caller": "onGame", "callee": "mapGameToTimeControlKey", "lineNumber": 355 },
+        { "caller": "onGame", "callee": "this.graph.addGame", "lineNumber": 358 },
+        { "caller": "onGame", "callee": "this.$gamesAnalyzed.update", "lineNumber": 359 },
+        { "caller": "fetchGames", "callee": "this.chessComService.playerGames", "lineNumber": 361 },
+        { "caller": "fetchGames", "callee": "console.error", "lineNumber": 364 },
+        { "caller": "fetchGames", "callee": "this.$loaded.set", "lineNumber": 367 },
+        { "caller": "fetchGames", "callee": "this.$successVersion.update", "lineNumber": 368 },
+        { "caller": "fetchGames", "callee": "this.$isLoading.set", "lineNumber": 369 },
+        { "caller": "fetchGames", "callee": "this.store.dispatch", "lineNumber": 370 },
+        { "caller": "fetchGames", "callee": "ExplorerActions.fetchBook", "lineNumber": 370 },
+        { "caller": "fetchGames", "callee": "this.$fen", "lineNumber": 370 },
+        {
+          "caller": "resolvePlayerColor",
+          "callee": "this.$username().trim().toLowerCase",
+          "lineNumber": 374
+        },
+        { "caller": "resolvePlayerColor", "callee": "this.$username().trim", "lineNumber": 374 },
+        { "caller": "resolvePlayerColor", "callee": "this.$username", "lineNumber": 374 },
+        {
+          "caller": "resolvePlayerColor",
+          "callee": "game.players.white.username?.toLowerCase",
+          "lineNumber": 375
+        },
+        {
+          "caller": "resolvePlayerColor",
+          "callee": "game.players.black.username?.toLowerCase",
+          "lineNumber": 376
+        },
+        { "caller": "onBoardMove", "callee": "this.$pickerOpen.set", "lineNumber": 381 },
+        { "caller": "onBoardMove", "callee": "this.$fen", "lineNumber": 382 },
+        { "caller": "onBoardMove", "callee": "chess.move", "lineNumber": 383 },
+        { "caller": "onBoardMove", "callee": "this.manager.addPly", "lineNumber": 385 },
+        { "caller": "onBoardMove", "callee": "chess.fen", "lineNumber": 385 },
+        { "caller": "onBoardMove", "callee": "this.sound.playForSan", "lineNumber": 386 },
+        { "caller": "onBoardMove", "callee": "this.store.dispatch", "lineNumber": 387 },
+        { "caller": "onBoardMove", "callee": "ExplorerActions.fetchBook", "lineNumber": 387 },
+        { "caller": "onBoardMove", "callee": "this.$fen", "lineNumber": 387 },
+        { "caller": "onTableMove", "callee": "this.onBoardMove", "lineNumber": 391 },
+        { "caller": "onNavigateTo", "callee": "this.$pickerOpen.set", "lineNumber": 395 },
+        { "caller": "onNavigateTo", "callee": "this.manager.moveTo", "lineNumber": 396 },
+        { "caller": "onNavigateTo", "callee": "this.sound.playForSan", "lineNumber": 397 },
+        { "caller": "onNavigateTo", "callee": "this.store.dispatch", "lineNumber": 398 },
+        { "caller": "onNavigateTo", "callee": "ExplorerActions.fetchBook", "lineNumber": 398 },
+        { "caller": "onNavigateTo", "callee": "this.$fen", "lineNumber": 398 },
+        { "caller": "onGoForward", "callee": "this.$pickerOpen", "lineNumber": 402 },
+        { "caller": "onGoForward", "callee": "this.onChooseContinuation", "lineNumber": 403 },
+        { "caller": "onGoForward", "callee": "this.$selectedContinuation", "lineNumber": 403 },
+        { "caller": "onGoForward", "callee": "this.$continuations", "lineNumber": 406 },
+        { "caller": "onGoForward", "callee": "this.$selectedContinuation.set", "lineNumber": 407 },
+        { "caller": "onGoForward", "callee": "this.$pickerOpen.set", "lineNumber": 408 },
+        { "caller": "onGoForward", "callee": "this.manager.moveForward", "lineNumber": 411 },
+        { "caller": "onGoForward", "callee": "this.sound.playForSan", "lineNumber": 412 },
+        { "caller": "onGoForward", "callee": "this.store.dispatch", "lineNumber": 413 },
+        { "caller": "onGoForward", "callee": "ExplorerActions.fetchBook", "lineNumber": 413 },
+        { "caller": "onGoForward", "callee": "this.$fen", "lineNumber": 413 },
+        { "caller": "onGoBack", "callee": "this.$pickerOpen.set", "lineNumber": 417 },
+        { "caller": "onGoBack", "callee": "this.manager.moveBack", "lineNumber": 418 },
+        { "caller": "onGoBack", "callee": "this.sound.playForSan", "lineNumber": 419 },
+        { "caller": "onGoBack", "callee": "this.store.dispatch", "lineNumber": 420 },
+        { "caller": "onGoBack", "callee": "ExplorerActions.fetchBook", "lineNumber": 420 },
+        { "caller": "onGoBack", "callee": "this.$fen", "lineNumber": 420 },
+        { "caller": "onReset", "callee": "this.$pickerOpen.set", "lineNumber": 424 },
+        { "caller": "onReset", "callee": "this.manager.moveToNode", "lineNumber": 425 },
+        { "caller": "onReset", "callee": "this.store.dispatch", "lineNumber": 426 },
+        { "caller": "onReset", "callee": "ExplorerActions.fetchBook", "lineNumber": 426 },
+        { "caller": "onReset", "callee": "this.$fen", "lineNumber": 426 },
+        { "caller": "onNavigateNode", "callee": "this.$pickerOpen.set", "lineNumber": 430 },
+        { "caller": "onNavigateNode", "callee": "this.manager.moveToNode", "lineNumber": 431 },
+        { "caller": "onNavigateNode", "callee": "this.sound.playForSan", "lineNumber": 432 },
+        { "caller": "onNavigateNode", "callee": "this.store.dispatch", "lineNumber": 433 },
+        { "caller": "onNavigateNode", "callee": "ExplorerActions.fetchBook", "lineNumber": 433 },
+        { "caller": "onNavigateNode", "callee": "this.$fen", "lineNumber": 433 },
+        { "caller": "onChooseContinuation", "callee": "this.$continuations", "lineNumber": 437 },
+        { "caller": "onChooseContinuation", "callee": "this.onNavigateNode", "lineNumber": 438 },
+        { "caller": "onRemoveNode", "callee": "this.$pickerOpen.set", "lineNumber": 442 },
+        { "caller": "onRemoveNode", "callee": "this.manager.removeNode", "lineNumber": 443 },
+        { "caller": "onRemoveNode", "callee": "this.$highlightedMove.set", "lineNumber": 444 },
+        { "caller": "onRemoveNode", "callee": "this.store.dispatch", "lineNumber": 445 },
+        { "caller": "onRemoveNode", "callee": "ExplorerActions.fetchBook", "lineNumber": 445 },
+        { "caller": "onRemoveNode", "callee": "this.$fen", "lineNumber": 445 },
+        { "caller": "onPromoteNode", "callee": "this.$pickerOpen.set", "lineNumber": 450 },
+        { "caller": "onPromoteNode", "callee": "this.manager.promoteNode", "lineNumber": 451 },
+        { "caller": "onGoEnd", "callee": "this.manager.line().at", "lineNumber": 455 },
+        { "caller": "onGoEnd", "callee": "this.manager.line", "lineNumber": 455 },
+        { "caller": "onGoEnd", "callee": "this.onNavigateNode", "lineNumber": 456 },
+        { "caller": "onHighlightMove", "callee": "this.$highlightedMove.set", "lineNumber": 460 },
+        { "caller": "toggleSound", "callee": "this.sound.toggle", "lineNumber": 464 },
+        { "caller": "switchTab", "callee": "this.$activeTab.set", "lineNumber": 468 },
+        { "caller": "switchTab", "callee": "this.stockfish.stopAnalysis", "lineNumber": 469 },
+        { "caller": "toggleEngine", "callee": "this.stockfish.toggle", "lineNumber": 473 },
+        { "caller": "onDepthChange", "callee": "parseInt", "lineNumber": 477 },
+        { "caller": "onDepthChange", "callee": "this.stockfish.setDepth", "lineNumber": 478 },
+        {
+          "caller": "onSearchModeChange",
+          "callee": "this.stockfish.setSearchMode",
+          "lineNumber": 482
+        },
+        {
+          "caller": "onSearchTimeChange",
+          "callee": "this.stockfish.setSearchTime",
+          "lineNumber": 486
+        },
+        { "caller": "onSearchTimeChange", "callee": "Number", "lineNumber": 486 },
+        { "caller": "onMultiPVChange", "callee": "this.stockfish.setMultiPV", "lineNumber": 490 },
+        { "caller": "onMultiPVChange", "callee": "Number", "lineNumber": 490 },
+        { "caller": "evalText", "callee": "Math.abs", "lineNumber": 505 },
+        { "caller": "evalText", "callee": "(cp / 100).toFixed", "lineNumber": 509 },
+        { "caller": "evalFlexWhite", "callee": "this.evalScore", "lineNumber": 513 },
+        { "caller": "evalFlexWhite", "callee": "Math.max", "lineNumber": 514 },
+        { "caller": "evalFlexWhite", "callee": "Math.min", "lineNumber": 514 },
+        { "caller": "evalFlexBlack", "callee": "this.evalFlexWhite", "lineNumber": 519 },
+        { "caller": "pvSan", "callee": "chess.move", "lineNumber": 528 },
+        { "caller": "pvSan", "callee": "uci.substring", "lineNumber": 529 },
+        { "caller": "pvSan", "callee": "uci.substring", "lineNumber": 530 },
+        { "caller": "pvSan", "callee": "uci.substring", "lineNumber": 531 },
+        { "caller": "pvSan", "callee": "captureException", "lineNumber": 537 },
+        { "caller": "openBookSettings", "callee": "this.dialog.open", "lineNumber": 545 },
+        { "caller": "openBookSettings", "callee": "this.bookService.config", "lineNumber": 546 },
+        {
+          "caller": "openBookSettings",
+          "callee": "ref.afterClosed().subscribe",
+          "lineNumber": 550
+        },
+        { "caller": "openBookSettings", "callee": "ref.afterClosed", "lineNumber": 550 },
+        {
+          "caller": "<anonymous@550:33>",
+          "callee": "this.bookService.updateConfig",
+          "lineNumber": 552
+        },
+        { "caller": "<anonymous@550:33>", "callee": "this.store.dispatch", "lineNumber": 553 },
+        {
+          "caller": "<anonymous@550:33>",
+          "callee": "ExplorerActions.fetchBook",
+          "lineNumber": 553
+        },
+        { "caller": "<anonymous@550:33>", "callee": "this.$fen", "lineNumber": 553 },
+        { "caller": "onKeydown", "callee": "target?.closest", "lineNumber": 565 },
+        { "caller": "onKeydown", "callee": "this.$pickerOpen", "lineNumber": 571 },
+        { "caller": "onKeydown", "callee": "['ArrowUp', 'ArrowDown'].includes", "lineNumber": 571 },
+        { "caller": "onKeydown", "callee": "event.preventDefault", "lineNumber": 572 },
+        { "caller": "onKeydown", "callee": "this.$continuations", "lineNumber": 573 },
+        { "caller": "onKeydown", "callee": "this.$selectedContinuation.update", "lineNumber": 574 },
+        { "caller": "onKeydown", "callee": "this.$pickerOpen.set", "lineNumber": 578 },
+        { "caller": "onKeydown", "callee": "this.$pickerOpen", "lineNumber": 581 },
+        { "caller": "onKeydown", "callee": "target?.closest", "lineNumber": 582 },
+        { "caller": "onKeydown", "callee": "target.closest", "lineNumber": 582 },
+        { "caller": "onKeydown", "callee": "event.preventDefault", "lineNumber": 584 },
+        { "caller": "onKeydown", "callee": "this.onChooseContinuation", "lineNumber": 585 },
+        { "caller": "onKeydown", "callee": "this.$selectedContinuation", "lineNumber": 585 },
+        { "caller": "onKeydown", "callee": "event.preventDefault", "lineNumber": 587 },
+        { "caller": "onKeydown", "callee": "this.onReset", "lineNumber": 588 },
+        { "caller": "onKeydown", "callee": "event.preventDefault", "lineNumber": 590 },
+        { "caller": "onKeydown", "callee": "this.onGoEnd", "lineNumber": 591 },
+        { "caller": "onKeydown", "callee": "event.preventDefault", "lineNumber": 593 },
+        { "caller": "onKeydown", "callee": "this.onGoBack", "lineNumber": 594 },
+        { "caller": "onKeydown", "callee": "event.preventDefault", "lineNumber": 596 },
+        { "caller": "onKeydown", "callee": "this.onGoForward", "lineNumber": 597 },
+        { "caller": "onPointerdown", "callee": "event.target.closest", "lineNumber": 602 },
+        { "caller": "onPointerdown", "callee": "this.$pickerOpen.set", "lineNumber": 603 }
+      ],
+      "metrics": { "importCount": 2, "exportCount": 1, "functionCount": 2, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/+tools/components/insights-donut/insights-donut.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 109,
+      "nonEmptyLines": 98,
+      "classes": [
+        {
+          "name": "InsightsDonutComponent",
+          "startLine": 22,
+          "endLine": 109,
+          "methods": ["constructor", "updateChart"],
+          "properties": [
+            "totalGames",
+            "wins",
+            "losses",
+            "draws",
+            "whiteWins",
+            "whiteLosses",
+            "whiteDraws",
+            "whiteGames",
+            "blackWins",
+            "blackLosses",
+            "blackDraws",
+            "blackGames",
+            "$whiteWinRate",
+            "$blackWinRate",
+            "$segments",
+            "donutCanvas",
+            "chart"
+          ]
+        }
+      ],
+      "exports": [{ "name": "InsightsDonutComponent", "line": 15, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Chart.register",
+          "lineNumber": 13,
+          "callerId": "file:src/app/components/+tools/components/insights-donut/insights-donut.component.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 15,
+          "callerId": "file:src/app/components/+tools/components/insights-donut/insights-donut.component.ts"
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 23
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 24
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 25
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 26
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 27
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 28
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 29
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 30
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 31
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 32
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 33
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 34
+        },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 36
+        },
+        { "caller": "<anonymous@36:35>", "callee": "this.whiteGames", "lineNumber": 37 },
+        { "caller": "<anonymous@36:35>", "callee": "Math.round", "lineNumber": 38 },
+        { "caller": "<anonymous@36:35>", "callee": "this.whiteWins", "lineNumber": 38 },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 41
+        },
+        { "caller": "<anonymous@41:35>", "callee": "this.blackGames", "lineNumber": 42 },
+        { "caller": "<anonymous@41:35>", "callee": "Math.round", "lineNumber": 43 },
+        { "caller": "<anonymous@41:35>", "callee": "this.blackWins", "lineNumber": 43 },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 46
+        },
+        { "caller": "<anonymous@46:31>", "callee": "this.totalGames", "lineNumber": 47 },
+        {
+          "caller": "<anonymous@46:31>",
+          "callee": "[\n      { label: 'Wins', count: this.wins(), color: '#4caf50', pct: (this.wins() / total) * 100 },\n      {\n        label: 'Losses',\n        count: this.losses(),\n        color: '#f44336',\n        pct: (this.losses() / total) * 100,\n      },\n      { label: 'Draws', count: this.draws(), color: '#9e9e9e', pct: (this.draws() / total) * 100 },\n    ].filter",
+          "lineNumber": 48
+        },
+        { "caller": "<anonymous@46:31>", "callee": "this.wins", "lineNumber": 49 },
+        { "caller": "<anonymous@46:31>", "callee": "this.wins", "lineNumber": 49 },
+        { "caller": "<anonymous@46:31>", "callee": "this.losses", "lineNumber": 52 },
+        { "caller": "<anonymous@46:31>", "callee": "this.losses", "lineNumber": 54 },
+        { "caller": "<anonymous@46:31>", "callee": "this.draws", "lineNumber": 56 },
+        { "caller": "<anonymous@46:31>", "callee": "this.draws", "lineNumber": 56 },
+        {
+          "caller": "InsightsDonutComponent.<instance_initializer>",
+          "callee": "viewChild",
+          "lineNumber": 60
+        },
+        { "caller": "constructor", "callee": "afterNextRender", "lineNumber": 64 },
+        { "caller": "<anonymous@64:21>", "callee": "this.updateChart", "lineNumber": 65 },
+        { "caller": "updateChart", "callee": "this.donutCanvas", "lineNumber": 70 },
+        { "caller": "updateChart", "callee": "this.chart?.destroy", "lineNumber": 73 },
+        { "caller": "updateChart", "callee": "this.$segments", "lineNumber": 75 },
+        { "caller": "updateChart", "callee": "segments.map", "lineNumber": 81 },
+        { "caller": "updateChart", "callee": "segments.map", "lineNumber": 84 },
+        { "caller": "updateChart", "callee": "segments.map", "lineNumber": 85 },
+        {
+          "caller": "<anonymous@97:22>",
+          "callee": "(ctx.dataset.data as number[]).reduce",
+          "lineNumber": 98
+        },
+        { "caller": "<anonymous@97:22>", "callee": "pct.toFixed", "lineNumber": 100 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/+tools/components/insights-summary/insights-summary.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 16,
+      "classes": [
+        {
+          "name": "InsightsSummaryComponent",
+          "startLine": 11,
+          "endLine": 17,
+          "methods": [],
+          "properties": ["totalGames", "winRate", "wins", "losses", "draws"]
+        }
+      ],
+      "exports": [{ "name": "InsightsSummaryComponent", "line": 4, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 4,
+          "callerId": "file:src/app/components/+tools/components/insights-summary/insights-summary.component.ts"
+        },
+        {
+          "caller": "InsightsSummaryComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 12
+        },
+        {
+          "caller": "InsightsSummaryComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 13
+        },
+        {
+          "caller": "InsightsSummaryComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 14
+        },
+        {
+          "caller": "InsightsSummaryComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 15
+        },
+        {
+          "caller": "InsightsSummaryComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/+tools/models/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": { "importCount": 1, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/components/+tools/models/insights.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 38,
+      "metrics": { "importCount": 0, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/components/+tools/tools.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 377,
+      "nonEmptyLines": 337,
+      "classes": [
+        {
+          "name": "ToolsComponent",
+          "startLine": 38,
+          "endLine": 377,
+          "methods": [
+            "ngOnInit",
+            "onRouteReactivated",
+            "updateSeo",
+            "processGame",
+            "fetchGames",
+            "processGameBuffer",
+            "drainBuffer",
+            "applyFilters"
+          ],
+          "properties": [
+            "seo",
+            "lichessService",
+            "chessComService",
+            "store",
+            "cdr",
+            "$username",
+            "$usernameInvalid",
+            "$platform",
+            "$fromDate",
+            "$toDate",
+            "$timeControls",
+            "$isLoading",
+            "$insights",
+            "$isButtonDisabled",
+            "$gameCount",
+            "$gamesAnalyzed",
+            "$totalGames",
+            "$successVersion",
+            "$progress",
+            "$winRate",
+            "$topOpenings",
+            "$topOpponentsList",
+            "$timeControlStats",
+            "insights",
+            "openingMap",
+            "opponentMap",
+            "tcMap",
+            "gameBuffer",
+            "isProcessing"
+          ]
+        }
+      ],
+      "exports": [{ "name": "ToolsComponent", "line": 26, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 26,
+          "callerId": "file:src/app/components/+tools/tools.component.ts"
+        },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "inject", "lineNumber": 39 },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "inject", "lineNumber": 40 },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "inject", "lineNumber": 41 },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "inject", "lineNumber": 42 },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "inject", "lineNumber": 43 },
+        { "caller": "ngOnInit", "callee": "this.updateSeo", "lineNumber": 46 },
+        { "caller": "onRouteReactivated", "callee": "this.updateSeo", "lineNumber": 50 },
+        { "caller": "updateSeo", "callee": "this.seo.setSeo", "lineNumber": 54 },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "signal", "lineNumber": 57 },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "signal", "lineNumber": 58 },
+        {
+          "caller": "ToolsComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 59
+        },
+        {
+          "caller": "ToolsComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 60
+        },
+        {
+          "caller": "ToolsComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 61
+        },
+        {
+          "caller": "ToolsComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 62
+        },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "signal", "lineNumber": 64 },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "signal", "lineNumber": 65 },
+        {
+          "caller": "ToolsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 67
+        },
+        { "caller": "<anonymous@67:39>", "callee": "this.$isLoading", "lineNumber": 67 },
+        { "caller": "<anonymous@67:39>", "callee": "this.$username().trim", "lineNumber": 67 },
+        { "caller": "<anonymous@67:39>", "callee": "this.$username", "lineNumber": 67 },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "signal", "lineNumber": 69 },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "signal", "lineNumber": 70 },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "signal", "lineNumber": 71 },
+        { "caller": "ToolsComponent.<instance_initializer>", "callee": "signal", "lineNumber": 72 },
+        {
+          "caller": "ToolsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 74
+        },
+        { "caller": "<anonymous@74:31>", "callee": "this.$totalGames", "lineNumber": 75 },
+        { "caller": "<anonymous@74:31>", "callee": "this.$gamesAnalyzed", "lineNumber": 76 },
+        { "caller": "<anonymous@74:31>", "callee": "this.$gameCount", "lineNumber": 78 },
+        { "caller": "<anonymous@74:31>", "callee": "Math.round", "lineNumber": 79 },
+        { "caller": "<anonymous@74:31>", "callee": "Math.min", "lineNumber": 81 },
+        { "caller": "<anonymous@74:31>", "callee": "Math.round", "lineNumber": 81 },
+        {
+          "caller": "ToolsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 84
+        },
+        { "caller": "<anonymous@84:30>", "callee": "this.$insights", "lineNumber": 85 },
+        { "caller": "<anonymous@84:30>", "callee": "Math.round", "lineNumber": 87 },
+        {
+          "caller": "ToolsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 90
+        },
+        { "caller": "<anonymous@90:49>", "callee": "this.$insights", "lineNumber": 91 },
+        { "caller": "<anonymous@90:49>", "callee": "Math.max", "lineNumber": 93 },
+        { "caller": "<anonymous@90:49>", "callee": "data.openings.map", "lineNumber": 93 },
+        {
+          "caller": "<anonymous@90:49>",
+          "callee": "data.openings\n      .slice()\n      .sort((a, b) => b.count - a.count)\n      .slice(0, 10)\n      .map",
+          "lineNumber": 94
+        },
+        {
+          "caller": "<anonymous@90:49>",
+          "callee": "data.openings\n      .slice()\n      .sort((a, b) => b.count - a.count)\n      .slice",
+          "lineNumber": 94
+        },
+        {
+          "caller": "<anonymous@90:49>",
+          "callee": "data.openings\n      .slice()\n      .sort",
+          "lineNumber": 94
+        },
+        {
+          "caller": "<anonymous@90:49>",
+          "callee": "data.openings\n      .slice",
+          "lineNumber": 94
+        },
+        {
+          "caller": "ToolsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 108
+        },
+        { "caller": "<anonymous@108:54>", "callee": "this.$insights", "lineNumber": 109 },
+        { "caller": "<anonymous@108:54>", "callee": "Math.max", "lineNumber": 111 },
+        { "caller": "<anonymous@108:54>", "callee": "data.topOpponents.map", "lineNumber": 111 },
+        {
+          "caller": "<anonymous@108:54>",
+          "callee": "data.topOpponents\n      .slice()\n      .sort((a, b) => b.games - a.games)\n      .slice(0, 10)\n      .map",
+          "lineNumber": 112
+        },
+        {
+          "caller": "<anonymous@108:54>",
+          "callee": "data.topOpponents\n      .slice()\n      .sort((a, b) => b.games - a.games)\n      .slice",
+          "lineNumber": 112
+        },
+        {
+          "caller": "<anonymous@108:54>",
+          "callee": "data.topOpponents\n      .slice()\n      .sort",
+          "lineNumber": 112
+        },
+        {
+          "caller": "<anonymous@108:54>",
+          "callee": "data.topOpponents\n      .slice",
+          "lineNumber": 112
+        },
+        {
+          "caller": "ToolsComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 126
+        },
+        { "caller": "<anonymous@126:54>", "callee": "this.$insights", "lineNumber": 127 },
+        { "caller": "<anonymous@126:54>", "callee": "Math.max", "lineNumber": 129 },
+        { "caller": "<anonymous@126:54>", "callee": "data.timeControls.map", "lineNumber": 129 },
+        {
+          "caller": "<anonymous@126:54>",
+          "callee": "data.timeControls\n      .slice()\n      .sort((a, b) => b.total - a.total)\n      .map",
+          "lineNumber": 130
+        },
+        {
+          "caller": "<anonymous@126:54>",
+          "callee": "data.timeControls\n      .slice()\n      .sort",
+          "lineNumber": 130
+        },
+        {
+          "caller": "<anonymous@126:54>",
+          "callee": "data.timeControls\n      .slice",
+          "lineNumber": 130
+        },
+        {
+          "caller": "processGame",
+          "callee": "game.players.white.username?.toLowerCase",
+          "lineNumber": 152
+        },
+        {
+          "caller": "processGame",
+          "callee": "this.$username().trim().toLowerCase",
+          "lineNumber": 152
+        },
+        { "caller": "processGame", "callee": "this.$username().trim", "lineNumber": 152 },
+        { "caller": "processGame", "callee": "this.$username", "lineNumber": 152 },
+        { "caller": "processGame", "callee": "this.openingMap.has", "lineNumber": 178 },
+        { "caller": "processGame", "callee": "this.openingMap.set", "lineNumber": 179 },
+        { "caller": "processGame", "callee": "this.openingMap.get", "lineNumber": 187 },
+        { "caller": "processGame", "callee": "this.opponentMap.has", "lineNumber": 194 },
+        { "caller": "processGame", "callee": "this.opponentMap.set", "lineNumber": 195 },
+        { "caller": "processGame", "callee": "this.opponentMap.get", "lineNumber": 203 },
+        { "caller": "processGame", "callee": "this.tcMap.has", "lineNumber": 220 },
+        { "caller": "processGame", "callee": "this.tcMap.set", "lineNumber": 221 },
+        { "caller": "processGame", "callee": "this.tcMap.get", "lineNumber": 223 },
+        { "caller": "fetchGames", "callee": "this.$username().trim", "lineNumber": 231 },
+        { "caller": "fetchGames", "callee": "this.$username", "lineNumber": 231 },
+        { "caller": "fetchGames", "callee": "this.$isLoading.set", "lineNumber": 233 },
+        { "caller": "fetchGames", "callee": "this.$usernameInvalid.set", "lineNumber": 234 },
+        { "caller": "fetchGames", "callee": "this.$insights.set", "lineNumber": 235 },
+        { "caller": "fetchGames", "callee": "this.$gameCount.set", "lineNumber": 236 },
+        { "caller": "fetchGames", "callee": "this.$gamesAnalyzed.set", "lineNumber": 237 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 238 },
+        { "caller": "fetchGames", "callee": "this.$platform", "lineNumber": 265 },
+        { "caller": "fetchGames", "callee": "this.lichessService.profile", "lineNumber": 267 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 268 },
+        { "caller": "fetchGames", "callee": "this.chessComService.profile", "lineNumber": 270 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 271 },
+        { "caller": "fetchGames", "callee": "this.$totalGames.set", "lineNumber": 274 },
+        { "caller": "fetchGames", "callee": "this.$usernameInvalid.set", "lineNumber": 275 },
+        { "caller": "fetchGames", "callee": "this.$isLoading.set", "lineNumber": 276 },
+        { "caller": "fetchGames", "callee": "this.cdr.markForCheck", "lineNumber": 277 },
+        { "caller": "fetchGames", "callee": "this.$fromDate", "lineNumber": 281 },
+        { "caller": "fetchGames", "callee": "this.$toDate", "lineNumber": 282 },
+        { "caller": "fetchGames", "callee": "this.$timeControls", "lineNumber": 283 },
+        { "caller": "fetchGames", "callee": "new Date(fromDate).getTime", "lineNumber": 285 },
+        { "caller": "fetchGames", "callee": "new Date(toDate).getTime", "lineNumber": 286 },
+        { "caller": "fetchGames", "callee": "timeControlsToPerfType", "lineNumber": 287 },
+        { "caller": "fetchGames", "callee": "this.$platform", "lineNumber": 290 },
+        { "caller": "onGame", "callee": "this.gameBuffer.push", "lineNumber": 292 },
+        { "caller": "onGame", "callee": "this.$gameCount.update", "lineNumber": 293 },
+        { "caller": "onGame", "callee": "this.processGameBuffer", "lineNumber": 295 },
+        { "caller": "fetchGames", "callee": "this.lichessService.playerGames", "lineNumber": 298 },
+        { "caller": "onGame", "callee": "this.applyFilters", "lineNumber": 306 },
+        { "caller": "onGame", "callee": "this.gameBuffer.push", "lineNumber": 307 },
+        { "caller": "onGame", "callee": "this.$gameCount.update", "lineNumber": 308 },
+        { "caller": "onGame", "callee": "this.processGameBuffer", "lineNumber": 310 },
+        { "caller": "fetchGames", "callee": "this.chessComService.playerGames", "lineNumber": 313 },
+        { "caller": "fetchGames", "callee": "this.drainBuffer", "lineNumber": 315 },
+        { "caller": "fetchGames", "callee": "console.error", "lineNumber": 317 },
+        { "caller": "fetchGames", "callee": "Array.from", "lineNumber": 320 },
+        { "caller": "fetchGames", "callee": "this.openingMap.values", "lineNumber": 320 },
+        { "caller": "fetchGames", "callee": "Array.from", "lineNumber": 321 },
+        { "caller": "fetchGames", "callee": "this.opponentMap.values", "lineNumber": 321 },
+        { "caller": "fetchGames", "callee": "Array.from", "lineNumber": 322 },
+        { "caller": "fetchGames", "callee": "this.tcMap.values", "lineNumber": 322 },
+        { "caller": "fetchGames", "callee": "this.$insights.set", "lineNumber": 324 },
+        { "caller": "fetchGames", "callee": "this.$successVersion.update", "lineNumber": 326 },
+        { "caller": "fetchGames", "callee": "this.$isLoading.set", "lineNumber": 327 },
+        { "caller": "fetchGames", "callee": "this.cdr.markForCheck", "lineNumber": 328 },
+        { "caller": "processGameBuffer", "callee": "this.gameBuffer.splice", "lineNumber": 334 },
+        { "caller": "processGameBuffer", "callee": "this.processGame", "lineNumber": 336 },
+        {
+          "caller": "processGameBuffer",
+          "callee": "this.$gamesAnalyzed.update",
+          "lineNumber": 337
+        },
+        { "caller": "processGameBuffer", "callee": "this.cdr.markForCheck", "lineNumber": 339 },
+        { "caller": "<anonymous@340:25>", "callee": "setTimeout", "lineNumber": 340 },
+        { "caller": "drainBuffer", "callee": "Promise.resolve", "lineNumber": 346 },
+        { "caller": "check", "callee": "resolve", "lineNumber": 350 },
+        { "caller": "check", "callee": "requestAnimationFrame", "lineNumber": 352 },
+        { "caller": "<anonymous@347:24>", "callee": "requestAnimationFrame", "lineNumber": 355 },
+        { "caller": "applyFilters", "callee": "new Date(fromDate).getTime", "lineNumber": 365 },
+        { "caller": "applyFilters", "callee": "toEnd.setHours", "lineNumber": 368 },
+        { "caller": "applyFilters", "callee": "toEnd.getTime", "lineNumber": 369 },
+        { "caller": "applyFilters", "callee": "mapGameToTimeControlKey", "lineNumber": 372 }
+      ],
+      "metrics": { "importCount": 5, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/tool-page/tool-page.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 25,
+      "classes": [
+        {
+          "name": "ToolPage",
+          "startLine": 18,
+          "endLine": 30,
+          "methods": ["ngOnInit", "onRouteReactivated"],
+          "properties": ["seo", "tool", "page"]
+        }
+      ],
+      "exports": [{ "name": "ToolPage", "line": 13, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 13,
+          "callerId": "file:src/app/components/tool-page/tool-page.ts"
+        },
+        { "caller": "ToolPage.<instance_initializer>", "callee": "inject", "lineNumber": 19 },
+        { "caller": "ToolPage.<instance_initializer>", "callee": "inject", "lineNumber": 20 },
+        { "caller": "ngOnInit", "callee": "this.onRouteReactivated", "lineNumber": 24 },
+        { "caller": "onRouteReactivated", "callee": "this.seo.setSeo", "lineNumber": 28 }
+      ],
+      "metrics": { "importCount": 6, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/route-reuse-strategy.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 44,
+      "functions": [
+        { "name": "isRouteReactivatable", "startLine": 14, "endLine": 19, "params": ["component"] }
+      ],
+      "classes": [
+        {
+          "name": "ChessRootRouteReuseStrategy",
+          "startLine": 22,
+          "endLine": 54,
+          "methods": ["shouldDetach", "store", "shouldAttach", "retrieve", "routeKey"],
+          "properties": ["handles"]
+        }
+      ],
+      "exports": [
+        { "name": "isRouteReactivatable", "line": 14, "isDefault": false },
+        { "name": "ChessRootRouteReuseStrategy", "line": 21, "isDefault": false }
+      ],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 21,
+          "callerId": "file:src/app/route-reuse-strategy.ts"
+        },
+        { "caller": "shouldDetach", "callee": "this.routeKey", "lineNumber": 26 },
+        { "caller": "store", "callee": "this.routeKey", "lineNumber": 30 },
+        { "caller": "store", "callee": "this.handles.set", "lineNumber": 34 },
+        { "caller": "store", "callee": "this.handles.delete", "lineNumber": 36 },
+        { "caller": "shouldAttach", "callee": "this.routeKey", "lineNumber": 41 },
+        { "caller": "shouldAttach", "callee": "this.handles.has", "lineNumber": 42 },
+        { "caller": "retrieve", "callee": "this.routeKey", "lineNumber": 46 },
+        { "caller": "retrieve", "callee": "this.handles.get", "lineNumber": 47 },
+        { "caller": "routeKey", "callee": "REUSABLE_ROUTE_PATHS.has", "lineNumber": 52 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 2, "functionCount": 1, "classCount": 1 }
+    },
+    {
+      "path": "src/app/seo-pages.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 23,
+      "exports": [{ "name": "SEO_PAGES", "line": 3, "isDefault": false }],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/services/seo.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 56,
+      "nonEmptyLines": 47,
+      "classes": [
+        {
+          "name": "SeoService",
+          "startLine": 11,
+          "endLine": 56,
+          "methods": ["setSeo", "setCanonical"],
+          "properties": ["title", "meta", "document", "siteName", "defaultImage"]
+        }
+      ],
+      "exports": [{ "name": "SeoService", "line": 10, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 10,
+          "callerId": "file:src/app/services/seo.service.ts"
+        },
+        { "caller": "SeoService.<instance_initializer>", "callee": "inject", "lineNumber": 12 },
+        { "caller": "SeoService.<instance_initializer>", "callee": "inject", "lineNumber": 13 },
+        { "caller": "SeoService.<instance_initializer>", "callee": "inject", "lineNumber": 14 },
+        { "caller": "setSeo", "callee": "path.split", "lineNumber": 20 },
+        { "caller": "setSeo", "callee": "this.title.setTitle", "lineNumber": 23 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 25 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 27 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 28 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 29 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 30 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 34 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 35 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 36 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 38 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 39 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 40 },
+        { "caller": "setSeo", "callee": "this.meta.updateTag", "lineNumber": 41 },
+        { "caller": "setSeo", "callee": "this.setCanonical", "lineNumber": 43 },
+        { "caller": "setCanonical", "callee": "head.querySelector", "lineNumber": 48 },
+        { "caller": "setCanonical", "callee": "this.document.createElement", "lineNumber": 50 },
+        { "caller": "setCanonical", "callee": "head.appendChild", "lineNumber": 52 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    }
+  ],
+  "batchIndex": 3,
+  "runId": "e9360e20-b540-4d79-91e7-c59b2966bce7",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742"
+}

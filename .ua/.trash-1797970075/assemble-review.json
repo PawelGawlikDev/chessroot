@@ -1,0 +1,14 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 0,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "analysis-failures.json runId matches analysis-run.json; failedFiles is empty.",
+    "All 116 completed files are represented; assembled graph has 232 nodes and no missing node IDs or source file paths.",
+    "All importMap relationships whose source and target files are present have corresponding imports edges (145 total).",
+    "No recoverable malformed nodes or missing cross-batch import edges were found. No merge-script Fixed/Could not fix stderr report was provided, so its pattern counts could not be independently assessed."
+  ]
+}

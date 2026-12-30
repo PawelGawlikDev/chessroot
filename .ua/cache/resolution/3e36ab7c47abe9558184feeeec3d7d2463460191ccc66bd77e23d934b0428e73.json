@@ -1,0 +1,283 @@
+{
+  "input": "7be2b2ec8d3b1ce8e763df2d7a70f2b7665685509cc22a36b179b79e13aa6cbc",
+  "dependencies": [
+    {
+      "name": "tsConfigsByFile",
+      "operation": "get",
+      "key": "src/app/achievements/index.ts",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "get",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/types",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/types.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/metadata",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/metadata.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/avoid-the-flag-checkmate",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/avoid-the-flag-checkmate.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/block-check-with-checkmate",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/block-check-with-checkmate.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/castle-fork",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/castle-fork.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/checkmate-at-move-number",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/checkmate-at-move-number.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/consecutive-captures",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/consecutive-captures.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/dirty-wins",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/dirty-wins.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/double-check-checkmate",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/double-check-checkmate.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/first-capture",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/first-capture.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/game-checks",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/game-checks.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/lefong-trap",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/lefong-trap.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/mona-lisa-checkmate",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/mona-lisa-checkmate.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/move-checks",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/move-checks.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/oh-no-my-queen",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/oh-no-my-queen.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/pawn-storm-opening",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/pawn-storm-opening.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/piece-structures",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/piece-structures.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/rosen-trap",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/rosen-trap.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/royal-family-fork",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/royal-family-fork.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/smothered-mate",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/smothered-mate.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    }
+  ],
+  "result": [
+    "src/app/achievements/avoid-the-flag-checkmate.ts",
+    "src/app/achievements/block-check-with-checkmate.ts",
+    "src/app/achievements/castle-fork.ts",
+    "src/app/achievements/checkmate-at-move-number.ts",
+    "src/app/achievements/consecutive-captures.ts",
+    "src/app/achievements/dirty-wins.ts",
+    "src/app/achievements/double-check-checkmate.ts",
+    "src/app/achievements/first-capture.ts",
+    "src/app/achievements/game-checks.ts",
+    "src/app/achievements/lefong-trap.ts",
+    "src/app/achievements/metadata.ts",
+    "src/app/achievements/mona-lisa-checkmate.ts",
+    "src/app/achievements/move-checks.ts",
+    "src/app/achievements/oh-no-my-queen.ts",
+    "src/app/achievements/pawn-storm-opening.ts",
+    "src/app/achievements/piece-structures.ts",
+    "src/app/achievements/rosen-trap.ts",
+    "src/app/achievements/royal-family-fork.ts",
+    "src/app/achievements/smothered-mate.ts",
+    "src/app/achievements/types.ts"
+  ]
+}

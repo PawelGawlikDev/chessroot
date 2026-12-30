@@ -1,0 +1,352 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/services/chess-com.service.ts",
+      "type": "file",
+      "name": "chess-com.service.ts",
+      "filePath": "src/app/services/chess-com.service.ts",
+      "summary": "Integrates with the public Chess.com API to retrieve player profiles, archives, games, tournaments, and titled-player data, then normalizes responses into application models.",
+      "tags": ["service", "api-client", "chess-com", "data-mapping"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/services/chess-com.service.ts:ChessComService",
+      "type": "class",
+      "name": "ChessComService",
+      "filePath": "src/app/services/chess-com.service.ts",
+      "lineRange": [28, 436],
+      "summary": "Provides Chess.com endpoint access and converts platform payloads into shared game, profile, and tournament representations.",
+      "tags": ["service", "api-client", "data-mapping"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/services/chess-fetch.service.ts",
+      "type": "file",
+      "name": "chess-fetch.service.ts",
+      "filePath": "src/app/services/chess-fetch.service.ts",
+      "summary": "Centralizes HTTP access for chess-platform APIs, including retry behavior, OAuth headers, request cancellation, and streamed responses.",
+      "tags": ["service", "http-client", "retry", "oauth"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/services/chess-fetch.service.ts:ChessFetchService",
+      "type": "class",
+      "name": "ChessFetchService",
+      "filePath": "src/app/services/chess-fetch.service.ts",
+      "lineRange": [18, 127],
+      "summary": "Builds authenticated request headers and handles regular or streaming HTTP requests with cancellation, retry, and server-error handling.",
+      "tags": ["service", "http-client", "oauth", "streaming"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/services/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/app/services/index.ts",
+      "summary": "Barrel module re-exporting the application's service classes for convenient imports.",
+      "tags": ["barrel", "service", "exports"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/services/lichess-auth.service.ts",
+      "type": "file",
+      "name": "lichess-auth.service.ts",
+      "filePath": "src/app/services/lichess-auth.service.ts",
+      "summary": "Manages browser-side Lichess OAuth login, session restoration, username lookup, logout, and token propagation to the shared fetch service.",
+      "tags": ["service", "authentication", "oauth", "lichess"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/services/lichess-auth.service.ts:LichessAuthService",
+      "type": "class",
+      "name": "LichessAuthService",
+      "filePath": "src/app/services/lichess-auth.service.ts",
+      "lineRange": [20, 123],
+      "summary": "Coordinates OAuth authorization and token lifecycle, persists user identity, and initializes or clears authenticated application state.",
+      "tags": ["service", "authentication", "oauth", "session-management"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/services/lichess.service.ts",
+      "type": "file",
+      "name": "lichess.service.ts",
+      "filePath": "src/app/services/lichess.service.ts",
+      "summary": "Retrieves Lichess profiles, tournaments, games, team members, and game records, streaming newline-delimited data and mapping it to application models.",
+      "tags": ["service", "api-client", "lichess", "data-mapping"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/services/lichess.service.ts:LichessService",
+      "type": "class",
+      "name": "LichessService",
+      "filePath": "src/app/services/lichess.service.ts",
+      "lineRange": [25, 367],
+      "summary": "Wraps Lichess API operations and converts streamed or JSON responses into normalized profile, tournament, and game data.",
+      "tags": ["service", "api-client", "lichess", "streaming"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/services/local-storage.service.ts",
+      "type": "file",
+      "name": "local-storage.service.ts",
+      "filePath": "src/app/services/local-storage.service.ts",
+      "summary": "Provides browser-safe typed access to localStorage and sessionStorage, serializing values as JSON and avoiding storage access during server rendering.",
+      "tags": ["service", "storage", "serialization", "ssr"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/services/local-storage.service.ts:LocalStorageService",
+      "type": "class",
+      "name": "LocalStorageService",
+      "filePath": "src/app/services/local-storage.service.ts",
+      "lineRange": [7, 48],
+      "summary": "Selects browser storage when available and exposes typed read, write, remove, existence, and clear operations.",
+      "tags": ["service", "storage", "serialization", "ssr"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/services/opening-book.service.ts",
+      "type": "file",
+      "name": "opening-book.service.ts",
+      "filePath": "src/app/services/opening-book.service.ts",
+      "summary": "Maintains opening-book settings and retrieves configured move suggestions with an in-memory cache and error fallback.",
+      "tags": ["service", "opening-book", "cache", "signals"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/services/opening-book.service.ts:OpeningBookService",
+      "type": "class",
+      "name": "OpeningBookService",
+      "filePath": "src/app/services/opening-book.service.ts",
+      "lineRange": [14, 88],
+      "summary": "Updates reactive opening-book configuration and fetches, maps, caches, or clears opening move data.",
+      "tags": ["service", "opening-book", "cache", "signals"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/services/opening-graph.service.ts",
+      "type": "file",
+      "name": "opening-graph.service.ts",
+      "filePath": "src/app/services/opening-graph.service.ts",
+      "summary": "Builds and queries an in-memory graph of chess positions, aggregating game outcomes and opening-book move statistics by FEN.",
+      "tags": ["service", "opening-graph", "chess-analysis", "statistics"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/services/opening-graph.service.ts:emptyStats",
+      "type": "function",
+      "name": "emptyStats",
+      "filePath": "src/app/services/opening-graph.service.ts",
+      "lineRange": [13, 22],
+      "summary": "Creates a zero-valued move-statistics record used when a position has no accumulated statistics.",
+      "tags": ["helper", "statistics", "opening-graph"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/services/opening-graph.service.ts:OpeningGraphService",
+      "type": "class",
+      "name": "OpeningGraphService",
+      "filePath": "src/app/services/opening-graph.service.ts",
+      "lineRange": [33, 231],
+      "summary": "Accumulates games into position nodes, merges move statistics, and exposes position details, candidate moves, and associated game results.",
+      "tags": ["service", "opening-graph", "chess-analysis", "statistics"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/services/opening-manager.service.ts",
+      "type": "file",
+      "name": "opening-manager.service.ts",
+      "filePath": "src/app/services/opening-manager.service.ts",
+      "summary": "Maintains a reactive variation tree for opening exploration, supporting navigation, insertion, deletion, and promotion of move lines.",
+      "tags": ["service", "opening-explorer", "signals", "tree-structure"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/services/opening-manager.service.ts:OpeningManagerService",
+      "type": "class",
+      "name": "OpeningManagerService",
+      "filePath": "src/app/services/opening-manager.service.ts",
+      "lineRange": [7, 138],
+      "summary": "Owns the opening move tree and current position, deriving navigation state and applying edits to variations.",
+      "tags": ["service", "opening-explorer", "signals", "tree-structure"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/services/sound.service.ts",
+      "type": "file",
+      "name": "sound.service.ts",
+      "filePath": "src/app/services/sound.service.ts",
+      "summary": "Controls chess-move sound preferences and lazily caches audio elements for playback of effects selected from SAN notation.",
+      "tags": ["service", "audio", "preferences", "cache"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/services/sound.service.ts:effectForSan",
+      "type": "function",
+      "name": "effectForSan",
+      "filePath": "src/app/services/sound.service.ts",
+      "lineRange": [60, 64],
+      "summary": "Maps SAN move notation to the corresponding sound effect, distinguishing checks, captures, and ordinary moves.",
+      "tags": ["helper", "audio", "chess-notation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/services/sound.service.ts:SoundService",
+      "type": "class",
+      "name": "SoundService",
+      "filePath": "src/app/services/sound.service.ts",
+      "lineRange": [17, 58],
+      "summary": "Stores the enabled preference and plays cached audio effects for chess moves while reporting playback failures.",
+      "tags": ["service", "audio", "preferences", "cache"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/services/stockfish-analysis.service.ts",
+      "type": "file",
+      "name": "stockfish-analysis.service.ts",
+      "filePath": "src/app/services/stockfish-analysis.service.ts",
+      "summary": "Coordinates Stockfish engine lifecycle and reactive position analysis, exposing configurable search settings and ranked principal variations.",
+      "tags": ["service", "chess-analysis", "stockfish", "signals"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/services/stockfish-analysis.service.ts:emptyResult",
+      "type": "function",
+      "name": "emptyResult",
+      "filePath": "src/app/services/stockfish-analysis.service.ts",
+      "lineRange": [18, 23],
+      "summary": "Creates an empty analysis result for initial, stopped, or reset engine state.",
+      "tags": ["helper", "chess-analysis", "state"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/services/stockfish-analysis.service.ts:StockfishAnalysisService",
+      "type": "class",
+      "name": "StockfishAnalysisService",
+      "filePath": "src/app/services/stockfish-analysis.service.ts",
+      "lineRange": [26, 183],
+      "summary": "Starts and controls the UCI engine, reacts to analysis callbacks, bounds user settings, and publishes current analysis lines and errors.",
+      "tags": ["service", "chess-analysis", "stockfish", "signals"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/utils/uci-engine.ts",
+      "type": "file",
+      "name": "uci-engine.ts",
+      "filePath": "src/app/utils/uci-engine.ts",
+      "summary": "Implements a Web Worker-backed UCI protocol client that manages engine readiness, search commands, and parsed analysis updates.",
+      "tags": ["utility", "uci-protocol", "web-worker", "chess-analysis"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/utils/uci-engine.ts:UciEngine",
+      "type": "class",
+      "name": "UciEngine",
+      "filePath": "src/app/utils/uci-engine.ts",
+      "lineRange": [22, 160],
+      "summary": "Owns the Stockfish worker and translates UCI output into readiness, search-state, error, and ranked principal-variation callbacks.",
+      "tags": ["utility", "uci-protocol", "web-worker", "chess-analysis"],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/services/chess-com.service.ts",
+      "target": "class:src/app/services/chess-com.service.ts:ChessComService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/chess-fetch.service.ts",
+      "target": "class:src/app/services/chess-fetch.service.ts:ChessFetchService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/lichess-auth.service.ts",
+      "target": "class:src/app/services/lichess-auth.service.ts:LichessAuthService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/lichess.service.ts",
+      "target": "class:src/app/services/lichess.service.ts:LichessService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/local-storage.service.ts",
+      "target": "class:src/app/services/local-storage.service.ts:LocalStorageService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/opening-book.service.ts",
+      "target": "class:src/app/services/opening-book.service.ts:OpeningBookService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/opening-graph.service.ts",
+      "target": "function:src/app/services/opening-graph.service.ts:emptyStats",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/opening-graph.service.ts",
+      "target": "class:src/app/services/opening-graph.service.ts:OpeningGraphService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/opening-manager.service.ts",
+      "target": "class:src/app/services/opening-manager.service.ts:OpeningManagerService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/sound.service.ts",
+      "target": "function:src/app/services/sound.service.ts:effectForSan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/sound.service.ts",
+      "target": "class:src/app/services/sound.service.ts:SoundService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/stockfish-analysis.service.ts",
+      "target": "function:src/app/services/stockfish-analysis.service.ts:emptyResult",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/stockfish-analysis.service.ts",
+      "target": "class:src/app/services/stockfish-analysis.service.ts:StockfishAnalysisService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/utils/uci-engine.ts",
+      "target": "class:src/app/utils/uci-engine.ts:UciEngine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

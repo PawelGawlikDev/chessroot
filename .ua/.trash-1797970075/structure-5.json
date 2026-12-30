@@ -1,0 +1,503 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 12,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": { "succeeded": 12, "failed": 0 },
+    "callGraph": { "succeeded": 12, "failed": 0, "skipped": 0 }
+  },
+  "sourceHashes": {
+    "src/app/state/actions/explorer.actions.ts": "12a78c29b08ca914e67d2b2bac8915a9c2fa6de87012a5ee2011982298ca4ba4",
+    "src/app/state/actions/index.ts": "f31c65bc79042930ccb3790874183947c543f4fec86fbbc624632867a9223f15",
+    "src/app/state/actions/user-data.actions.ts": "d73963bd4e67b048efd7fea3bc2d27a86b903bb14c376d027a60bd33aafd0700",
+    "src/app/state/effects/explorer.effects.ts": "83da32ba9feaad4225473c4556ae570023ef32353c2de4372aa239d255e09915",
+    "src/app/state/effects/index.ts": "f5d227682e15017df8fd3e5c16e5a00e4b78db1d4cfa58c5e1691a3bc0b8ee39",
+    "src/app/state/index.ts": "22658bba6f802ad6e2fd5bf182e2fc6bbf113761a371fcd1fd2a9543c852d715",
+    "src/app/state/reducers/explorer.reducer.ts": "50a04da5d6d61eb5cf0a15bb187710d08824443be16750ecf6ff6865d04cb5b9",
+    "src/app/state/reducers/index.ts": "cc5bebb9980ca93b45ecfdaabd1457e77a5d7eb425a67cff00566ef01ea8769b",
+    "src/app/state/reducers/user-data.reducer.ts": "d589071b5ff7d52fa1f9ca0229ddaa595d139cabe22b7db3fec377231dee26cd",
+    "src/app/state/selectors/explorer.selectors.ts": "2ad9ab11bf8d2c083c1222833f4cfb79e99ca1d43a254d0948fb1e2a7c35d6bb",
+    "src/app/state/selectors/index.ts": "3e8685d650958591faa5a94a9911015d640ef0a154a5259974bc429c5de8f9a2",
+    "src/app/state/selectors/user-data.selectors.ts": "a19f27c0acd62ce26baf76f6b7f2fe1294ef71ab567ce2e2273754a2d6a6989c"
+  },
+  "results": [
+    {
+      "path": "src/app/state/actions/explorer.actions.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 10,
+      "exports": [{ "name": "ExplorerActions", "line": 5, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "createActionGroup",
+          "lineNumber": 5,
+          "callerId": "file:src/app/state/actions/explorer.actions.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "props",
+          "lineNumber": 8,
+          "callerId": "file:src/app/state/actions/explorer.actions.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "props",
+          "lineNumber": 9,
+          "callerId": "file:src/app/state/actions/explorer.actions.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "emptyProps",
+          "lineNumber": 10,
+          "callerId": "file:src/app/state/actions/explorer.actions.ts"
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/state/actions/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "metrics": { "importCount": 2, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/state/actions/user-data.actions.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 13,
+      "exports": [{ "name": "UserActions", "line": 6, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "createActionGroup",
+          "lineNumber": 6,
+          "callerId": "file:src/app/state/actions/user-data.actions.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "props",
+          "lineNumber": 9,
+          "callerId": "file:src/app/state/actions/user-data.actions.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "props",
+          "lineNumber": 10,
+          "callerId": "file:src/app/state/actions/user-data.actions.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "props",
+          "lineNumber": 11,
+          "callerId": "file:src/app/state/actions/user-data.actions.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "props",
+          "lineNumber": 12,
+          "callerId": "file:src/app/state/actions/user-data.actions.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "props",
+          "lineNumber": 13,
+          "callerId": "file:src/app/state/actions/user-data.actions.ts"
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/state/effects/explorer.effects.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 26,
+      "classes": [
+        {
+          "name": "ExplorerEffects",
+          "startLine": 10,
+          "endLine": 29,
+          "methods": [],
+          "properties": ["actions$", "bookService", "lichessAuthService", "fetchBook$"]
+        }
+      ],
+      "exports": [{ "name": "ExplorerEffects", "line": 9, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 9,
+          "callerId": "file:src/app/state/effects/explorer.effects.ts"
+        },
+        {
+          "caller": "ExplorerEffects.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 11
+        },
+        {
+          "caller": "ExplorerEffects.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 12
+        },
+        {
+          "caller": "ExplorerEffects.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 13
+        },
+        {
+          "caller": "ExplorerEffects.<instance_initializer>",
+          "callee": "createEffect",
+          "lineNumber": 15
+        },
+        { "caller": "<anonymous@15:36>", "callee": "this.actions$.pipe", "lineNumber": 16 },
+        { "caller": "<anonymous@15:36>", "callee": "ofType", "lineNumber": 17 },
+        { "caller": "<anonymous@15:36>", "callee": "switchMap", "lineNumber": 18 },
+        {
+          "caller": "<anonymous@18:17>",
+          "callee": "this.lichessAuthService.isLoggedIn",
+          "lineNumber": 19
+        },
+        { "caller": "<anonymous@18:17>", "callee": "of", "lineNumber": 20 },
+        {
+          "caller": "<anonymous@18:17>",
+          "callee": "ExplorerActions.fetchBookFailure",
+          "lineNumber": 20
+        },
+        {
+          "caller": "<anonymous@18:17>",
+          "callee": "from(this.bookService.fetchBookMoves(fen)).pipe",
+          "lineNumber": 22
+        },
+        { "caller": "<anonymous@18:17>", "callee": "from", "lineNumber": 22 },
+        {
+          "caller": "<anonymous@18:17>",
+          "callee": "this.bookService.fetchBookMoves",
+          "lineNumber": 22
+        },
+        { "caller": "<anonymous@18:17>", "callee": "map", "lineNumber": 23 },
+        {
+          "caller": "<anonymous@23:15>",
+          "callee": "ExplorerActions.fetchBookSuccess",
+          "lineNumber": 23
+        },
+        { "caller": "<anonymous@18:17>", "callee": "catchError", "lineNumber": 24 },
+        { "caller": "<anonymous@24:22>", "callee": "of", "lineNumber": 24 },
+        {
+          "caller": "<anonymous@24:22>",
+          "callee": "ExplorerActions.fetchBookFailure",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/state/effects/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "exports": [{ "name": "ExplorerEffects", "line": 1, "isDefault": false }],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/state/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 4,
+      "nonEmptyLines": 4,
+      "metrics": { "importCount": 4, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/state/reducers/explorer.reducer.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 31,
+      "functions": [
+        {
+          "name": "explorerReducer.arguments[1].arguments[1]",
+          "startLine": 18,
+          "endLine": 24,
+          "params": ["state"],
+          "returnType": "ExplorerState"
+        },
+        {
+          "name": "explorerReducer.arguments[2].arguments[1]",
+          "startLine": 25,
+          "endLine": 28,
+          "params": ["state", "{ bookMoves }"],
+          "returnType": "ExplorerState"
+        },
+        {
+          "name": "explorerReducer.arguments[3].arguments[1]",
+          "startLine": 29,
+          "endLine": 35,
+          "params": ["state"],
+          "returnType": "ExplorerState"
+        }
+      ],
+      "exports": [
+        { "name": "EXPLORER_FEATURE_KEY", "line": 6, "isDefault": false },
+        { "name": "initialExplorerState", "line": 12, "isDefault": false },
+        { "name": "explorerReducer", "line": 16, "isDefault": false }
+      ],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "createReducer",
+          "lineNumber": 16,
+          "callerId": "file:src/app/state/reducers/explorer.reducer.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "on",
+          "lineNumber": 18,
+          "callerId": "file:src/app/state/reducers/explorer.reducer.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "on",
+          "lineNumber": 25,
+          "callerId": "file:src/app/state/reducers/explorer.reducer.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "on",
+          "lineNumber": 29,
+          "callerId": "file:src/app/state/reducers/explorer.reducer.ts"
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 3, "functionCount": 3, "classCount": 0 }
+    },
+    {
+      "path": "src/app/state/reducers/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "metrics": { "importCount": 2, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/state/reducers/user-data.reducer.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 19,
+      "functions": [
+        {
+          "name": "userDataReducer.arguments[1].arguments[1]",
+          "startLine": 17,
+          "endLine": 17,
+          "params": ["state", "{ platform }"]
+        },
+        {
+          "name": "userDataReducer.arguments[2].arguments[1]",
+          "startLine": 18,
+          "endLine": 18,
+          "params": ["state", "{ playerColor }"]
+        },
+        {
+          "name": "userDataReducer.arguments[3].arguments[1]",
+          "startLine": 19,
+          "endLine": 19,
+          "params": ["state", "{ fromDate }"]
+        },
+        {
+          "name": "userDataReducer.arguments[4].arguments[1]",
+          "startLine": 20,
+          "endLine": 20,
+          "params": ["state", "{ toDate }"]
+        },
+        {
+          "name": "userDataReducer.arguments[5].arguments[1]",
+          "startLine": 21,
+          "endLine": 21,
+          "params": ["state", "{ timeControls }"]
+        }
+      ],
+      "exports": [
+        { "name": "initialUserDataState", "line": 7, "isDefault": false },
+        { "name": "userDataReducer", "line": 15, "isDefault": false }
+      ],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "createReducer",
+          "lineNumber": 15,
+          "callerId": "file:src/app/state/reducers/user-data.reducer.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "on",
+          "lineNumber": 17,
+          "callerId": "file:src/app/state/reducers/user-data.reducer.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "on",
+          "lineNumber": 18,
+          "callerId": "file:src/app/state/reducers/user-data.reducer.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "on",
+          "lineNumber": 19,
+          "callerId": "file:src/app/state/reducers/user-data.reducer.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "on",
+          "lineNumber": 20,
+          "callerId": "file:src/app/state/reducers/user-data.reducer.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "on",
+          "lineNumber": 21,
+          "callerId": "file:src/app/state/reducers/user-data.reducer.ts"
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 2, "functionCount": 5, "classCount": 0 }
+    },
+    {
+      "path": "src/app/state/selectors/explorer.selectors.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "selectBookMoves.arguments[1]",
+          "startLine": 6,
+          "endLine": 6,
+          "params": ["state"]
+        }
+      ],
+      "exports": [
+        { "name": "selectExplorerState", "line": 4, "isDefault": false },
+        { "name": "selectBookMoves", "line": 6, "isDefault": false }
+      ],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "createFeatureSelector",
+          "lineNumber": 4,
+          "callerId": "file:src/app/state/selectors/explorer.selectors.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "createSelector",
+          "lineNumber": 6,
+          "callerId": "file:src/app/state/selectors/explorer.selectors.ts"
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 2, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/state/selectors/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "metrics": { "importCount": 2, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/state/selectors/user-data.selectors.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "selectPlatform.arguments[1]",
+          "startLine": 9,
+          "endLine": 9,
+          "params": ["state"]
+        },
+        {
+          "name": "selectPlayerColor.arguments[1]",
+          "startLine": 11,
+          "endLine": 11,
+          "params": ["state"]
+        },
+        {
+          "name": "selectFromDate.arguments[1]",
+          "startLine": 13,
+          "endLine": 13,
+          "params": ["state"]
+        },
+        {
+          "name": "selectToDate.arguments[1]",
+          "startLine": 15,
+          "endLine": 15,
+          "params": ["state"]
+        },
+        {
+          "name": "selectTimeControls.arguments[1]",
+          "startLine": 19,
+          "endLine": 19,
+          "params": ["state"]
+        }
+      ],
+      "exports": [
+        { "name": "USER_DATA_FEATURE_KEY", "line": 5, "isDefault": false },
+        { "name": "selectUserDataState", "line": 7, "isDefault": false },
+        { "name": "selectPlatform", "line": 9, "isDefault": false },
+        { "name": "selectPlayerColor", "line": 11, "isDefault": false },
+        { "name": "selectFromDate", "line": 13, "isDefault": false },
+        { "name": "selectToDate", "line": 15, "isDefault": false },
+        { "name": "selectTimeControls", "line": 17, "isDefault": false }
+      ],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "createFeatureSelector",
+          "lineNumber": 7,
+          "callerId": "file:src/app/state/selectors/user-data.selectors.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "createSelector",
+          "lineNumber": 9,
+          "callerId": "file:src/app/state/selectors/user-data.selectors.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "createSelector",
+          "lineNumber": 11,
+          "callerId": "file:src/app/state/selectors/user-data.selectors.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "createSelector",
+          "lineNumber": 13,
+          "callerId": "file:src/app/state/selectors/user-data.selectors.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "createSelector",
+          "lineNumber": 15,
+          "callerId": "file:src/app/state/selectors/user-data.selectors.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "createSelector",
+          "lineNumber": 17,
+          "callerId": "file:src/app/state/selectors/user-data.selectors.ts"
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 7, "functionCount": 5, "classCount": 0 }
+    }
+  ],
+  "batchIndex": 5,
+  "runId": "84bc38f4-7ff2-4435-b6a4-adcf3881e136",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742"
+}

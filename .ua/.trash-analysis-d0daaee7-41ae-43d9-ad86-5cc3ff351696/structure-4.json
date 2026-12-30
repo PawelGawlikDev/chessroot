@@ -1,0 +1,1290 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 12,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": { "succeeded": 12, "failed": 0 },
+    "callGraph": { "succeeded": 12, "failed": 0, "skipped": 0 }
+  },
+  "sourceHashes": {
+    "src/app/services/chess-com.service.ts": "b6bd6ee09daa467e985a7a3410e894b9e21601bdcea58a92ff5f25a4f2cb089b",
+    "src/app/services/chess-fetch.service.ts": "e32e0957c28ac242f7c9ac3ffe9f96df7ad7258dd92a8cc0689419bcfee3cc7e",
+    "src/app/services/index.ts": "96297d4e65fcd03f80b1f4652fcce04374e6fc1501e8599e770aa87b30d5de15",
+    "src/app/services/lichess-auth.service.ts": "1c945bc8a1c8017700862301bd9d58ece81168b3ad312afd6798d908328287ef",
+    "src/app/services/lichess.service.ts": "36a35d595eed4af3cabbb4ff2cc0a4e6943cfc712e1ab6f173761a4e78739f22",
+    "src/app/services/local-storage.service.ts": "0f277ede6227a8fa2407d67a89002232119f1991c6dabfcbdcfa333b66ec7e65",
+    "src/app/services/opening-book.service.ts": "99a1036a2652ca81ccbef800a035cc004ec303c239fadfb3ca56ebb51c0e12eb",
+    "src/app/services/opening-graph.service.ts": "a4af838c224b3100bcb01e87a9729fa73df5ee638c17283f880929e6b6e9145c",
+    "src/app/services/opening-manager.service.ts": "00c824576eb013f26b06bb01b1498e204c21740bfc715fea7abecd7578989ad8",
+    "src/app/services/sound.service.ts": "351a8637c803907ee420594723c2cf59d584641d3ee42d02d7e83c4a1ca0f287",
+    "src/app/services/stockfish-analysis.service.ts": "3edcdeed6a86164f0d0c5b0727a7ac24188f7a027960bae380f3976b60500185",
+    "src/app/utils/uci-engine.ts": "9808ec9b8de3ed59302cc0fd5d90aba132b3eccf71909309260cf51461bc7a92"
+  },
+  "results": [
+    {
+      "path": "src/app/services/chess-com.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 436,
+      "nonEmptyLines": 383,
+      "classes": [
+        {
+          "name": "ChessComService",
+          "startLine": 28,
+          "endLine": 436,
+          "methods": [
+            "normalizeUsername",
+            "profile",
+            "archives",
+            "archive",
+            "playerGamesForMonth",
+            "playerGames",
+            "tournamentGames",
+            "game",
+            "botAccounts",
+            "titledPlayers",
+            "stats",
+            "tournament",
+            "formatTournament",
+            "getLinkToGame",
+            "formatGame",
+            "getResult",
+            "getTimeControl",
+            "swapColor",
+            "formatGamePlayer",
+            "formatProfile",
+            "sumValuesOfObject",
+            "getResultStringForColor"
+          ],
+          "properties": ["fetchService"]
+        }
+      ],
+      "exports": [{ "name": "ChessComService", "line": 25, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 25,
+          "callerId": "file:src/app/services/chess-com.service.ts"
+        },
+        {
+          "caller": "ChessComService.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 29
+        },
+        { "caller": "normalizeUsername", "callee": "encodeURIComponent", "lineNumber": 32 },
+        {
+          "caller": "normalizeUsername",
+          "callee": "username.trim().toLowerCase",
+          "lineNumber": 32
+        },
+        { "caller": "normalizeUsername", "callee": "username.trim", "lineNumber": 32 },
+        { "caller": "profile", "callee": "this.normalizeUsername", "lineNumber": 36 },
+        { "caller": "profile", "callee": "this.fetchService.fetchFromEndpoint", "lineNumber": 37 },
+        {
+          "caller": "profile",
+          "callee": "this.fetchService.checkForServerError",
+          "lineNumber": 40
+        },
+        { "caller": "profile", "callee": "this.stats", "lineNumber": 42 },
+        { "caller": "profile", "callee": "response.json", "lineNumber": 43 },
+        { "caller": "profile", "callee": "this.formatProfile", "lineNumber": 44 },
+        { "caller": "archives", "callee": "this.normalizeUsername", "lineNumber": 48 },
+        { "caller": "archives", "callee": "this.fetchService.fetchFromEndpoint", "lineNumber": 49 },
+        {
+          "caller": "archives",
+          "callee": "this.fetchService.checkForServerError",
+          "lineNumber": 52
+        },
+        { "caller": "archives", "callee": "response.json", "lineNumber": 53 },
+        { "caller": "archive", "callee": "this.fetchService.fetchFromEndpoint", "lineNumber": 57 },
+        {
+          "caller": "archive",
+          "callee": "this.fetchService.checkForServerError",
+          "lineNumber": 58
+        },
+        { "caller": "archive", "callee": "response.json", "lineNumber": 59 },
+        { "caller": "playerGamesForMonth", "callee": "this.normalizeUsername", "lineNumber": 68 },
+        {
+          "caller": "playerGamesForMonth",
+          "callee": "('0' + month.toString()).slice",
+          "lineNumber": 69
+        },
+        { "caller": "playerGamesForMonth", "callee": "month.toString", "lineNumber": 69 },
+        { "caller": "playerGamesForMonth", "callee": "this.archive", "lineNumber": 70 },
+        { "caller": "playerGamesForMonth", "callee": "callback", "lineNumber": 74 },
+        { "caller": "playerGamesForMonth", "callee": "this.formatGame", "lineNumber": 74 },
+        { "caller": "playerGames", "callee": "params.since.toString", "lineNumber": 83 },
+        { "caller": "playerGames", "callee": "Promise.all", "lineNumber": 87 },
+        { "caller": "playerGames", "callee": "this.archives", "lineNumber": 88 },
+        { "caller": "playerGames", "callee": "this.titledPlayers", "lineNumber": 89 },
+        { "caller": "playerGames", "callee": "data.archives.reverse", "lineNumber": 94 },
+        { "caller": "playerGames", "callee": "this.archive", "lineNumber": 98 },
+        { "caller": "playerGames", "callee": "json.games.reverse", "lineNumber": 99 },
+        { "caller": "playerGames", "callee": "callback", "lineNumber": 118 },
+        { "caller": "playerGames", "callee": "this.formatGame", "lineNumber": 118 },
+        { "caller": "tournamentGames", "callee": "this.titledPlayers", "lineNumber": 124 },
+        {
+          "caller": "tournamentGames",
+          "callee": "this.fetchService.fetchFromEndpoint",
+          "lineNumber": 126
+        },
+        {
+          "caller": "tournamentGames",
+          "callee": "this.fetchService.checkForServerError",
+          "lineNumber": 129
+        },
+        { "caller": "tournamentGames", "callee": "response.json", "lineNumber": 130 },
+        {
+          "caller": "tournamentGames",
+          "callee": "this.fetchService.fetchFromEndpoint(url).then",
+          "lineNumber": 137
+        },
+        {
+          "caller": "tournamentGames",
+          "callee": "this.fetchService.fetchFromEndpoint",
+          "lineNumber": 137
+        },
+        { "caller": "<anonymous@137:77>", "callee": "r.json", "lineNumber": 137 },
+        { "caller": "tournamentGames", "callee": "gameArchive.games.forEach", "lineNumber": 138 },
+        { "caller": "<anonymous@138:31>", "callee": "callback", "lineNumber": 139 },
+        { "caller": "<anonymous@138:31>", "callee": "this.formatGame", "lineNumber": 139 },
+        { "caller": "game", "callee": "new URL(url).pathname.split", "lineNumber": 144 },
+        { "caller": "game", "callee": "this.fetchService.fetchFromEndpoint", "lineNumber": 145 },
+        { "caller": "game", "callee": "response.json", "lineNumber": 148 },
+        { "caller": "game", "callee": "data.game.pgnHeaders.Date.split", "lineNumber": 150 },
+        { "caller": "game", "callee": "this.archive", "lineNumber": 152 },
+        { "caller": "game", "callee": "this.normalizeUsername", "lineNumber": 153 },
+        { "caller": "game", "callee": "this.formatGame", "lineNumber": 157 },
+        { "caller": "botAccounts", "callee": "Array.from", "lineNumber": 167 },
+        { "caller": "titledPlayers", "callee": "titles.filter", "lineNumber": 176 },
+        { "caller": "titledPlayers", "callee": "Promise.all", "lineNumber": 177 },
+        { "caller": "titledPlayers", "callee": "activeTitles.map", "lineNumber": 178 },
+        {
+          "caller": "<anonymous@178:24>",
+          "callee": "this.fetchService\n          .fetchFromEndpoint(`https://api.chess.com/pub/titled/${title}`)\n          .then",
+          "lineNumber": 179
+        },
+        {
+          "caller": "<anonymous@178:24>",
+          "callee": "this.fetchService\n          .fetchFromEndpoint",
+          "lineNumber": 179
+        },
+        { "caller": "<anonymous@181:17>", "callee": "r.json", "lineNumber": 181 },
+        { "caller": "titledPlayers", "callee": "responses.forEach", "lineNumber": 185 },
+        { "caller": "<anonymous@185:23>", "callee": "data.players.forEach", "lineNumber": 187 },
+        { "caller": "<anonymous@187:28>", "callee": "player.toLowerCase", "lineNumber": 187 },
+        { "caller": "titledPlayers", "callee": "titles.includes", "lineNumber": 190 },
+        { "caller": "titledPlayers", "callee": "this.botAccounts", "lineNumber": 191 },
+        { "caller": "stats", "callee": "this.normalizeUsername", "lineNumber": 200 },
+        { "caller": "stats", "callee": "this.fetchService.fetchFromEndpoint", "lineNumber": 201 },
+        { "caller": "stats", "callee": "this.fetchService.checkForServerError", "lineNumber": 204 },
+        { "caller": "stats", "callee": "response.json", "lineNumber": 205 },
+        {
+          "caller": "tournament",
+          "callee": "this.fetchService.fetchFromEndpoint",
+          "lineNumber": 210
+        },
+        {
+          "caller": "tournament",
+          "callee": "this.fetchService.checkForServerError",
+          "lineNumber": 211
+        },
+        { "caller": "tournament", "callee": "response.json", "lineNumber": 212 },
+        { "caller": "tournament", "callee": "this.formatTournament", "lineNumber": 213 },
+        { "caller": "formatTournament", "callee": "json.url.substring", "lineNumber": 217 },
+        { "caller": "formatTournament", "callee": "json.url.lastIndexOf", "lineNumber": 217 },
+        { "caller": "formatTournament", "callee": "this.getTimeControl", "lineNumber": 226 },
+        { "caller": "formatGame", "callee": "json.url.substring", "lineNumber": 242 },
+        { "caller": "formatGame", "callee": "json.url.lastIndexOf", "lineNumber": 242 },
+        { "caller": "formatGame", "callee": "parseGame", "lineNumber": 243 },
+        {
+          "caller": "formatGame",
+          "callee": "[openingName, openingVariation, openingSubVariation]\n      .filter(Boolean)\n      .join",
+          "lineNumber": 250
+        },
+        {
+          "caller": "formatGame",
+          "callee": "[openingName, openingVariation, openingSubVariation]\n      .filter",
+          "lineNumber": 250
+        },
+        { "caller": "formatGame", "callee": "this.getLinkToGame", "lineNumber": 259 },
+        { "caller": "formatGame", "callee": "json.time_control.includes", "lineNumber": 259 },
+        { "caller": "formatGame", "callee": "this.getLinkToGame", "lineNumber": 260 },
+        { "caller": "formatGame", "callee": "json.time_control.includes", "lineNumber": 260 },
+        { "caller": "formatGame", "callee": "this.formatGamePlayer", "lineNumber": 265 },
+        { "caller": "formatGame", "callee": "this.formatGamePlayer", "lineNumber": 266 },
+        { "caller": "formatGame", "callee": "this.getTimeControl", "lineNumber": 268 },
+        { "caller": "formatGame", "callee": "this.getResult", "lineNumber": 269 },
+        { "caller": "getResult", "callee": "this.swapColor", "lineNumber": 297 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 299 },
+        { "caller": "getResult", "callee": "this.swapColor", "lineNumber": 299 },
+        { "caller": "getResult", "callee": "this.swapColor", "lineNumber": 303 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 305 },
+        { "caller": "getResult", "callee": "this.swapColor", "lineNumber": 305 },
+        { "caller": "getResult", "callee": "this.swapColor", "lineNumber": 309 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 311 },
+        { "caller": "getResult", "callee": "this.swapColor", "lineNumber": 311 },
+        { "caller": "getResult", "callee": "this.swapColor", "lineNumber": 315 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 317 },
+        { "caller": "getResult", "callee": "this.swapColor", "lineNumber": 317 },
+        { "caller": "getResult", "callee": "this.swapColor", "lineNumber": 323 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 325 },
+        { "caller": "getResult", "callee": "this.swapColor", "lineNumber": 325 },
+        { "caller": "getTimeControl", "callee": "timeControl.includes", "lineNumber": 334 },
+        { "caller": "getTimeControl", "callee": "timeControl.split('/').pop", "lineNumber": 335 },
+        { "caller": "getTimeControl", "callee": "timeControl.split", "lineNumber": 335 },
+        { "caller": "getTimeControl", "callee": "parseInt", "lineNumber": 336 },
+        { "caller": "getTimeControl", "callee": "timeControl.split('+').map", "lineNumber": 339 },
+        { "caller": "getTimeControl", "callee": "timeControl.split", "lineNumber": 339 },
+        {
+          "caller": "formatGamePlayer",
+          "callee": "player.username.toLowerCase",
+          "lineNumber": 357
+        },
+        {
+          "caller": "formatGamePlayer",
+          "callee": "player.username.toLowerCase",
+          "lineNumber": 358
+        },
+        { "caller": "formatProfile", "callee": "player.url.split('/').pop", "lineNumber": 395 },
+        { "caller": "formatProfile", "callee": "player.url.split", "lineNumber": 395 },
+        { "caller": "formatProfile", "callee": "this.sumValuesOfObject", "lineNumber": 410 },
+        { "caller": "formatProfile", "callee": "this.sumValuesOfObject", "lineNumber": 414 },
+        { "caller": "formatProfile", "callee": "this.sumValuesOfObject", "lineNumber": 418 },
+        { "caller": "sumValuesOfObject", "callee": "Object.values(obj).reduce", "lineNumber": 428 },
+        { "caller": "sumValuesOfObject", "callee": "Object.values", "lineNumber": 428 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/services/chess-fetch.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 127,
+      "nonEmptyLines": 110,
+      "classes": [
+        {
+          "name": "ChessFetchService",
+          "startLine": 18,
+          "endLine": 127,
+          "methods": [
+            "addLichessOauthToken",
+            "resetOauthToken",
+            "cancelFetch",
+            "fetchFromEndpoint",
+            "checkForServerError",
+            "buildHeaders",
+            "fetchStream",
+            "createJsonResponse"
+          ],
+          "properties": ["http", "lichessOauthToken", "abortController"]
+        }
+      ],
+      "exports": [{ "name": "ChessFetchService", "line": 15, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 15,
+          "callerId": "file:src/app/services/chess-fetch.service.ts"
+        },
+        {
+          "caller": "ChessFetchService.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 19
+        },
+        { "caller": "cancelFetch", "callee": "this.abortController.abort", "lineNumber": 32 },
+        { "caller": "fetchFromEndpoint", "callee": "this.buildHeaders", "lineNumber": 37 },
+        {
+          "caller": "fetchFromEndpoint",
+          "callee": "headers['Accept']?.includes",
+          "lineNumber": 39
+        },
+        { "caller": "fetchFromEndpoint", "callee": "this.fetchStream", "lineNumber": 40 },
+        { "caller": "fetchFromEndpoint", "callee": "firstValueFrom", "lineNumber": 44 },
+        {
+          "caller": "fetchFromEndpoint",
+          "callee": "this.http.get(url, { headers }).pipe",
+          "lineNumber": 45
+        },
+        { "caller": "fetchFromEndpoint", "callee": "this.http.get", "lineNumber": 45 },
+        { "caller": "fetchFromEndpoint", "callee": "retry", "lineNumber": 46 },
+        { "caller": "<anonymous@52:34>", "callee": "setTimeout", "lineNumber": 53 },
+        { "caller": "<anonymous@53:28>", "callee": "resolve", "lineNumber": 53 },
+        { "caller": "<anonymous@52:34>", "callee": "Math.pow", "lineNumber": 53 },
+        { "caller": "fetchFromEndpoint", "callee": "catchError", "lineNumber": 57 },
+        { "caller": "fetchFromEndpoint", "callee": "this.createJsonResponse", "lineNumber": 67 },
+        { "caller": "buildHeaders", "callee": "url.startsWith", "lineNumber": 95 },
+        { "caller": "buildHeaders", "callee": "url.startsWith", "lineNumber": 95 },
+        { "caller": "fetchStream", "callee": "fetch", "lineNumber": 105 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/services/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 14,
+      "metrics": { "importCount": 12, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/services/lichess-auth.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 123,
+      "nonEmptyLines": 111,
+      "classes": [
+        {
+          "name": "LichessAuthService",
+          "startLine": 20,
+          "endLine": 123,
+          "methods": ["isLoggedIn", "getUsername", "init", "login", "logout", "fetchUsername"],
+          "properties": ["router", "fetchService", "http", "isBrowser", "oauth"]
+        }
+      ],
+      "exports": [{ "name": "LichessAuthService", "line": 17, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 17,
+          "callerId": "file:src/app/services/lichess-auth.service.ts"
+        },
+        {
+          "caller": "LichessAuthService.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 21
+        },
+        {
+          "caller": "LichessAuthService.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 22
+        },
+        {
+          "caller": "LichessAuthService.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 23
+        },
+        {
+          "caller": "LichessAuthService.<instance_initializer>",
+          "callee": "isPlatformBrowser",
+          "lineNumber": 24
+        },
+        {
+          "caller": "LichessAuthService.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 24
+        },
+        {
+          "caller": "LichessAuthService.<instance_initializer>",
+          "callee": "window.location.href.split",
+          "lineNumber": 32
+        },
+        { "caller": "<anonymous@33:30>", "callee": "refreshAccessToken", "lineNumber": 33 },
+        { "caller": "isLoggedIn", "callee": "localStorage.getItem", "lineNumber": 41 },
+        { "caller": "getUsername", "callee": "localStorage.getItem", "lineNumber": 45 },
+        { "caller": "init", "callee": "localStorage.getItem", "lineNumber": 50 },
+        { "caller": "init", "callee": "this.fetchService.addLichessOauthToken", "lineNumber": 52 },
+        { "caller": "init", "callee": "this.oauth.isReturningFromAuthServer", "lineNumber": 56 },
+        { "caller": "init", "callee": "this.oauth.getAccessToken", "lineNumber": 58 },
+        { "caller": "init", "callee": "localStorage.setItem", "lineNumber": 61 },
+        { "caller": "init", "callee": "this.fetchService.addLichessOauthToken", "lineNumber": 62 },
+        { "caller": "init", "callee": "this.fetchUsername", "lineNumber": 63 },
+        { "caller": "init", "callee": "sessionStorage.getItem", "lineNumber": 64 },
+        { "caller": "init", "callee": "sessionStorage.removeItem", "lineNumber": 65 },
+        { "caller": "init", "callee": "this.router.navigateByUrl", "lineNumber": 66 },
+        { "caller": "init", "callee": "captureException", "lineNumber": 71 },
+        { "caller": "login", "callee": "sessionStorage.setItem", "lineNumber": 79 },
+        { "caller": "login", "callee": "sessionStorage.setItem", "lineNumber": 81 },
+        { "caller": "login", "callee": "this.oauth.fetchAuthorizationCode", "lineNumber": 83 },
+        { "caller": "logout", "callee": "localStorage.getItem", "lineNumber": 88 },
+        { "caller": "logout", "callee": "firstValueFrom", "lineNumber": 91 },
+        { "caller": "logout", "callee": "this.http.delete", "lineNumber": 92 },
+        { "caller": "logout", "callee": "captureException", "lineNumber": 99 },
+        { "caller": "logout", "callee": "localStorage.removeItem", "lineNumber": 102 },
+        { "caller": "logout", "callee": "localStorage.removeItem", "lineNumber": 103 },
+        { "caller": "logout", "callee": "this.fetchService.resetOauthToken", "lineNumber": 104 },
+        { "caller": "logout", "callee": "sessionStorage.getItem", "lineNumber": 106 },
+        { "caller": "logout", "callee": "sessionStorage.removeItem", "lineNumber": 107 },
+        { "caller": "fetchUsername", "callee": "firstValueFrom", "lineNumber": 112 },
+        { "caller": "fetchUsername", "callee": "this.http.get", "lineNumber": 113 },
+        { "caller": "fetchUsername", "callee": "localStorage.setItem", "lineNumber": 120 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/services/lichess.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 367,
+      "nonEmptyLines": 329,
+      "classes": [
+        {
+          "name": "LichessService",
+          "startLine": 25,
+          "endLine": 367,
+          "methods": [
+            "qs",
+            "profile",
+            "arena",
+            "swiss",
+            "tournament",
+            "playerGames",
+            "arenaGames",
+            "swissGames",
+            "games",
+            "teamMembers",
+            "game",
+            "formatTournament",
+            "formatGame",
+            "getResult",
+            "getTimeControl",
+            "formatProfile",
+            "getResultStringForColor"
+          ],
+          "properties": ["fetchService"]
+        }
+      ],
+      "exports": [{ "name": "LichessService", "line": 22, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 22,
+          "callerId": "file:src/app/services/lichess.service.ts"
+        },
+        { "caller": "LichessService.<instance_initializer>", "callee": "inject", "lineNumber": 26 },
+        {
+          "caller": "qs",
+          "callee": "new URLSearchParams(obj as Record<string, string>).toString",
+          "lineNumber": 29
+        },
+        { "caller": "profile", "callee": "this.fetchService.fetchFromEndpoint", "lineNumber": 34 },
+        {
+          "caller": "profile",
+          "callee": "this.fetchService.checkForServerError",
+          "lineNumber": 37
+        },
+        { "caller": "profile", "callee": "response.json", "lineNumber": 38 },
+        { "caller": "profile", "callee": "this.formatProfile", "lineNumber": 39 },
+        { "caller": "arena", "callee": "this.tournament", "lineNumber": 43 },
+        { "caller": "swiss", "callee": "this.tournament", "lineNumber": 47 },
+        {
+          "caller": "tournament",
+          "callee": "this.fetchService.fetchFromEndpoint",
+          "lineNumber": 51
+        },
+        {
+          "caller": "tournament",
+          "callee": "this.fetchService.checkForServerError",
+          "lineNumber": 52
+        },
+        { "caller": "tournament", "callee": "response.json", "lineNumber": 53 },
+        { "caller": "tournament", "callee": "this.formatTournament", "lineNumber": 54 },
+        { "caller": "playerGames", "callee": "this.games", "lineNumber": 62 },
+        { "caller": "arenaGames", "callee": "this.games", "lineNumber": 70 },
+        { "caller": "swissGames", "callee": "this.games", "lineNumber": 78 },
+        { "caller": "games", "callee": "this.fetchService.fetchFromEndpoint", "lineNumber": 86 },
+        { "caller": "games", "callee": "this.qs", "lineNumber": 87 },
+        { "caller": "games", "callee": "this.fetchService.checkForServerError", "lineNumber": 95 },
+        { "caller": "games", "callee": "response.body.getReader", "lineNumber": 98 },
+        { "caller": "games", "callee": "reader.read", "lineNumber": 102 },
+        { "caller": "games", "callee": "decoder.decode", "lineNumber": 105 },
+        { "caller": "games", "callee": "chunk.split('\\n').filter", "lineNumber": 106 },
+        { "caller": "games", "callee": "chunk.split", "lineNumber": 106 },
+        { "caller": "<anonymous@106:46>", "callee": "line.trim", "lineNumber": 106 },
+        { "caller": "games", "callee": "JSON.parse", "lineNumber": 110 },
+        { "caller": "games", "callee": "callback", "lineNumber": 111 },
+        { "caller": "games", "callee": "this.formatGame", "lineNumber": 111 },
+        { "caller": "games", "callee": "captureException", "lineNumber": 113 },
+        {
+          "caller": "teamMembers",
+          "callee": "this.fetchService.fetchFromEndpoint",
+          "lineNumber": 121
+        },
+        {
+          "caller": "teamMembers",
+          "callee": "this.fetchService.checkForServerError",
+          "lineNumber": 130
+        },
+        { "caller": "teamMembers", "callee": "response.body.getReader", "lineNumber": 133 },
+        { "caller": "teamMembers", "callee": "reader.read", "lineNumber": 137 },
+        { "caller": "teamMembers", "callee": "decoder.decode", "lineNumber": 140 },
+        { "caller": "teamMembers", "callee": "chunk.split('\\n').filter", "lineNumber": 141 },
+        { "caller": "teamMembers", "callee": "chunk.split", "lineNumber": 141 },
+        { "caller": "<anonymous@141:46>", "callee": "line.trim", "lineNumber": 141 },
+        { "caller": "teamMembers", "callee": "JSON.parse", "lineNumber": 145 },
+        { "caller": "teamMembers", "callee": "callback", "lineNumber": 146 },
+        { "caller": "teamMembers", "callee": "this.formatProfile", "lineNumber": 146 },
+        { "caller": "teamMembers", "callee": "captureException", "lineNumber": 148 },
+        { "caller": "game", "callee": "new URL(url).pathname.split", "lineNumber": 156 },
+        { "caller": "game", "callee": "gameId.substring", "lineNumber": 160 },
+        { "caller": "game", "callee": "this.fetchService.fetchFromEndpoint", "lineNumber": 167 },
+        { "caller": "game", "callee": "this.qs", "lineNumber": 168 },
+        { "caller": "game", "callee": "this.fetchService.checkForServerError", "lineNumber": 170 },
+        { "caller": "game", "callee": "response.json", "lineNumber": 171 },
+        { "caller": "game", "callee": "this.formatGame", "lineNumber": 172 },
+        { "caller": "formatGame", "callee": "parseGame", "lineNumber": 216 },
+        { "caller": "formatGame", "callee": "this.getTimeControl", "lineNumber": 242 },
+        { "caller": "formatGame", "callee": "this.getResult", "lineNumber": 243 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 260 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 266 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 272 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 278 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 284 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 290 },
+        { "caller": "getResult", "callee": "this.getResultStringForColor", "lineNumber": 296 },
+        {
+          "caller": "formatProfile",
+          "callee": "[player.profile?.firstName, player.profile?.lastName].join(' ').trim",
+          "lineNumber": 331
+        },
+        {
+          "caller": "formatProfile",
+          "callee": "[player.profile?.firstName, player.profile?.lastName].join",
+          "lineNumber": 331
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/services/local-storage.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 48,
+      "nonEmptyLines": 39,
+      "classes": [
+        {
+          "name": "LocalStorageService",
+          "startLine": 7,
+          "endLine": 48,
+          "methods": ["getStorage", "getItem", "setItem", "removeItem", "has", "clear"],
+          "properties": ["isBrowser"]
+        }
+      ],
+      "exports": [{ "name": "LocalStorageService", "line": 6, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 6,
+          "callerId": "file:src/app/services/local-storage.service.ts"
+        },
+        {
+          "caller": "LocalStorageService.<instance_initializer>",
+          "callee": "isPlatformBrowser",
+          "lineNumber": 8
+        },
+        {
+          "caller": "LocalStorageService.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 8
+        },
+        { "caller": "getItem", "callee": "this.getStorage(type)?.getItem", "lineNumber": 16 },
+        { "caller": "getItem", "callee": "this.getStorage", "lineNumber": 16 },
+        { "caller": "getItem", "callee": "JSON.parse", "lineNumber": 22 },
+        { "caller": "setItem", "callee": "this.getStorage", "lineNumber": 29 },
+        { "caller": "setItem", "callee": "storage?.setItem", "lineNumber": 31 },
+        { "caller": "setItem", "callee": "storage?.setItem", "lineNumber": 33 },
+        { "caller": "setItem", "callee": "JSON.stringify", "lineNumber": 33 },
+        { "caller": "removeItem", "callee": "this.getStorage(type)?.removeItem", "lineNumber": 38 },
+        { "caller": "removeItem", "callee": "this.getStorage", "lineNumber": 38 },
+        { "caller": "has", "callee": "this.getStorage(type)?.getItem", "lineNumber": 42 },
+        { "caller": "has", "callee": "this.getStorage", "lineNumber": 42 },
+        { "caller": "clear", "callee": "this.getStorage(type)?.clear", "lineNumber": 46 },
+        { "caller": "clear", "callee": "this.getStorage", "lineNumber": 46 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/services/opening-book.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 88,
+      "nonEmptyLines": 78,
+      "classes": [
+        {
+          "name": "OpeningBookService",
+          "startLine": 14,
+          "endLine": 88,
+          "methods": ["updateConfig", "fetchBookMoves", "clearCache"],
+          "properties": ["fetchService", "cache", "lastOpeningName", "config"]
+        }
+      ],
+      "exports": [{ "name": "OpeningBookService", "line": 13, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 13,
+          "callerId": "file:src/app/services/opening-book.service.ts"
+        },
+        {
+          "caller": "OpeningBookService.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 15
+        },
+        {
+          "caller": "OpeningBookService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 19
+        },
+        { "caller": "updateConfig", "callee": "this.config.set", "lineNumber": 22 },
+        { "caller": "updateConfig", "callee": "this.clearCache", "lineNumber": 23 },
+        { "caller": "fetchBookMoves", "callee": "this.config", "lineNumber": 27 },
+        { "caller": "fetchBookMoves", "callee": "this.cache.get", "lineNumber": 31 },
+        { "caller": "fetchBookMoves", "callee": "this.cache.set", "lineNumber": 35 },
+        { "caller": "fetchBookMoves", "callee": "encodeURIComponent", "lineNumber": 38 },
+        { "caller": "fetchBookMoves", "callee": "cfg.ratings.join", "lineNumber": 39 },
+        { "caller": "fetchBookMoves", "callee": "cfg.speeds.join", "lineNumber": 40 },
+        {
+          "caller": "fetchBookMoves",
+          "callee": "this.fetchService.fetchFromEndpoint",
+          "lineNumber": 43
+        },
+        {
+          "caller": "fetchBookMoves",
+          "callee": "this.fetchService.checkForServerError",
+          "lineNumber": 46
+        },
+        { "caller": "fetchBookMoves", "callee": "response.json", "lineNumber": 47 },
+        { "caller": "fetchBookMoves", "callee": "(data.moves ?? []).map", "lineNumber": 56 },
+        { "caller": "fetchBookMoves", "callee": "this.cache.set", "lineNumber": 74 },
+        { "caller": "fetchBookMoves", "callee": "captureException", "lineNumber": 77 },
+        { "caller": "fetchBookMoves", "callee": "this.cache.set", "lineNumber": 79 },
+        { "caller": "clearCache", "callee": "this.cache.clear", "lineNumber": 85 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/services/opening-graph.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 231,
+      "nonEmptyLines": 203,
+      "functions": [
+        {
+          "name": "simplifiedFen",
+          "startLine": 7,
+          "endLine": 11,
+          "params": ["fen"],
+          "returnType": "string"
+        },
+        {
+          "name": "emptyStats",
+          "startLine": 13,
+          "endLine": 22,
+          "params": [],
+          "returnType": "MoveStats"
+        }
+      ],
+      "classes": [
+        {
+          "name": "OpeningGraphService",
+          "startLine": 33,
+          "endLine": 231,
+          "methods": [
+            "clear",
+            "clearBookNodes",
+            "addGame",
+            "addGameResultOnFen",
+            "addStatsToRoot",
+            "addMoveForFen",
+            "mergeStats",
+            "getDetailsForFen",
+            "movesForFen",
+            "gameResultsForFen",
+            "levelFor",
+            "getNode",
+            "getBookNode",
+            "addBookNode"
+          ],
+          "properties": ["nodes", "bookCache", "pgnStats", "playerColor", "hasMoves"]
+        }
+      ],
+      "exports": [{ "name": "OpeningGraphService", "line": 32, "isDefault": false }],
+      "callGraph": [
+        { "caller": "simplifiedFen", "callee": "fen.split", "lineNumber": 8 },
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 32,
+          "callerId": "file:src/app/services/opening-graph.service.ts"
+        },
+        { "caller": "addGame", "callee": "this.pgnStats.push", "lineNumber": 72 },
+        { "caller": "addGame", "callee": "chess.fen", "lineNumber": 79 },
+        { "caller": "addGame", "callee": "chess.move", "lineNumber": 80 },
+        { "caller": "addGame", "callee": "chess.fen", "lineNumber": 82 },
+        { "caller": "addGame", "callee": "this.addMoveForFen", "lineNumber": 83 },
+        { "caller": "addGame", "callee": "chess.fen", "lineNumber": 85 },
+        { "caller": "addGame", "callee": "this.addGameResultOnFen", "lineNumber": 86 },
+        { "caller": "addGame", "callee": "this.addStatsToRoot", "lineNumber": 87 },
+        { "caller": "addGameResultOnFen", "callee": "this.getNode", "lineNumber": 91 },
+        { "caller": "addGameResultOnFen", "callee": "node.gameResults.push", "lineNumber": 93 },
+        { "caller": "addStatsToRoot", "callee": "this.getNode", "lineNumber": 98 },
+        { "caller": "addStatsToRoot", "callee": "emptyStats", "lineNumber": 100 },
+        { "caller": "addStatsToRoot", "callee": "this.mergeStats", "lineNumber": 102 },
+        { "caller": "addMoveForFen", "callee": "this.getNode", "lineNumber": 111 },
+        { "caller": "addMoveForFen", "callee": "this.mergeStats", "lineNumber": 115 },
+        { "caller": "addMoveForFen", "callee": "this.getNode", "lineNumber": 118 },
+        { "caller": "addMoveForFen", "callee": "sourceNode.playedBy.get", "lineNumber": 120 },
+        { "caller": "addMoveForFen", "callee": "sourceNode.playedBy.set", "lineNumber": 121 },
+        { "caller": "addMoveForFen", "callee": "Math.max", "lineNumber": 122 },
+        { "caller": "getDetailsForFen", "callee": "simplifiedFen", "lineNumber": 153 },
+        { "caller": "getDetailsForFen", "callee": "this.nodes.get", "lineNumber": 154 },
+        { "caller": "getDetailsForFen", "callee": "emptyStats", "lineNumber": 156 },
+        { "caller": "getDetailsForFen", "callee": "emptyStats", "lineNumber": 160 },
+        { "caller": "getDetailsForFen", "callee": "this.mergeStats", "lineNumber": 161 },
+        { "caller": "getDetailsForFen", "callee": "emptyStats", "lineNumber": 161 },
+        { "caller": "movesForFen", "callee": "simplifiedFen", "lineNumber": 171 },
+        { "caller": "movesForFen", "callee": "this.nodes.get", "lineNumber": 172 },
+        { "caller": "movesForFen", "callee": "chess.move", "lineNumber": 179 },
+        { "caller": "movesForFen", "callee": "this.getDetailsForFen", "lineNumber": 182 },
+        { "caller": "movesForFen", "callee": "chess.fen", "lineNumber": 182 },
+        { "caller": "movesForFen", "callee": "result.push", "lineNumber": 183 },
+        { "caller": "movesForFen", "callee": "this.levelFor", "lineNumber": 187 },
+        { "caller": "movesForFen", "callee": "result.sort", "lineNumber": 192 },
+        { "caller": "gameResultsForFen", "callee": "simplifiedFen", "lineNumber": 200 },
+        { "caller": "gameResultsForFen", "callee": "this.nodes.get", "lineNumber": 201 },
+        {
+          "caller": "gameResultsForFen",
+          "callee": "node.gameResults.map((i) => this.pgnStats[i]).filter",
+          "lineNumber": 203
+        },
+        { "caller": "gameResultsForFen", "callee": "node.gameResults.map", "lineNumber": 203 },
+        { "caller": "getNode", "callee": "simplifiedFen", "lineNumber": 215 },
+        { "caller": "getNode", "callee": "this.nodes.get", "lineNumber": 216 },
+        { "caller": "getNode", "callee": "emptyStats", "lineNumber": 218 },
+        { "caller": "getNode", "callee": "this.nodes.set", "lineNumber": 219 },
+        { "caller": "getBookNode", "callee": "this.bookCache.get", "lineNumber": 225 },
+        { "caller": "getBookNode", "callee": "simplifiedFen", "lineNumber": 225 },
+        { "caller": "addBookNode", "callee": "this.bookCache.set", "lineNumber": 229 },
+        { "caller": "addBookNode", "callee": "simplifiedFen", "lineNumber": 229 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 2, "classCount": 1 }
+    },
+    {
+      "path": "src/app/services/opening-manager.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 138,
+      "nonEmptyLines": 122,
+      "classes": [
+        {
+          "name": "OpeningManagerService",
+          "startLine": 7,
+          "endLine": 138,
+          "methods": [
+            "constructor",
+            "reset",
+            "fen",
+            "currentMove",
+            "canGoForward",
+            "canGoBack",
+            "moveForward",
+            "moveBack",
+            "moveTo",
+            "moveToNode",
+            "addPly",
+            "removeNode",
+            "promoteNode",
+            "children"
+          ],
+          "properties": [
+            "$nodes",
+            "$currentId",
+            "nextId",
+            "nodes",
+            "currentId",
+            "currentNode",
+            "currentIndex",
+            "continuations",
+            "line"
+          ]
+        }
+      ],
+      "exports": [{ "name": "OpeningManagerService", "line": 6, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 6,
+          "callerId": "file:src/app/services/opening-manager.service.ts"
+        },
+        {
+          "caller": "OpeningManagerService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 8
+        },
+        {
+          "caller": "OpeningManagerService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 9
+        },
+        {
+          "caller": "OpeningManagerService.<instance_initializer>",
+          "callee": "this.$nodes.asReadonly",
+          "lineNumber": 11
+        },
+        {
+          "caller": "OpeningManagerService.<instance_initializer>",
+          "callee": "this.$currentId.asReadonly",
+          "lineNumber": 12
+        },
+        {
+          "caller": "OpeningManagerService.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 13
+        },
+        { "caller": "<anonymous@13:42>", "callee": "this.nodes().find", "lineNumber": 14 },
+        { "caller": "<anonymous@13:42>", "callee": "this.nodes", "lineNumber": 14 },
+        { "caller": "<anonymous@14:23>", "callee": "this.currentId", "lineNumber": 14 },
+        {
+          "caller": "OpeningManagerService.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 16
+        },
+        { "caller": "<anonymous@16:43>", "callee": "this.currentNode", "lineNumber": 16 },
+        {
+          "caller": "OpeningManagerService.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 17
+        },
+        { "caller": "<anonymous@17:44>", "callee": "this.children", "lineNumber": 17 },
+        { "caller": "<anonymous@17:44>", "callee": "this.currentId", "lineNumber": 17 },
+        {
+          "caller": "OpeningManagerService.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 18
+        },
+        { "caller": "<anonymous@18:35>", "callee": "this.nodes", "lineNumber": 19 },
+        { "caller": "<anonymous@18:35>", "callee": "this.currentNode", "lineNumber": 21 },
+        { "caller": "<anonymous@18:35>", "callee": "path.unshift", "lineNumber": 23 },
+        { "caller": "<anonymous@18:35>", "callee": "nodes.find", "lineNumber": 24 },
+        { "caller": "<anonymous@18:35>", "callee": "this.children", "lineNumber": 26 },
+        { "caller": "<anonymous@18:35>", "callee": "this.currentId", "lineNumber": 26 },
+        { "caller": "<anonymous@18:35>", "callee": "path.push", "lineNumber": 28 },
+        { "caller": "<anonymous@18:35>", "callee": "this.children", "lineNumber": 29 },
+        { "caller": "constructor", "callee": "this.reset", "lineNumber": 35 },
+        { "caller": "reset", "callee": "this.$nodes.set", "lineNumber": 39 },
+        { "caller": "reset", "callee": "new Chess().fen", "lineNumber": 39 },
+        { "caller": "reset", "callee": "this.$currentId.set", "lineNumber": 40 },
+        { "caller": "fen", "callee": "this.currentNode", "lineNumber": 44 },
+        { "caller": "currentMove", "callee": "Math.floor", "lineNumber": 48 },
+        { "caller": "currentMove", "callee": "this.currentIndex", "lineNumber": 48 },
+        { "caller": "canGoForward", "callee": "this.continuations", "lineNumber": 52 },
+        { "caller": "canGoBack", "callee": "this.currentIndex", "lineNumber": 56 },
+        { "caller": "moveForward", "callee": "this.continuations", "lineNumber": 60 },
+        { "caller": "moveForward", "callee": "this.moveToNode", "lineNumber": 61 },
+        { "caller": "moveBack", "callee": "this.currentNode", "lineNumber": 65 },
+        { "caller": "moveBack", "callee": "this.moveToNode", "lineNumber": 66 },
+        { "caller": "moveTo", "callee": "this.line", "lineNumber": 70 },
+        { "caller": "moveTo", "callee": "this.moveToNode", "lineNumber": 71 },
+        { "caller": "moveToNode", "callee": "this.nodes().find", "lineNumber": 75 },
+        { "caller": "moveToNode", "callee": "this.nodes", "lineNumber": 75 },
+        { "caller": "moveToNode", "callee": "this.$currentId.set", "lineNumber": 77 },
+        { "caller": "addPly", "callee": "this.continuations().find", "lineNumber": 82 },
+        { "caller": "addPly", "callee": "this.continuations", "lineNumber": 82 },
+        { "caller": "addPly", "callee": "this.moveToNode", "lineNumber": 83 },
+        { "caller": "addPly", "callee": "this.currentId", "lineNumber": 86 },
+        { "caller": "addPly", "callee": "this.currentIndex", "lineNumber": 87 },
+        { "caller": "addPly", "callee": "this.$nodes.update", "lineNumber": 91 },
+        { "caller": "addPly", "callee": "this.$currentId.set", "lineNumber": 92 },
+        { "caller": "removeNode", "callee": "this.nodes().find", "lineNumber": 98 },
+        { "caller": "removeNode", "callee": "this.nodes", "lineNumber": 98 },
+        { "caller": "removeNode", "callee": "this.nodes", "lineNumber": 101 },
+        { "caller": "removeNode", "callee": "children.get", "lineNumber": 103 },
+        { "caller": "removeNode", "callee": "siblings.push", "lineNumber": 104 },
+        { "caller": "removeNode", "callee": "children.set", "lineNumber": 105 },
+        { "caller": "removeNode", "callee": "pending.pop", "lineNumber": 110 },
+        { "caller": "removeNode", "callee": "removed.add", "lineNumber": 111 },
+        { "caller": "removeNode", "callee": "pending.push", "lineNumber": 112 },
+        { "caller": "removeNode", "callee": "children.get", "lineNumber": 112 },
+        { "caller": "removeNode", "callee": "removed.has", "lineNumber": 114 },
+        { "caller": "removeNode", "callee": "this.currentId", "lineNumber": 114 },
+        { "caller": "removeNode", "callee": "this.$currentId.set", "lineNumber": 114 },
+        { "caller": "removeNode", "callee": "this.$nodes.update", "lineNumber": 115 },
+        { "caller": "<anonymous@115:24>", "callee": "nodes.filter", "lineNumber": 115 },
+        { "caller": "<anonymous@115:48>", "callee": "removed.has", "lineNumber": 115 },
+        { "caller": "promoteNode", "callee": "this.nodes", "lineNumber": 121 },
+        { "caller": "promoteNode", "callee": "nodes.find", "lineNumber": 122 },
+        { "caller": "promoteNode", "callee": "nodes.findIndex", "lineNumber": 125 },
+        { "caller": "promoteNode", "callee": "nodes.findIndex", "lineNumber": 126 },
+        { "caller": "promoteNode", "callee": "nodes.splice", "lineNumber": 127 },
+        { "caller": "promoteNode", "callee": "nodes.splice", "lineNumber": 128 },
+        { "caller": "promoteNode", "callee": "nodes.find", "lineNumber": 129 },
+        { "caller": "promoteNode", "callee": "this.$nodes.set", "lineNumber": 131 },
+        { "caller": "children", "callee": "this.nodes().filter", "lineNumber": 136 },
+        { "caller": "children", "callee": "this.nodes", "lineNumber": 136 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/services/sound.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 64,
+      "nonEmptyLines": 54,
+      "functions": [
+        {
+          "name": "effectForSan",
+          "startLine": 60,
+          "endLine": 64,
+          "params": ["san"],
+          "returnType": "SoundEffect"
+        }
+      ],
+      "classes": [
+        {
+          "name": "SoundService",
+          "startLine": 17,
+          "endLine": 58,
+          "methods": ["toggle", "playForSan", "play", "getAudio"],
+          "properties": ["localStorage", "audioCache", "$enabled", "enabled"]
+        }
+      ],
+      "exports": [{ "name": "SoundService", "line": 16, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 16,
+          "callerId": "file:src/app/services/sound.service.ts"
+        },
+        { "caller": "SoundService.<instance_initializer>", "callee": "inject", "lineNumber": 18 },
+        { "caller": "SoundService.<instance_initializer>", "callee": "signal", "lineNumber": 20 },
+        {
+          "caller": "SoundService.<instance_initializer>",
+          "callee": "this.localStorage.getItem",
+          "lineNumber": 20
+        },
+        {
+          "caller": "SoundService.<instance_initializer>",
+          "callee": "this.$enabled.asReadonly",
+          "lineNumber": 21
+        },
+        { "caller": "toggle", "callee": "this.$enabled.update", "lineNumber": 24 },
+        { "caller": "toggle", "callee": "this.localStorage.setItem", "lineNumber": 25 },
+        { "caller": "toggle", "callee": "this.$enabled", "lineNumber": 25 },
+        { "caller": "playForSan", "callee": "this.play", "lineNumber": 29 },
+        { "caller": "playForSan", "callee": "effectForSan", "lineNumber": 29 },
+        { "caller": "play", "callee": "this.$enabled", "lineNumber": 33 },
+        { "caller": "play", "callee": "this.getAudio", "lineNumber": 34 },
+        { "caller": "play", "callee": "audio.play()?.catch", "lineNumber": 36 },
+        { "caller": "play", "callee": "audio.play", "lineNumber": 36 },
+        { "caller": "<anonymous@36:25>", "callee": "captureException", "lineNumber": 46 },
+        { "caller": "getAudio", "callee": "this.audioCache.get", "lineNumber": 51 },
+        { "caller": "getAudio", "callee": "this.audioCache.set", "lineNumber": 54 },
+        { "caller": "effectForSan", "callee": "san.includes", "lineNumber": 61 },
+        { "caller": "effectForSan", "callee": "san.includes", "lineNumber": 61 },
+        { "caller": "effectForSan", "callee": "san.includes", "lineNumber": 62 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 1, "classCount": 1 }
+    },
+    {
+      "path": "src/app/services/stockfish-analysis.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 183,
+      "nonEmptyLines": 163,
+      "functions": [
+        {
+          "name": "emptyResult",
+          "startLine": 18,
+          "endLine": 23,
+          "params": [],
+          "returnType": "AnalysisResult"
+        }
+      ],
+      "classes": [
+        {
+          "name": "StockfishAnalysisService",
+          "startLine": 26,
+          "endLine": 183,
+          "methods": [
+            "constructor",
+            "enable",
+            "disable",
+            "toggle",
+            "setDepth",
+            "setSearchMode",
+            "setSearchTime",
+            "setMultiPV",
+            "stopAnalysis",
+            "analyzePosition",
+            "restart",
+            "clamp",
+            "toAnalysisLine"
+          ],
+          "properties": [
+            "destroyRef",
+            "$enabled",
+            "$ready",
+            "$isAnalyzing",
+            "$result",
+            "$lines",
+            "$engineName",
+            "$error",
+            "$depth",
+            "$searchMode",
+            "$searchTime",
+            "$multiPV",
+            "engine",
+            "analyzedFen"
+          ]
+        }
+      ],
+      "exports": [{ "name": "StockfishAnalysisService", "line": 25, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 25,
+          "callerId": "file:src/app/services/stockfish-analysis.service.ts"
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 27
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 29
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 30
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 31
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 32
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "emptyResult",
+          "lineNumber": 32
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 33
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 34
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 35
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 36
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 37
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 38
+        },
+        {
+          "caller": "StockfishAnalysisService.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 39
+        },
+        { "caller": "constructor", "callee": "this.destroyRef.onDestroy", "lineNumber": 45 },
+        { "caller": "<anonymous@45:31>", "callee": "this.disable", "lineNumber": 45 },
+        { "caller": "enable", "callee": "this.$error.set", "lineNumber": 50 },
+        { "caller": "enable", "callee": "this.$enabled.set", "lineNumber": 51 },
+        { "caller": "<anonymous@54:18>", "callee": "this.$ready.set", "lineNumber": 54 },
+        { "caller": "<anonymous@55:17>", "callee": "this.$engineName.set", "lineNumber": 55 },
+        { "caller": "<anonymous@56:22>", "callee": "this.$isAnalyzing.set", "lineNumber": 56 },
+        { "caller": "<anonymous@57:21>", "callee": "variations.map", "lineNumber": 59 },
+        { "caller": "<anonymous@59:40>", "callee": "this.toAnalysisLine", "lineNumber": 59 },
+        { "caller": "<anonymous@57:21>", "callee": "this.$lines.set", "lineNumber": 60 },
+        { "caller": "<anonymous@57:21>", "callee": "lines.find", "lineNumber": 61 },
+        { "caller": "<anonymous@57:21>", "callee": "this.$result.set", "lineNumber": 63 },
+        { "caller": "<anonymous@71:18>", "callee": "captureException", "lineNumber": 72 },
+        { "caller": "<anonymous@71:18>", "callee": "this.disable", "lineNumber": 73 },
+        { "caller": "<anonymous@71:18>", "callee": "this.$error.set", "lineNumber": 74 },
+        { "caller": "enable", "callee": "captureException", "lineNumber": 78 },
+        { "caller": "enable", "callee": "this.disable", "lineNumber": 79 },
+        { "caller": "enable", "callee": "this.$error.set", "lineNumber": 80 },
+        { "caller": "disable", "callee": "this.engine?.dispose", "lineNumber": 86 },
+        { "caller": "disable", "callee": "captureException", "lineNumber": 88 },
+        { "caller": "disable", "callee": "this.stopAnalysis", "lineNumber": 94 },
+        { "caller": "disable", "callee": "this.$ready.set", "lineNumber": 95 },
+        { "caller": "disable", "callee": "this.$enabled.set", "lineNumber": 96 },
+        { "caller": "disable", "callee": "this.$engineName.set", "lineNumber": 97 },
+        { "caller": "toggle", "callee": "this.$enabled", "lineNumber": 101 },
+        { "caller": "toggle", "callee": "this.disable", "lineNumber": 101 },
+        { "caller": "toggle", "callee": "this.enable", "lineNumber": 101 },
+        { "caller": "setDepth", "callee": "this.$depth.set", "lineNumber": 105 },
+        { "caller": "setDepth", "callee": "this.clamp", "lineNumber": 105 },
+        { "caller": "setDepth", "callee": "this.restart", "lineNumber": 106 },
+        { "caller": "setSearchMode", "callee": "this.$searchMode.set", "lineNumber": 111 },
+        { "caller": "setSearchMode", "callee": "this.restart", "lineNumber": 112 },
+        { "caller": "setSearchTime", "callee": "this.$searchTime.set", "lineNumber": 116 },
+        { "caller": "setSearchTime", "callee": "this.clamp", "lineNumber": 116 },
+        { "caller": "setSearchTime", "callee": "this.restart", "lineNumber": 117 },
+        { "caller": "setMultiPV", "callee": "this.$multiPV.set", "lineNumber": 121 },
+        { "caller": "setMultiPV", "callee": "this.clamp", "lineNumber": 121 },
+        { "caller": "setMultiPV", "callee": "this.restart", "lineNumber": 122 },
+        { "caller": "stopAnalysis", "callee": "this.engine?.stop", "lineNumber": 127 },
+        { "caller": "stopAnalysis", "callee": "this.$isAnalyzing.set", "lineNumber": 128 },
+        { "caller": "stopAnalysis", "callee": "this.$result.set", "lineNumber": 129 },
+        { "caller": "stopAnalysis", "callee": "emptyResult", "lineNumber": 129 },
+        { "caller": "stopAnalysis", "callee": "this.$lines.set", "lineNumber": 130 },
+        { "caller": "analyzePosition", "callee": "untracked", "lineNumber": 135 },
+        { "caller": "<anonymous@135:15>", "callee": "this.$enabled", "lineNumber": 136 },
+        { "caller": "<anonymous@135:15>", "callee": "this.$ready", "lineNumber": 136 },
+        { "caller": "<anonymous@135:15>", "callee": "this.$result.set", "lineNumber": 138 },
+        { "caller": "<anonymous@135:15>", "callee": "emptyResult", "lineNumber": 138 },
+        { "caller": "<anonymous@135:15>", "callee": "this.$lines.set", "lineNumber": 139 },
+        { "caller": "<anonymous@135:15>", "callee": "this.engine.analyze", "lineNumber": 140 },
+        { "caller": "<anonymous@135:15>", "callee": "this.$searchMode", "lineNumber": 143 },
+        { "caller": "<anonymous@135:15>", "callee": "this.$searchMode", "lineNumber": 144 },
+        { "caller": "<anonymous@135:15>", "callee": "this.$depth", "lineNumber": 144 },
+        { "caller": "<anonymous@135:15>", "callee": "this.$searchTime", "lineNumber": 144 },
+        { "caller": "<anonymous@135:15>", "callee": "this.$multiPV", "lineNumber": 146 },
+        { "caller": "restart", "callee": "this.analyzePosition", "lineNumber": 152 },
+        { "caller": "clamp", "callee": "Number.isFinite", "lineNumber": 156 },
+        { "caller": "clamp", "callee": "Math.max", "lineNumber": 156 },
+        { "caller": "clamp", "callee": "Math.min", "lineNumber": 156 },
+        { "caller": "clamp", "callee": "Math.round", "lineNumber": 156 },
+        { "caller": "toAnalysisLine", "callee": "fen.split", "lineNumber": 160 },
+        { "caller": "toAnalysisLine", "callee": "new Chess(fen).move", "lineNumber": 164 },
+        { "caller": "toAnalysisLine", "callee": "uci.slice", "lineNumber": 165 },
+        { "caller": "toAnalysisLine", "callee": "uci.slice", "lineNumber": 166 },
+        { "caller": "toAnalysisLine", "callee": "uci.slice", "lineNumber": 167 },
+        { "caller": "toAnalysisLine", "callee": "captureException", "lineNumber": 171 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 1, "classCount": 1 }
+    },
+    {
+      "path": "src/app/utils/uci-engine.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 160,
+      "nonEmptyLines": 150,
+      "classes": [
+        {
+          "name": "UciEngine",
+          "startLine": 22,
+          "endLine": 160,
+          "methods": [
+            "constructor",
+            "analyze",
+            "stop",
+            "dispose",
+            "fail",
+            "startPending",
+            "handleLine"
+          ],
+          "properties": [
+            "ready",
+            "disposed",
+            "searching",
+            "pending",
+            "active",
+            "lines",
+            "startupTimer"
+          ]
+        }
+      ],
+      "exports": [{ "name": "UciEngine", "line": 22, "isDefault": false }],
+      "callGraph": [
+        { "caller": "<anonymous@35:24>", "callee": "data.split", "lineNumber": 37 },
+        { "caller": "<anonymous@35:24>", "callee": "this.handleLine", "lineNumber": 37 },
+        { "caller": "<anonymous@35:24>", "callee": "line.trim", "lineNumber": 37 },
+        { "caller": "<anonymous@40:22>", "callee": "this.fail", "lineNumber": 40 },
+        { "caller": "<anonymous@41:29>", "callee": "this.fail", "lineNumber": 42 },
+        { "caller": "constructor", "callee": "setTimeout", "lineNumber": 43 },
+        { "caller": "<anonymous@44:7>", "callee": "this.fail", "lineNumber": 44 },
+        { "caller": "constructor", "callee": "worker.postMessage", "lineNumber": 47 },
+        { "caller": "analyze", "callee": "this.worker.postMessage", "lineNumber": 53 },
+        { "caller": "analyze", "callee": "this.startPending", "lineNumber": 54 },
+        { "caller": "stop", "callee": "this.lines.clear", "lineNumber": 60 },
+        { "caller": "stop", "callee": "this.worker.postMessage", "lineNumber": 61 },
+        { "caller": "stop", "callee": "this.callbacks.onSearching", "lineNumber": 62 },
+        { "caller": "dispose", "callee": "clearTimeout", "lineNumber": 67 },
+        { "caller": "dispose", "callee": "this.worker.postMessage", "lineNumber": 74 },
+        { "caller": "dispose", "callee": "this.worker.terminate", "lineNumber": 76 },
+        { "caller": "fail", "callee": "this.callbacks.onError", "lineNumber": 81 },
+        { "caller": "startPending", "callee": "this.lines.clear", "lineNumber": 88 },
+        { "caller": "startPending", "callee": "this.callbacks.onSearching", "lineNumber": 90 },
+        { "caller": "startPending", "callee": "this.worker.postMessage", "lineNumber": 91 },
+        { "caller": "startPending", "callee": "this.worker.postMessage", "lineNumber": 92 },
+        { "caller": "startPending", "callee": "this.worker.postMessage", "lineNumber": 94 },
+        { "caller": "handleLine", "callee": "line.startsWith", "lineNumber": 98 },
+        { "caller": "handleLine", "callee": "this.callbacks.onName", "lineNumber": 99 },
+        { "caller": "handleLine", "callee": "line.slice", "lineNumber": 99 },
+        { "caller": "handleLine", "callee": "this.worker.postMessage", "lineNumber": 103 },
+        { "caller": "handleLine", "callee": "this.worker.postMessage", "lineNumber": 104 },
+        { "caller": "handleLine", "callee": "clearTimeout", "lineNumber": 108 },
+        { "caller": "handleLine", "callee": "this.callbacks.onReady", "lineNumber": 110 },
+        { "caller": "handleLine", "callee": "this.startPending", "lineNumber": 111 },
+        { "caller": "handleLine", "callee": "line.startsWith", "lineNumber": 114 },
+        { "caller": "handleLine", "callee": "this.startPending", "lineNumber": 116 },
+        { "caller": "handleLine", "callee": "this.callbacks.onSearching", "lineNumber": 117 },
+        { "caller": "handleLine", "callee": "line.startsWith", "lineNumber": 120 },
+        { "caller": "handleLine", "callee": "line.split", "lineNumber": 121 },
+        { "caller": "handleLine", "callee": "tokens.includes", "lineNumber": 122 },
+        { "caller": "handleLine", "callee": "tokens.includes", "lineNumber": 122 },
+        { "caller": "number", "callee": "tokens.indexOf", "lineNumber": 124 },
+        { "caller": "number", "callee": "/^-?\\d+$/.test", "lineNumber": 125 },
+        { "caller": "number", "callee": "Number", "lineNumber": 126 },
+        { "caller": "number", "callee": "Number.isSafeInteger", "lineNumber": 127 },
+        { "caller": "handleLine", "callee": "number", "lineNumber": 129 },
+        { "caller": "handleLine", "callee": "number", "lineNumber": 130 },
+        { "caller": "handleLine", "callee": "tokens.indexOf", "lineNumber": 131 },
+        { "caller": "handleLine", "callee": "number", "lineNumber": 133 },
+        { "caller": "handleLine", "callee": "tokens.indexOf", "lineNumber": 134 },
+        { "caller": "handleLine", "callee": "tokens.slice", "lineNumber": 146 },
+        { "caller": "handleLine", "callee": "pv.every", "lineNumber": 147 },
+        {
+          "caller": "<anonymous@147:33>",
+          "callee": "/^[a-h][1-8][a-h][1-8][qrbn]?$/.test",
+          "lineNumber": 147
+        },
+        { "caller": "handleLine", "callee": "this.lines.set", "lineNumber": 148 },
+        { "caller": "handleLine", "callee": "this.callbacks.onAnalysis", "lineNumber": 149 },
+        {
+          "caller": "handleLine",
+          "callee": "[...this.lines.values()]\n        .sort((a, b) => a.rank - b.rank)\n        .map",
+          "lineNumber": 151
+        },
+        {
+          "caller": "handleLine",
+          "callee": "[...this.lines.values()]\n        .sort",
+          "lineNumber": 151
+        },
+        { "caller": "handleLine", "callee": "this.lines.values", "lineNumber": 151 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    }
+  ],
+  "batchIndex": 4,
+  "runId": "e9360e20-b540-4d79-91e7-c59b2966bce7",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742"
+}
