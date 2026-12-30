@@ -1,6 +1,7 @@
 ---
 description: Writes and runs unit and end-to-end tests for the Angular app. Ensures changed behavior is covered and green.
 mode: all
+model: ollama/qwen2.5-coder:7b
 temperature: 0.2
 permission:
   read: allow
