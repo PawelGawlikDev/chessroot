@@ -1,6 +1,6 @@
 ---
 description: Implements features and fixes bugs across the Angular codebase. Primary agent for development work.
-mode: primary
+mode: all
 temperature: 0.3
 permission:
   read: allow
