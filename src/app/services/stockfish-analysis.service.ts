@@ -3,6 +3,7 @@ import { captureException } from '@sentry/angular';
 import { Chess } from 'chess.js';
 
 import { UciEngine, type EngineVariation } from '../utils/uci-engine';
+import { AnalyticsService } from './analytics.service';
 
 export interface AnalysisResult {
   evaluation: { type: 'cp' | 'mate'; value: number } | null;
@@ -25,6 +26,8 @@ const emptyResult = (): AnalysisResult => ({
 @Injectable({ providedIn: 'root' })
 export class StockfishAnalysisService {
   private destroyRef = inject(DestroyRef);
+  private analytics = inject(AnalyticsService);
+  private analysisEventActive = false;
 
   public $enabled = signal(false);
   public $ready = signal(false);
@@ -53,7 +56,13 @@ export class StockfishAnalysisService {
       this.engine = new UciEngine(new Worker('/assets/stockfish/stockfish.js'), {
         onReady: () => this.$ready.set(true),
         onName: (name) => this.$engineName.set(name),
-        onSearching: (searching) => this.$isAnalyzing.set(searching),
+        onSearching: (searching) => {
+          this.$isAnalyzing.set(searching);
+          if (!searching && this.analysisEventActive) {
+            this.analysisEventActive = false;
+            this.analytics.track('engine_analysis_completed');
+          }
+        },
         onAnalysis: (fen, variations) => {
           if (fen !== this.analyzedFen) return;
           const lines = variations.map((line) => this.toAnalysisLine(fen, line));
@@ -135,6 +144,10 @@ export class StockfishAnalysisService {
     untracked(() => {
       if (!this.engine || !this.$enabled() || !this.$ready()) return;
       this.analyzedFen = fen;
+      this.analysisEventActive = true;
+      this.analytics.track('engine_analysis_started', {
+        search_mode: this.$searchMode(),
+      });
       this.$result.set(emptyResult());
       this.$lines.set([]);
       this.engine.analyze({

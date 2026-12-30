@@ -14,6 +14,7 @@ import { ACHIEVEMENTS_METADATA, ACHIEVEMENT_CATEGORIES, AchievementMetadata } fr
 import { Platform } from '@enums';
 import { Game, BATCH_SIZE, GameTrophy, CategoryResult, AchievementResult } from '@model';
 import { LichessService, GameCheckerService, SeoService, ChessComService } from '@services';
+import { AnalyticsService } from '@services/analytics.service';
 import { selectPlatform, selectFromDate, selectToDate, selectTimeControls } from '@state';
 import { mapGameToTimeControlKey, timeControlsToPerfType } from '@utils';
 
@@ -35,6 +36,7 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
   private gameChecker = inject(GameCheckerService);
   private cdr = inject(ChangeDetectorRef);
   private store = inject(Store);
+  private analytics = inject(AnalyticsService);
 
   public ngOnInit(): void {
     this.updateSeo();
@@ -141,6 +143,7 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
   public async fetchGames(): Promise<void> {
     const username = this.$username().trim();
 
+    this.analytics.track('achievement_analysis_started', { platform: this.$platform() });
     this.$isLoading.set(true);
     this.$usernameInvalid.set(false);
     this.$results.set(new Map());
@@ -193,6 +196,11 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
         await this.chessComService.playerGames(username, onGame, { since, until });
       }
       await this.drainBuffer();
+      this.analytics.track('achievement_analysis_completed', {
+        platform: this.$platform(),
+        game_count: this.$gamesAnalyzed(),
+        unlocked_count: this.$totalTrophies(),
+      });
       this.$successVersion.update((value) => value + 1);
       this.cdr.markForCheck();
     } catch (error) {
@@ -303,6 +311,9 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
     });
 
     if (newTrophies.length > 0) {
+      new Set(newTrophies.map(({ key }) => key)).forEach((achievementKey) => {
+        this.analytics.track('achievement_unlocked', { achievement_key: achievementKey });
+      });
       this.$results.update((current) => {
         const updated = new Map(current);
         newTrophies.forEach(({ key, trophy }) => {

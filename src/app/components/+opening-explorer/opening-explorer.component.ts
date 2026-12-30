@@ -34,9 +34,11 @@ import {
   OpeningGraphService,
   OpeningBookService,
   OpeningManagerService,
+  StockfishAnalysisService,
+  SeoService,
   SoundService,
 } from '@services';
-import { StockfishAnalysisService, SeoService } from '@services';
+import { AnalyticsService } from '@services/analytics.service';
 import {
   selectPlatform,
   selectPlayerColor,
@@ -81,6 +83,7 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
   private dialog = inject(MatDialog);
   private stockfish = inject(StockfishAnalysisService);
   private sound = inject(SoundService);
+  private analytics = inject(AnalyticsService);
   private cdr = inject(ChangeDetectorRef);
 
   public $username = signal('');
@@ -296,6 +299,7 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
     this.manager.reset();
     this.$pickerOpen.set(false);
     this.$highlightedMove.set(null);
+    this.analytics.track('explorer_games_import_started', { platform: this.$platform() });
 
     try {
       const platform = this.$platform();
@@ -365,6 +369,11 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
     }
 
     this.$loaded.set(true);
+    this.analytics.track('explorer_games_import_completed', {
+      platform: this.$platform(),
+      game_count: this.$gameCount(),
+      analyzed_count: this.$gamesAnalyzed(),
+    });
     this.$successVersion.update((value) => value + 1);
     this.$isLoading.set(false);
     this.store.dispatch(ExplorerActions.fetchBook({ fen: this.$fen() }));
@@ -470,7 +479,9 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
   }
 
   public toggleEngine(): void {
+    const enabling = !this.$engineEnabled();
     this.stockfish.toggle();
+    if (enabling) this.analytics.track('explorer_engine_enabled');
   }
 
   public onDepthChange(event: Event): void {

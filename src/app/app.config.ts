@@ -16,6 +16,7 @@ import { provideStoreDevtools } from '@ngrx/store-devtools';
 import * as Sentry from '@sentry/angular';
 
 import { LichessAuthService } from '@services';
+import { AnalyticsService } from '@services/analytics.service';
 import { ExplorerEffects } from '@state/effects';
 import { userDataReducer, explorerReducer, EXPLORER_FEATURE_KEY } from '@state/reducers';
 import { USER_DATA_FEATURE_KEY } from '@state/selectors';
@@ -43,6 +44,8 @@ export const appConfig: ApplicationConfig = {
     }),
     provideAppInitializer(() => {
       const authService = inject(LichessAuthService);
+      const analyticsService = inject(AnalyticsService);
+      analyticsService.initialize();
       return authService.init();
     }),
     provideNativeDateAdapter(),

@@ -7,6 +7,7 @@ import { captureException } from '@sentry/angular';
 import { firstValueFrom } from 'rxjs';
 
 import { ChessFetchService } from '@services';
+import { AnalyticsService } from '@services/analytics.service';
 
 const LICHESS_HOST = 'https://lichess.org';
 const CLIENT_ID = 'http://localhost:4200/';
@@ -20,6 +21,7 @@ const STORAGE_KEY_RETURN_URL = 'chessroot_return_url';
 export class LichessAuthService {
   private router = inject(Router);
   private fetchService = inject(ChessFetchService);
+  private analytics = inject(AnalyticsService);
   private http = inject(HttpClient);
   private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
@@ -75,6 +77,7 @@ export class LichessAuthService {
 
   public async login(returnUrl?: string): Promise<void> {
     if (!this.oauth) return;
+    this.analytics.track('lichess_login_started');
     if (returnUrl) {
       sessionStorage.setItem(STORAGE_KEY_RETURN_URL, returnUrl);
     } else {
@@ -85,6 +88,7 @@ export class LichessAuthService {
 
   public async logout(returnUrl?: string): Promise<void> {
     if (!this.isBrowser) return;
+    this.analytics.track('lichess_logout');
     const token = localStorage.getItem(STORAGE_KEY_TOKEN);
     if (token) {
       try {

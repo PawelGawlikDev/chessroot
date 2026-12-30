@@ -24,6 +24,18 @@ yarn start
 
 Navigate to `http://localhost:4200/`. The application automatically reloads on source file changes.
 
+### Test analytics with Google Tag Manager locally
+
+Localhost analytics are disabled by default: custom events are written to `console.debug` and are not
+sent to Google Tag Manager. To explicitly opt in for a local session, open
+`http://localhost:4200/?gtm_debug=1`. This loads the normal Google Tag Manager container endpoint
+and pushes custom events to `window.dataLayer`. Remove `gtm_debug=1` (or use a fresh URL without it)
+to return to the default behavior.
+
+This opt-in is restricted to `localhost` and `127.0.0.1`; it has no effect on other hosts. Cloudflare
+GTM is configured only on production `chessroot.org`, so local testing uses
+`https://www.googletagmanager.com/gtm.js` and does not exercise Cloudflare's GTG configuration.
+
 ## Build
 
 ```bash
@@ -119,6 +131,40 @@ gh workflow run deploy-production.yml --ref v1.10.0
 
 See [SECURITY.md](SECURITY.md) for the live tag/environment protections and the remaining
 Sentry/Cloudflare dashboard checks.
+
+### Google Tag Manager
+
+The app can send SPA page views and custom events to Google Tag Manager. Set the public container ID
+(`GTM-...`) in `src/app/analytics.config.ts` before building. On `localhost` and `127.0.0.1`, the
+GTM script is never loaded; analytics payloads are instead written with `console.debug`. In other
+environments, an empty ID disables analytics.
+
+Use the root-provided `AnalyticsService` for additional product events:
+
+```ts
+this.analytics.track('game_fetch_completed', { source: 'lichess' });
+```
+
+To see events in GA4:
+
+1. In Google Analytics, create or select a GA4 property and copy its Measurement ID (`G-...`).
+2. In Google Tag Manager, create or select a web container. Add a **Google tag**, enter the
+   Measurement ID, use the **Initialization - All Pages** trigger, and set the Google tag
+   configuration parameter `send_page_view` to `false` (the app sends its own SPA page views).
+3. Add a **GA4 Event** tag. Set its event name to the built-in `{{Event}}` variable. Add a
+   **Custom Event** trigger for `page_view`, `lichess_login_started`, `lichess_logout`,
+   `explorer_engine_enabled`, `explorer_games_import_started`, `explorer_games_import_completed`,
+   `engine_analysis_started`, `engine_analysis_completed`, `achievement_analysis_started`,
+   `achievement_analysis_completed`, and `achievement_unlocked`.
+4. Preview the GTM container, connect it to the deployed site, and verify the events appear in
+   Tag Assistant. Submit and publish the container version.
+5. In GA4, open **Reports → Realtime** to confirm incoming events. Use **Admin → DebugView** while
+   testing with GA4 Debug mode enabled to inspect event parameters. Events can take time to appear
+   in standard reports; register parameters you want reported there as custom dimensions/metrics
+   under **Admin → Custom definitions**.
+
+Only send event names and non-identifying values. Do not send usernames, PGNs, tokens, or other
+personal/game data. The production Content Security Policy permits GTM and GA4 endpoints.
 
 Both deploys report errors and automatic Release Health sessions to Sentry (`pawe-gawlik/chessroot`).
 CI passes the git tag into the build as `SENTRY_RELEASE`, so the app reports exactly the released
