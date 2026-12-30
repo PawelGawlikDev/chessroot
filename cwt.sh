@@ -1,3 +1,5 @@
+#!/bin/zsh
+
 cwt() {
   emulate -L zsh
 
@@ -75,3 +77,7 @@ cwt() {
 
   print -r -- "$target"
 }
+
+if [[ "$ZSH_EVAL_CONTEXT" != *:file ]]; then
+  cwt "$@"
+fi
