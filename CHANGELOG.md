@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.14.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.13.0...v1.14.0) (2026-12-30)
+
+### Features
+
+- add gtm ([eed0f94](https://github.com/PawelGawlikDev/chessroot/commit/eed0f945fd035c6adad43352ff87bc2a5b8d96e4))
+
 ## [1.13.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.12.1...v1.13.0) (2026-12-30)
 
 ### Features
