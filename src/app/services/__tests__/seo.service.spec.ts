@@ -27,7 +27,7 @@ describe('SeoService', () => {
 
     it('should set the document title with site name suffix', () => {
       service.setSeo({ title: 'My Page', description: 'Desc' }, '/my-page');
-      expect(document.title).toBe('My Page — ChessRoot');
+      expect(document.title).toBe('My Page | ChessRoot');
     });
 
     it('should set meta description tag', () => {
@@ -39,7 +39,7 @@ describe('SeoService', () => {
     it('should set og:title meta tag', () => {
       service.setSeo({ title: 'OG Title', description: 'Desc' }, '/og');
       const meta = document.querySelector('meta[property="og:title"]');
-      expect(meta?.getAttribute('content')).toBe('OG Title — ChessRoot');
+      expect(meta?.getAttribute('content')).toBe('OG Title | ChessRoot');
     });
 
     it('should set og:description meta tag', () => {
@@ -90,7 +90,7 @@ describe('SeoService', () => {
     it('should set twitter:title meta tag', () => {
       service.setSeo({ title: 'Tweet Title', description: 'Desc' }, '/t');
       const meta = document.querySelector('meta[name="twitter:title"]');
-      expect(meta?.getAttribute('content')).toBe('Tweet Title — ChessRoot');
+      expect(meta?.getAttribute('content')).toBe('Tweet Title | ChessRoot');
     });
 
     it('should set twitter:description meta tag', () => {

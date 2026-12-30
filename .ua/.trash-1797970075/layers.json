@@ -1,0 +1,407 @@
+[
+  {
+    "id": "layer:domain-analysis",
+    "name": "Domain Analysis",
+    "description": "Chess achievement rules and opening or engine analysis orchestration that turn game data and positions into domain results.",
+    "nodeIds": [
+      "file:src/app/achievements/avoid-the-flag-checkmate.ts",
+      "file:src/app/achievements/block-check-with-checkmate.ts",
+      "file:src/app/achievements/castle-fork.ts",
+      "file:src/app/achievements/checkmate-at-move-number.ts",
+      "file:src/app/achievements/consecutive-captures.ts",
+      "file:src/app/achievements/dirty-wins.ts",
+      "file:src/app/achievements/double-check-checkmate.ts",
+      "file:src/app/achievements/first-capture.ts",
+      "file:src/app/achievements/game-checks.ts",
+      "file:src/app/achievements/index.ts",
+      "file:src/app/achievements/lefong-trap.ts",
+      "file:src/app/achievements/metadata.ts",
+      "file:src/app/achievements/mona-lisa-checkmate.ts",
+      "file:src/app/achievements/move-checks.ts",
+      "file:src/app/achievements/oh-no-my-queen.ts",
+      "file:src/app/achievements/pawn-storm-opening.ts",
+      "file:src/app/achievements/piece-structures.ts",
+      "file:src/app/achievements/rosen-trap.ts",
+      "file:src/app/achievements/royal-family-fork.ts",
+      "file:src/app/achievements/smothered-mate.ts",
+      "file:src/app/achievements/types.ts",
+      "file:src/app/services/game-checker.service.ts",
+      "file:src/app/services/opening-book.service.ts",
+      "file:src/app/services/opening-graph.service.ts",
+      "file:src/app/services/opening-manager.service.ts",
+      "file:src/app/services/stockfish-analysis.service.ts"
+    ],
+    "containerLabels": [
+      {
+        "name": "Achievement Checks",
+        "nodeIds": [
+          "file:src/app/achievements/avoid-the-flag-checkmate.ts",
+          "file:src/app/achievements/block-check-with-checkmate.ts",
+          "file:src/app/achievements/castle-fork.ts",
+          "file:src/app/achievements/checkmate-at-move-number.ts",
+          "file:src/app/achievements/consecutive-captures.ts",
+          "file:src/app/achievements/dirty-wins.ts",
+          "file:src/app/achievements/double-check-checkmate.ts",
+          "file:src/app/achievements/first-capture.ts",
+          "file:src/app/achievements/game-checks.ts",
+          "file:src/app/achievements/lefong-trap.ts",
+          "file:src/app/achievements/mona-lisa-checkmate.ts",
+          "file:src/app/achievements/move-checks.ts",
+          "file:src/app/achievements/oh-no-my-queen.ts",
+          "file:src/app/achievements/pawn-storm-opening.ts",
+          "file:src/app/achievements/piece-structures.ts",
+          "file:src/app/achievements/rosen-trap.ts",
+          "file:src/app/achievements/royal-family-fork.ts",
+          "file:src/app/achievements/smothered-mate.ts"
+        ]
+      },
+      {
+        "name": "Achievement Registry",
+        "nodeIds": [
+          "file:src/app/achievements/index.ts",
+          "file:src/app/achievements/metadata.ts",
+          "file:src/app/achievements/types.ts",
+          "file:src/app/services/game-checker.service.ts"
+        ]
+      },
+      {
+        "name": "Opening Analysis",
+        "nodeIds": [
+          "file:src/app/services/opening-book.service.ts",
+          "file:src/app/services/opening-graph.service.ts",
+          "file:src/app/services/opening-manager.service.ts",
+          "file:src/app/services/stockfish-analysis.service.ts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:shared-models",
+    "name": "Shared Models",
+    "description": "Shared chess, game, API, tournament, profile, achievement, and platform type definitions and constants.",
+    "nodeIds": [
+      "file:src/app/model/achievement-result.model.ts",
+      "file:src/app/model/category-result.model.ts",
+      "file:src/app/model/chess-com.model.ts",
+      "file:src/app/model/chess-site.model.ts",
+      "file:src/app/model/constants.ts",
+      "file:src/app/model/fetch.model.ts",
+      "file:src/app/model/game-trophy.model.ts",
+      "file:src/app/model/game.model.ts",
+      "file:src/app/model/index.ts",
+      "file:src/app/model/lichess.model.ts",
+      "file:src/app/model/opening-explorer.model.ts",
+      "file:src/app/model/profile.model.ts",
+      "file:src/app/model/result.model.ts",
+      "file:src/app/model/time-control.model.ts",
+      "file:src/app/model/title.model.ts",
+      "file:src/app/model/tournament.model.ts",
+      "file:src/app/model/user-data-state.model.ts",
+      "file:src/app/enums/index.ts",
+      "file:src/app/enums/platform.enum.ts"
+    ],
+    "containerLabels": [
+      {
+        "name": "Game and Trophy Models",
+        "nodeIds": [
+          "file:src/app/model/achievement-result.model.ts",
+          "file:src/app/model/category-result.model.ts",
+          "file:src/app/model/game-trophy.model.ts",
+          "file:src/app/model/game.model.ts",
+          "file:src/app/model/result.model.ts"
+        ]
+      },
+      {
+        "name": "Site API Models",
+        "nodeIds": [
+          "file:src/app/model/chess-com.model.ts",
+          "file:src/app/model/chess-site.model.ts",
+          "file:src/app/model/lichess.model.ts",
+          "file:src/app/model/profile.model.ts",
+          "file:src/app/model/time-control.model.ts",
+          "file:src/app/model/title.model.ts",
+          "file:src/app/model/tournament.model.ts"
+        ]
+      },
+      {
+        "name": "Shared State and Config",
+        "nodeIds": [
+          "file:src/app/model/constants.ts",
+          "file:src/app/model/fetch.model.ts",
+          "file:src/app/model/index.ts",
+          "file:src/app/model/opening-explorer.model.ts",
+          "file:src/app/model/user-data-state.model.ts",
+          "file:src/app/enums/index.ts",
+          "file:src/app/enums/platform.enum.ts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:application-ui",
+    "name": "Application Ui",
+    "description": "Angular routed pages and reusable components that present ChessRoot features and collect user interactions.",
+    "nodeIds": [
+      "file:src/app/components/+achivements/achievements.component.ts",
+      "file:src/app/components/+achivements/components/achievement-card/achievement-card.component.ts",
+      "file:src/app/components/+achivements/components/achievement-category/achievement-category.component.ts",
+      "file:src/app/components/+landing/landing.component.ts",
+      "file:src/app/components/+opening-explorer/opening-explorer.component.ts",
+      "file:src/app/components/+tools/components/insights-donut/insights-donut.component.ts",
+      "file:src/app/components/+tools/components/insights-summary/insights-summary.component.ts",
+      "file:src/app/components/+tools/models/index.ts",
+      "file:src/app/components/+tools/models/insights.model.ts",
+      "file:src/app/components/+tools/tools.component.ts",
+      "file:src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts",
+      "file:src/app/components/dialogs/contact-dialog/contact-dialog.component.ts",
+      "file:src/app/components/kofi-banner/kofi-banner.component.ts",
+      "file:src/app/components/move-navigation/models/index.ts",
+      "file:src/app/components/move-navigation/models/png-move-entry.model.ts",
+      "file:src/app/components/move-navigation/move-navigation.component.ts",
+      "file:src/app/components/move-navigation/utils/build-png-list.util.ts",
+      "file:src/app/components/move-navigation/utils/index.ts",
+      "file:src/app/components/moves-table/moves-table.component.ts",
+      "file:src/app/components/moves-table/utils/index.ts",
+      "file:src/app/components/moves-table/utils/simple-count.util.ts",
+      "file:src/app/components/+opening-explorer/components/book-settings-dialog/book-settings-dialog.component.ts",
+      "file:src/app/components/bar-chart/bar-chart.component.ts",
+      "file:src/app/components/chessboard/chessboard.component.ts",
+      "file:src/app/components/chessboard/chessground-factory.ts",
+      "file:src/app/components/game-fetch-panel/game-fetch-panel.component.ts",
+      "file:src/app/components/stat-card/stat-card.component.ts",
+      "file:src/app/components/trophy-collection/trophy-collection.component.ts",
+      "file:src/app/components/user-data-form/user-data-form.component.ts"
+    ],
+    "containerLabels": [
+      {
+        "name": "Achievements Interface",
+        "nodeIds": [
+          "file:src/app/components/+achivements/achievements.component.ts",
+          "file:src/app/components/+achivements/components/achievement-card/achievement-card.component.ts",
+          "file:src/app/components/+achivements/components/achievement-category/achievement-category.component.ts",
+          "file:src/app/components/trophy-collection/trophy-collection.component.ts"
+        ]
+      },
+      {
+        "name": "Opening Explorer",
+        "nodeIds": [
+          "file:src/app/components/+opening-explorer/opening-explorer.component.ts",
+          "file:src/app/components/+opening-explorer/components/book-settings-dialog/book-settings-dialog.component.ts",
+          "file:src/app/components/chessboard/chessboard.component.ts",
+          "file:src/app/components/chessboard/chessground-factory.ts",
+          "file:src/app/components/move-navigation/models/index.ts",
+          "file:src/app/components/move-navigation/models/png-move-entry.model.ts",
+          "file:src/app/components/move-navigation/move-navigation.component.ts",
+          "file:src/app/components/move-navigation/utils/build-png-list.util.ts",
+          "file:src/app/components/move-navigation/utils/index.ts",
+          "file:src/app/components/moves-table/moves-table.component.ts",
+          "file:src/app/components/moves-table/utils/index.ts",
+          "file:src/app/components/moves-table/utils/simple-count.util.ts"
+        ]
+      },
+      {
+        "name": "Game Data Insights",
+        "nodeIds": [
+          "file:src/app/components/+tools/components/insights-donut/insights-donut.component.ts",
+          "file:src/app/components/+tools/components/insights-summary/insights-summary.component.ts",
+          "file:src/app/components/+tools/models/index.ts",
+          "file:src/app/components/+tools/models/insights.model.ts",
+          "file:src/app/components/+tools/tools.component.ts",
+          "file:src/app/components/bar-chart/bar-chart.component.ts",
+          "file:src/app/components/stat-card/stat-card.component.ts"
+        ]
+      },
+      {
+        "name": "Game Import",
+        "nodeIds": [
+          "file:src/app/components/game-fetch-panel/game-fetch-panel.component.ts",
+          "file:src/app/components/user-data-form/user-data-form.component.ts"
+        ]
+      },
+      {
+        "name": "Shared Dialogs",
+        "nodeIds": [
+          "file:src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts",
+          "file:src/app/components/dialogs/contact-dialog/contact-dialog.component.ts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:application-shell",
+    "name": "Application Shell",
+    "description": "Angular bootstrap, browser and server provider configuration, route definitions, root composition, and project-level application wiring.",
+    "nodeIds": [
+      "file:src/app/components/tool-page/tool-page.ts",
+      "file:src/app/route-reuse-strategy.ts",
+      "file:src/app/seo-pages.ts",
+      "file:src/app/app.component.ts",
+      "file:src/app/app.config.server.ts",
+      "file:src/app/app.config.ts",
+      "file:src/app/app.routes.server.ts",
+      "file:src/app/app.routes.ts",
+      "file:src/main.server.ts",
+      "file:src/main.ts"
+    ],
+    "containerLabels": [
+      {
+        "name": "Application Bootstrap",
+        "nodeIds": [
+          "file:src/app/app.component.ts",
+          "file:src/app/app.config.ts",
+          "file:src/app/app.config.server.ts",
+          "file:src/main.ts",
+          "file:src/main.server.ts"
+        ]
+      },
+      {
+        "name": "Route Configuration",
+        "nodeIds": [
+          "file:src/app/app.routes.ts",
+          "file:src/app/app.routes.server.ts",
+          "file:src/app/route-reuse-strategy.ts",
+          "file:src/app/seo-pages.ts",
+          "file:src/app/components/tool-page/tool-page.ts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:platform-services",
+    "name": "Platform Services",
+    "description": "Integrations with Chess.com and Lichess, authentication, browser persistence, sound, and SEO service capabilities.",
+    "nodeIds": [
+      "file:src/app/services/seo.service.ts",
+      "file:src/app/services/chess-com.service.ts",
+      "file:src/app/services/chess-fetch.service.ts",
+      "file:src/app/services/index.ts",
+      "file:src/app/services/lichess-auth.service.ts",
+      "file:src/app/services/lichess.service.ts",
+      "file:src/app/services/local-storage.service.ts",
+      "file:src/app/services/sound.service.ts"
+    ],
+    "containerLabels": [
+      {
+        "name": "Chess Site Integration",
+        "nodeIds": [
+          "file:src/app/services/chess-com.service.ts",
+          "file:src/app/services/chess-fetch.service.ts",
+          "file:src/app/services/lichess.service.ts"
+        ]
+      },
+      {
+        "name": "Lichess Authentication",
+        "nodeIds": [
+          "file:src/app/services/lichess-auth.service.ts",
+          "file:src/app/services/local-storage.service.ts"
+        ]
+      },
+      {
+        "name": "Browser Utilities",
+        "nodeIds": [
+          "file:src/app/services/index.ts",
+          "file:src/app/services/seo.service.ts",
+          "file:src/app/services/sound.service.ts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:shared-utilities",
+    "name": "Shared Utilities",
+    "description": "Reusable chess-position, date, time-control, UCI-engine, and display-formatting helpers and pipes.",
+    "nodeIds": [
+      "file:src/app/utils/uci-engine.ts",
+      "file:src/app/utils/calculate-material-imbalance.util.ts",
+      "file:src/app/utils/fen-to-position.utils.ts",
+      "file:src/app/utils/format-date.util.ts",
+      "file:src/app/utils/index.ts",
+      "file:src/app/utils/knight-moves.util.ts",
+      "file:src/app/utils/neighboring-squares.util.ts",
+      "file:src/app/utils/pawn-captures.util.ts",
+      "file:src/app/utils/time-control.util.ts",
+      "file:src/app/pipes/camelCaseToTitle.pipe.ts",
+      "file:src/app/pipes/index.ts"
+    ],
+    "containerLabels": [
+      {
+        "name": "Chess Position Helpers",
+        "nodeIds": [
+          "file:src/app/utils/calculate-material-imbalance.util.ts",
+          "file:src/app/utils/fen-to-position.utils.ts",
+          "file:src/app/utils/knight-moves.util.ts",
+          "file:src/app/utils/neighboring-squares.util.ts",
+          "file:src/app/utils/pawn-captures.util.ts"
+        ]
+      },
+      {
+        "name": "Engine and Time Controls",
+        "nodeIds": ["file:src/app/utils/uci-engine.ts", "file:src/app/utils/time-control.util.ts"]
+      },
+      {
+        "name": "Formatting Exports",
+        "nodeIds": [
+          "file:src/app/utils/format-date.util.ts",
+          "file:src/app/utils/index.ts",
+          "file:src/app/pipes/camelCaseToTitle.pipe.ts",
+          "file:src/app/pipes/index.ts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:state-management",
+    "name": "State Management",
+    "description": "NgRx actions, effects, reducers, and selectors managing user preferences and opening-explorer state.",
+    "nodeIds": [
+      "file:src/app/state/actions/explorer.actions.ts",
+      "file:src/app/state/actions/index.ts",
+      "file:src/app/state/actions/user-data.actions.ts",
+      "file:src/app/state/effects/explorer.effects.ts",
+      "file:src/app/state/effects/index.ts",
+      "file:src/app/state/index.ts",
+      "file:src/app/state/reducers/explorer.reducer.ts",
+      "file:src/app/state/reducers/index.ts",
+      "file:src/app/state/reducers/user-data.reducer.ts",
+      "file:src/app/state/selectors/explorer.selectors.ts",
+      "file:src/app/state/selectors/index.ts",
+      "file:src/app/state/selectors/user-data.selectors.ts"
+    ],
+    "containerLabels": [
+      {
+        "name": "Explorer State",
+        "nodeIds": [
+          "file:src/app/state/actions/explorer.actions.ts",
+          "file:src/app/state/effects/explorer.effects.ts",
+          "file:src/app/state/reducers/explorer.reducer.ts",
+          "file:src/app/state/selectors/explorer.selectors.ts"
+        ]
+      },
+      {
+        "name": "User Data State",
+        "nodeIds": [
+          "file:src/app/state/actions/user-data.actions.ts",
+          "file:src/app/state/reducers/user-data.reducer.ts",
+          "file:src/app/state/selectors/user-data.selectors.ts"
+        ]
+      },
+      {
+        "name": "State Entry Points",
+        "nodeIds": [
+          "file:src/app/state/actions/index.ts",
+          "file:src/app/state/effects/index.ts",
+          "file:src/app/state/index.ts",
+          "file:src/app/state/reducers/index.ts",
+          "file:src/app/state/selectors/index.ts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:runtime-infrastructure",
+    "name": "Runtime Infrastructure",
+    "description": "Cloudflare Workers request entry point serving the deployed static application.",
+    "nodeIds": ["file:worker.ts"],
+    "containerLabels": []
+  }
+]

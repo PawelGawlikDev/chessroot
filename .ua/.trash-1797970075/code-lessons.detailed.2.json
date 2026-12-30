@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-22T00:00:00.000Z",
+  "files": {
+    "src/app/state/effects/explorer.effects.ts": {
+      "overview": "This NgRx effect handles the explorer's asynchronous opening-book lookup, corresponding to tour step 9. It listens for fetch actions, requires a logged-in Lichess user, calls the opening-book service, and turns either the result or an error into a state action.",
+      "sections": [
+        {
+          "title": "Dependencies and injection",
+          "lineRange": [1, 13],
+          "explanation": "The imports provide Angular dependency injection, NgRx effect operators, the explorer action definitions, and RxJS conversion and transformation operators. The class injects the action stream and the two services it needs rather than receiving constructor parameters. Authentication is checked before the service request, so the effect can fail the action immediately when the user is not logged in.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Opening-book effect",
+          "lineRange": [15, 29],
+          "explanation": "The effect filters the global action stream to `fetchBook` and uses `switchMap` to process the requested FEN, replacing any still-running lookup if another request arrives. Without Lichess authentication it emits a failure action directly; otherwise it converts the service promise to an observable and maps its value to a success action. `catchError` converts lookup errors into the same failure action, keeping the stream alive for later requests.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "worker.ts": {
+      "overview": "This file is the Cloudflare Worker entry point described by tour step 10. Its fetch handler delegates each incoming request to the configured static asset binding, leaving application behavior to the built frontend.",
+      "sections": [
+        {
+          "title": "Worker asset handler",
+          "lineRange": [1, 6],
+          "explanation": "The file exports the object expected as the Worker module entry point. Its asynchronous `fetch` method receives the request and an environment containing the `ASSETS` fetcher, then forwards the request unchanged to that binding and returns its response. The `@ts-nocheck` directive disables TypeScript checking for this small Worker entry file.",
+          "tourOrder": 10
+        }
+      ]
+    }
+  }
+}

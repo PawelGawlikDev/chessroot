@@ -17,11 +17,11 @@ import { LichessService, ChessComService, SeoService } from '@services';
 import { selectPlatform, selectFromDate, selectToDate, selectTimeControls } from '@state';
 import { mapGameToTimeControlKey, timeControlsToPerfType } from '@utils';
 
+import { RouteReactivatable } from '../../route-reuse-strategy';
+import { SEO_PAGES } from '../../seo-pages';
 import { InsightsDonutComponent } from './components/insights-donut/insights-donut.component';
 import { InsightsSummaryComponent } from './components/insights-summary/insights-summary.component';
 import { Insights, OpeningStat, OpponentStat, TimeControlStat } from './models';
-import { RouteReactivatable } from '../../route-reuse-strategy';
-import { SEO_PAGES } from '../../seo-pages';
 
 @Component({
   selector: 'cr-tools',

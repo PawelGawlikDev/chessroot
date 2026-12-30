@@ -1,0 +1,114 @@
+{
+  "input": "d6c5afb20fb6c20050a036f3d9af8e1457cd25e4a8d35efc14a88777dce7183d",
+  "dependencies": [
+    {
+      "name": "tsConfigsByFile",
+      "operation": "get",
+      "key": "src/app/utils/index.ts",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "get",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/calculate-material-imbalance.util",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/calculate-material-imbalance.util.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/fen-to-position.utils",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/fen-to-position.utils.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/knight-moves.util",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/knight-moves.util.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/neighboring-squares.util",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/neighboring-squares.util.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/pawn-captures.util",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/pawn-captures.util.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/time-control.util",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/time-control.util.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/format-date.util",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/utils/format-date.util.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    }
+  ],
+  "result": [
+    "src/app/utils/calculate-material-imbalance.util.ts",
+    "src/app/utils/fen-to-position.utils.ts",
+    "src/app/utils/format-date.util.ts",
+    "src/app/utils/knight-moves.util.ts",
+    "src/app/utils/neighboring-squares.util.ts",
+    "src/app/utils/pawn-captures.util.ts",
+    "src/app/utils/time-control.util.ts"
+  ]
+}

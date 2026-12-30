@@ -1,0 +1,336 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/components/+achivements/achievements.component.ts",
+      "type": "file",
+      "name": "achievements.component.ts",
+      "filePath": "src/app/components/+achivements/achievements.component.ts",
+      "summary": "Loads games from Lichess or Chess.com, filters and analyzes them, then presents achievement results and progress.",
+      "tags": ["component", "achievements", "game-analysis", "signals"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/components/+achivements/achievements.component.ts:AchievementsComponent",
+      "type": "class",
+      "name": "AchievementsComponent",
+      "filePath": "src/app/components/+achivements/achievements.component.ts",
+      "lineRange": [31, 318],
+      "summary": "AchievementsComponent loads games from Lichess or Chess.com, filters and analyzes them, then presents achievement results and progress.",
+      "tags": ["class", "component", "angular"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/components/+achivements/components/achievement-card/achievement-card.component.ts",
+      "type": "file",
+      "name": "achievement-card.component.ts",
+      "filePath": "src/app/components/+achivements/components/achievement-card/achievement-card.component.ts",
+      "summary": "Displays an individual achievement and emits keyboard or pointer toggle requests for its expanded details.",
+      "tags": ["component", "achievement", "accessibility", "events"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/components/+achivements/components/achievement-card/achievement-card.component.ts:AchievementCardComponent",
+      "type": "class",
+      "name": "AchievementCardComponent",
+      "filePath": "src/app/components/+achivements/components/achievement-card/achievement-card.component.ts",
+      "lineRange": [13, 24],
+      "summary": "AchievementCardComponent displays an individual achievement and emits keyboard or pointer toggle requests for its expanded details.",
+      "tags": ["class", "component", "angular"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/+achivements/components/achievement-category/achievement-category.component.ts",
+      "type": "file",
+      "name": "achievement-category.component.ts",
+      "filePath": "src/app/components/+achivements/components/achievement-category/achievement-category.component.ts",
+      "summary": "Renders an achievement category and its cards with category-level expansion state and toggle events.",
+      "tags": ["component", "achievements", "inputs", "outputs"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/components/+achivements/components/achievement-category/achievement-category.component.ts:AchievementCategoryComponent",
+      "type": "class",
+      "name": "AchievementCategoryComponent",
+      "filePath": "src/app/components/+achivements/components/achievement-category/achievement-category.component.ts",
+      "lineRange": [14, 18],
+      "summary": "AchievementCategoryComponent renders an achievement category and its cards with category-level expansion state and toggle events.",
+      "tags": ["class", "component", "angular"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/+landing/landing.component.ts",
+      "type": "file",
+      "name": "landing.component.ts",
+      "filePath": "src/app/components/+landing/landing.component.ts",
+      "summary": "Provides the landing page, updates its SEO metadata, and tracks client hydration after rendering.",
+      "tags": ["component", "landing", "seo", "hydration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/components/+landing/landing.component.ts:LandingComponent",
+      "type": "class",
+      "name": "LandingComponent",
+      "filePath": "src/app/components/+landing/landing.component.ts",
+      "lineRange": [24, 36],
+      "summary": "LandingComponent provides the landing page, updates its SEO metadata, and tracks client hydration after rendering.",
+      "tags": ["class", "component", "angular"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/+opening-explorer/opening-explorer.component.ts",
+      "type": "file",
+      "name": "opening-explorer.component.ts",
+      "filePath": "src/app/components/+opening-explorer/opening-explorer.component.ts",
+      "summary": "Coordinates the opening explorer interface, game retrieval, interactive board navigation, opening-tree controls, and optional engine analysis.",
+      "tags": ["component", "chess", "opening-explorer", "engine"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/components/+opening-explorer/opening-explorer.component.ts:OpeningExplorerComponent",
+      "type": "class",
+      "name": "OpeningExplorerComponent",
+      "filePath": "src/app/components/+opening-explorer/opening-explorer.component.ts",
+      "lineRange": [73, 606],
+      "summary": "OpeningExplorerComponent coordinates the opening explorer interface, game retrieval, interactive board navigation, opening-tree controls, and optional engine analysis.",
+      "tags": ["class", "component", "angular"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/components/+tools/components/insights-donut/insights-donut.component.ts",
+      "type": "file",
+      "name": "insights-donut.component.ts",
+      "filePath": "src/app/components/+tools/components/insights-donut/insights-donut.component.ts",
+      "summary": "Calculates color-specific win rates and renders game outcome distributions as a Chart.js doughnut chart.",
+      "tags": ["component", "chart", "game-statistics", "visualization"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/components/+tools/components/insights-donut/insights-donut.component.ts:InsightsDonutComponent",
+      "type": "class",
+      "name": "InsightsDonutComponent",
+      "filePath": "src/app/components/+tools/components/insights-donut/insights-donut.component.ts",
+      "lineRange": [22, 109],
+      "summary": "InsightsDonutComponent calculates color-specific win rates and renders game outcome distributions as a Chart.js doughnut chart.",
+      "tags": ["class", "component", "angular"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/components/+tools/components/insights-summary/insights-summary.component.ts",
+      "type": "file",
+      "name": "insights-summary.component.ts",
+      "filePath": "src/app/components/+tools/components/insights-summary/insights-summary.component.ts",
+      "summary": "Presents summary statistics for analyzed games through required signal inputs.",
+      "tags": ["component", "game-statistics", "summary"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/components/+tools/components/insights-summary/insights-summary.component.ts:InsightsSummaryComponent",
+      "type": "class",
+      "name": "InsightsSummaryComponent",
+      "filePath": "src/app/components/+tools/components/insights-summary/insights-summary.component.ts",
+      "lineRange": [11, 17],
+      "summary": "InsightsSummaryComponent presents summary statistics for analyzed games through required signal inputs.",
+      "tags": ["class", "component", "angular"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/+tools/models/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/app/components/+tools/models/index.ts",
+      "summary": "Barrel entry point for the tools insights model definitions.",
+      "tags": ["barrel", "type-definition", "insights"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/+tools/models/insights.model.ts",
+      "type": "file",
+      "name": "insights.model.ts",
+      "filePath": "src/app/components/+tools/models/insights.model.ts",
+      "summary": "Defines the data structures used to represent aggregated game insights in the tools page.",
+      "tags": ["type-definition", "data-model", "game-statistics"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/+tools/tools.component.ts",
+      "type": "file",
+      "name": "tools.component.ts",
+      "filePath": "src/app/components/+tools/tools.component.ts",
+      "summary": "Fetches and filters player games, aggregates results by openings, opponents, and time controls, and exposes computed insights for the tools interface.",
+      "tags": ["component", "analytics", "game-analysis", "signals"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/components/+tools/tools.component.ts:ToolsComponent",
+      "type": "class",
+      "name": "ToolsComponent",
+      "filePath": "src/app/components/+tools/tools.component.ts",
+      "lineRange": [38, 377],
+      "summary": "ToolsComponent fetches and filters player games, aggregates results by openings, opponents, and time controls, and exposes computed insights for the tools interface.",
+      "tags": ["class", "component", "angular"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/components/tool-page/tool-page.ts",
+      "type": "file",
+      "name": "tool-page.ts",
+      "filePath": "src/app/components/tool-page/tool-page.ts",
+      "summary": "Hosts a routed tool page and refreshes its SEO metadata when the route is initialized or reactivated.",
+      "tags": ["component", "routing", "seo", "lifecycle"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/components/tool-page/tool-page.ts:ToolPage",
+      "type": "class",
+      "name": "ToolPage",
+      "filePath": "src/app/components/tool-page/tool-page.ts",
+      "lineRange": [18, 30],
+      "summary": "ToolPage hosts a routed tool page and refreshes its SEO metadata when the route is initialized or reactivated.",
+      "tags": ["class", "component", "angular"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/route-reuse-strategy.ts",
+      "type": "file",
+      "name": "route-reuse-strategy.ts",
+      "filePath": "src/app/route-reuse-strategy.ts",
+      "summary": "Defines which routes may be reactivated and caches eligible Angular route handles for reuse.",
+      "tags": ["routing", "cache", "angular-strategy"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/route-reuse-strategy.ts:ChessRootRouteReuseStrategy",
+      "type": "class",
+      "name": "ChessRootRouteReuseStrategy",
+      "filePath": "src/app/route-reuse-strategy.ts",
+      "lineRange": [22, 54],
+      "summary": "ChessRootRouteReuseStrategy defines which routes may be reactivated and caches eligible Angular route handles for reuse.",
+      "tags": ["class", "component", "angular"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/route-reuse-strategy.ts:isRouteReactivatable",
+      "type": "function",
+      "name": "isRouteReactivatable",
+      "filePath": "src/app/route-reuse-strategy.ts",
+      "lineRange": [14, 19],
+      "summary": "Determines whether an Angular route component supports reactivation by checking its capability.",
+      "tags": ["routing", "predicate", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/seo-pages.ts",
+      "type": "file",
+      "name": "seo-pages.ts",
+      "filePath": "src/app/seo-pages.ts",
+      "summary": "Provides the page-specific SEO metadata configuration consumed by the SEO service.",
+      "tags": ["seo", "configuration", "metadata"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/services/seo.service.ts",
+      "type": "file",
+      "name": "seo.service.ts",
+      "filePath": "src/app/services/seo.service.ts",
+      "summary": "Updates document titles, standard and social metadata, and canonical URLs for application pages.",
+      "tags": ["service", "seo", "metadata", "canonical-url"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/services/seo.service.ts:SeoService",
+      "type": "class",
+      "name": "SeoService",
+      "filePath": "src/app/services/seo.service.ts",
+      "lineRange": [11, 56],
+      "summary": "SeoService updates document titles, standard and social metadata, and canonical URLs for application pages.",
+      "tags": ["class", "component", "angular"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/components/+achivements/achievements.component.ts",
+      "target": "class:src/app/components/+achivements/achievements.component.ts:AchievementsComponent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/components/+achivements/components/achievement-card/achievement-card.component.ts",
+      "target": "class:src/app/components/+achivements/components/achievement-card/achievement-card.component.ts:AchievementCardComponent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/components/+achivements/components/achievement-category/achievement-category.component.ts",
+      "target": "class:src/app/components/+achivements/components/achievement-category/achievement-category.component.ts:AchievementCategoryComponent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/components/+landing/landing.component.ts",
+      "target": "class:src/app/components/+landing/landing.component.ts:LandingComponent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/components/+opening-explorer/opening-explorer.component.ts",
+      "target": "class:src/app/components/+opening-explorer/opening-explorer.component.ts:OpeningExplorerComponent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/components/+tools/components/insights-donut/insights-donut.component.ts",
+      "target": "class:src/app/components/+tools/components/insights-donut/insights-donut.component.ts:InsightsDonutComponent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/components/+tools/components/insights-summary/insights-summary.component.ts",
+      "target": "class:src/app/components/+tools/components/insights-summary/insights-summary.component.ts:InsightsSummaryComponent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/components/+tools/tools.component.ts",
+      "target": "class:src/app/components/+tools/tools.component.ts:ToolsComponent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/components/tool-page/tool-page.ts",
+      "target": "class:src/app/components/tool-page/tool-page.ts:ToolPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/route-reuse-strategy.ts",
+      "target": "class:src/app/route-reuse-strategy.ts:ChessRootRouteReuseStrategy",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/route-reuse-strategy.ts",
+      "target": "function:src/app/route-reuse-strategy.ts:isRouteReactivatable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/services/seo.service.ts",
+      "target": "class:src/app/services/seo.service.ts:SeoService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

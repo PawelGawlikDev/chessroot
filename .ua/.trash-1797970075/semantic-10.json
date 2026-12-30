@@ -1,0 +1,145 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/components/+opening-explorer/components/book-settings-dialog/book-settings-dialog.component.ts",
+      "summary": "Implements the opening-book settings dialog, maintaining a signal-backed configuration and allowing users to select book type, rating bands, and game speeds before returning the choices to the caller.",
+      "tags": ["component", "opening-explorer", "settings", "dialog"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/components/+opening-explorer/components/book-settings-dialog/book-settings-dialog.component.ts:BookSettingsDialogComponent",
+      "summary": "Angular Material dialog for editing opening-book settings and returning the updated configuration.",
+      "tags": ["component", "dialog", "settings"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/components/bar-chart/bar-chart.component.ts",
+      "summary": "Defines a reusable presentational bar-chart component with required title and row inputs and an optional bar color.",
+      "tags": ["component", "chart", "visualization"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/components/bar-chart/bar-chart.component.ts:BarChartComponent",
+      "summary": "Renders chart data supplied through signal-based title, rows, and color inputs.",
+      "tags": ["component", "chart", "visualization"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/chessboard/chessboard.component.ts",
+      "summary": "Integrates Chessground with chess.js to render and synchronize an interactive chessboard, validate played moves, and expose board state through Angular signal inputs and outputs.",
+      "tags": ["component", "chessboard", "chessground", "gameplay"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/components/chessboard/chessboard.component.ts:ChessBoardComponent",
+      "summary": "Configures and updates the Chessground board from FEN and presentation inputs, emits legal moves in SAN, reports invalid board data, and destroys the board API with the component.",
+      "tags": ["component", "chessboard", "gameplay"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/components/chessboard/chessground-factory.ts",
+      "summary": "Provides the injectable Chessground creation token used by the chessboard component to construct its board API.",
+      "tags": ["factory", "chessboard", "dependency-injection"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/game-fetch-panel/game-fetch-panel.component.ts",
+      "summary": "Coordinates the game-fetch panel UI, including user and filter state, progress and result summaries, remembered panel preferences, and form or guide visibility.",
+      "tags": ["component", "game-fetch", "forms", "state-management"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/components/game-fetch-panel/game-fetch-panel.component.ts:GameFetchPanelComponent",
+      "summary": "Combines signal inputs and NgRx selections to display fetch status and filter summaries, while managing panel collapse and guide preferences.",
+      "tags": ["component", "game-fetch", "state-management"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/components/stat-card/stat-card.component.ts",
+      "summary": "Defines a small reusable statistic display component with required value and label inputs.",
+      "tags": ["component", "statistics", "presentation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/components/stat-card/stat-card.component.ts:StatCardComponent",
+      "summary": "Presents a statistic value and its label through required Angular input signals.",
+      "tags": ["component", "statistics", "presentation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/trophy-collection/trophy-collection.component.ts",
+      "summary": "Provides a compact trophy-collection component that derives an array of trophy slots from its count and size inputs.",
+      "tags": ["component", "trophies", "presentation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/components/trophy-collection/trophy-collection.component.ts:TrophyCollectionComponent",
+      "summary": "Exposes trophy count and size inputs and builds the repeated collection array used by its view.",
+      "tags": ["component", "trophies", "presentation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/components/user-data-form/user-data-form.component.ts",
+      "summary": "Implements the user-data form for username, platform, player color, date range, and time-control filters, synchronizing form changes with NgRx state and validating the username.",
+      "tags": ["component", "form", "user-data", "state-management"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/app/components/user-data-form/user-data-form.component.ts:UserDataFormComponent",
+      "summary": "Builds the reactive user-data form, mirrors username validation into component signals, and dispatches store updates for platform, color, dates, and selected time controls.",
+      "tags": ["component", "form", "validation", "state-management"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/enums/index.ts",
+      "summary": "Barrel entry point that re-exports the application's platform enum.",
+      "tags": ["barrel", "entry-point", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/enums/platform.enum.ts",
+      "summary": "Defines platform identifiers used to distinguish supported chess game providers.",
+      "tags": ["type-definition", "platform", "enum"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/pipes/camelCaseToTitle.pipe.ts",
+      "summary": "Defines an Angular pipe that converts camelCase text into a human-readable title-cased label.",
+      "tags": ["pipe", "formatting", "text-transformation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/app/pipes/camelCaseToTitle.pipe.ts:CamelCaseToTitlePipe",
+      "summary": "Transforms camelCase values by inserting word spaces and capitalizing the first character.",
+      "tags": ["pipe", "formatting", "text-transformation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/pipes/index.ts",
+      "summary": "Barrel entry point re-exporting the application's camel-case-to-title pipe.",
+      "tags": ["barrel", "entry-point", "pipe"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:worker.ts",
+      "summary": "Cloudflare Workers entry point that forwards incoming requests to the configured static asset binding.",
+      "tags": ["entry-point", "cloudflare-workers", "asset-serving"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:worker.ts:default.fetch",
+      "summary": "Handles each worker request by delegating it to the ASSETS binding's fetch implementation.",
+      "tags": ["request-handler", "cloudflare-workers", "asset-serving"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/components/chessboard/chessboard.component.ts",
+      "target": "file:src/app/components/chessboard/chessground-factory.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

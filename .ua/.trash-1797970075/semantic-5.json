@@ -1,0 +1,98 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/state/actions/explorer.actions.ts",
+      "summary": "Defines the NgRx action group for requesting opening-book moves and reporting success or failure.",
+      "tags": ["state-management", "actions", "opening-explorer"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/state/actions/index.ts",
+      "summary": "Barrel that re-exports the application's state action groups.",
+      "tags": ["barrel", "state-management", "exports"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/state/actions/user-data.actions.ts",
+      "summary": "Defines NgRx actions for changing the user's platform, preferred player color, date range, and time-control filters.",
+      "tags": ["state-management", "actions", "user-preferences"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/state/effects/explorer.effects.ts",
+      "summary": "Handles opening-book fetch actions, requiring Lichess authentication and converting service results or errors into success and failure actions.",
+      "tags": ["state-management", "effects", "opening-explorer"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/app/state/effects/explorer.effects.ts:ExplorerEffects",
+      "summary": "Injects the action stream and opening-book/authentication services, then exposes the asynchronous fetch-book effect.",
+      "tags": ["state-management", "effect", "opening-explorer"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/state/effects/index.ts",
+      "summary": "Barrel that exposes ExplorerEffects to the rest of the state layer.",
+      "tags": ["barrel", "state-management", "exports"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/state/index.ts",
+      "summary": "Top-level state barrel aggregating the actions, effects, reducers, and selectors APIs.",
+      "tags": ["barrel", "state-management", "exports"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/state/reducers/explorer.reducer.ts",
+      "summary": "Defines the explorer feature key, initial book-move state, and reducer transitions for pending, successful, and failed opening-book requests.",
+      "tags": ["state-management", "reducer", "opening-explorer"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/state/reducers/index.ts",
+      "summary": "Barrel that re-exports the user-data and explorer reducers and their related state definitions.",
+      "tags": ["barrel", "state-management", "exports"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/state/reducers/user-data.reducer.ts",
+      "summary": "Initializes user-data state and updates its platform, player color, date bounds, and time-control preferences in response to actions.",
+      "tags": ["state-management", "reducer", "user-preferences"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/state/selectors/explorer.selectors.ts",
+      "summary": "Creates feature and memoized selectors for explorer state and its opening-book moves.",
+      "tags": ["state-management", "selector", "opening-explorer"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/state/selectors/index.ts",
+      "summary": "Barrel that re-exports selectors for explorer and user-data state.",
+      "tags": ["barrel", "state-management", "exports"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/state/selectors/user-data.selectors.ts",
+      "summary": "Creates a user-data feature selector and memoized selectors for platform, player color, date bounds, and time-control filters.",
+      "tags": ["state-management", "selector", "user-preferences"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/state/effects/explorer.effects.ts",
+      "target": "class:src/app/state/effects/explorer.effects.ts:ExplorerEffects",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/state/effects/explorer.effects.ts",
+      "target": "file:src/app/state/actions/explorer.actions.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "chessroot",
+  "description": "A web-based chess application built with Angular 22, featuring interactive game play, PGN import/export, move analysis, achievements, opening exploration, and Cloudflare Workers deployment.",
+  "languages": ["typescript"],
+  "frameworks": ["Angular", "NgRx", "Chessground", "chess.js", "Vitest", "Cloudflare Workers"]
+}

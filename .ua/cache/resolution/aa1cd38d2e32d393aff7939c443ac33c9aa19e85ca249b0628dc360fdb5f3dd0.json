@@ -1,0 +1,117 @@
+{
+  "input": "bc34274a51ebb33e5c92f2e8eb1557dce3cad14b86d2f91b3d6e221b7bf96eb9",
+  "dependencies": [
+    {
+      "name": "tsConfigsByFile",
+      "operation": "get",
+      "key": "src/main.ts",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "get",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "workspacePackages",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "package.json",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "package.json.ts",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "package.json.tsx",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "package.json.js",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "package.json.jsx",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "package.json.mjs",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "package.json.cjs",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "package.json/index.ts",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "package.json/index.tsx",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "package.json/index.js",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "package.json/index.jsx",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/app.component",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/app.component.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/app.config",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/app.config.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    }
+  ],
+  "result": ["src/app/app.component.ts", "src/app/app.config.ts"]
+}

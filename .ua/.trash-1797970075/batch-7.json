@@ -1,0 +1,294 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/utils/calculate-material-imbalance.util.ts",
+      "type": "file",
+      "name": "calculate-material-imbalance.util.ts",
+      "filePath": "src/app/utils/calculate-material-imbalance.util.ts",
+      "summary": "Scores a chess position by summing signed standard piece values, with White positive and Black negative.",
+      "tags": ["utility", "chess-analysis", "material-scoring"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/utils/calculate-material-imbalance.util.ts:calculateMaterialImbalance",
+      "type": "function",
+      "name": "calculateMaterialImbalance",
+      "filePath": "src/app/utils/calculate-material-imbalance.util.ts",
+      "lineRange": [1, 15],
+      "summary": "Calculates the signed material balance of a piece-position string using pawn, minor-piece, rook, and queen values.",
+      "tags": ["utility", "chess-analysis", "material-scoring"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/utils/fen-to-position.utils.ts",
+      "type": "file",
+      "name": "fen-to-position.utils.ts",
+      "filePath": "src/app/utils/fen-to-position.utils.ts",
+      "summary": "Converts FEN placement notation into a compact board string and transposes that string into per-file contents.",
+      "tags": ["utility", "fen", "board-representation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/utils/fen-to-position.utils.ts:fenToPosition",
+      "type": "function",
+      "name": "fenToPosition",
+      "filePath": "src/app/utils/fen-to-position.utils.ts",
+      "lineRange": [1, 7],
+      "summary": "Expands FEN digit runs into empty-square markers and joins the eight rank strings into one position representation.",
+      "tags": ["utility", "fen", "parsing"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/utils/fen-to-position.utils.ts:positionToFiles",
+      "type": "function",
+      "name": "positionToFiles",
+      "filePath": "src/app/utils/fen-to-position.utils.ts",
+      "lineRange": [9, 23],
+      "summary": "Groups a linear board-position string into eight strings, one for each chess file.",
+      "tags": ["utility", "chess-board", "transformation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/utils/format-date.util.ts",
+      "type": "file",
+      "name": "format-date.util.ts",
+      "filePath": "src/app/utils/format-date.util.ts",
+      "summary": "Provides a date-formatting helper that emits a calendar date in zero-padded YYYY-MM-DD form.",
+      "tags": ["utility", "date-formatting", "serialization"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/utils/format-date.util.ts:formatDate",
+      "type": "function",
+      "name": "formatDate",
+      "filePath": "src/app/utils/format-date.util.ts",
+      "lineRange": [1, 6],
+      "summary": "Formats a JavaScript Date as a local-calendar YYYY-MM-DD string with two-digit month and day fields.",
+      "tags": ["utility", "date-formatting", "serialization"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/utils/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/app/utils/index.ts",
+      "summary": "Barrel module re-exporting the application's chess-position, move-generation, time-control, and date utility helpers.",
+      "tags": ["barrel", "utility", "exports"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/utils/knight-moves.util.ts",
+      "type": "file",
+      "name": "knight-moves.util.ts",
+      "filePath": "src/app/utils/knight-moves.util.ts",
+      "summary": "Calculates the legal on-board destination squares for a knight from a given chess square.",
+      "tags": ["utility", "chess-moves", "move-generation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/utils/knight-moves.util.ts:knightMoves",
+      "type": "function",
+      "name": "knightMoves",
+      "filePath": "src/app/utils/knight-moves.util.ts",
+      "lineRange": [3, 35],
+      "summary": "Applies the eight knight offsets, filters destinations to board bounds, and returns them in lexical order.",
+      "tags": ["utility", "chess-moves", "move-generation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/utils/neighboring-squares.util.ts",
+      "type": "file",
+      "name": "neighboring-squares.util.ts",
+      "filePath": "src/app/utils/neighboring-squares.util.ts",
+      "summary": "Calculates the adjacent squares surrounding a given chess square, excluding positions beyond the board.",
+      "tags": ["utility", "chess-board", "square-navigation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/utils/neighboring-squares.util.ts:neighboringSquares",
+      "type": "function",
+      "name": "neighboringSquares",
+      "filePath": "src/app/utils/neighboring-squares.util.ts",
+      "lineRange": [3, 35],
+      "summary": "Applies the eight surrounding-square offsets, retains on-board destinations, and sorts the results.",
+      "tags": ["utility", "chess-board", "square-navigation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/utils/pawn-captures.util.ts",
+      "type": "file",
+      "name": "pawn-captures.util.ts",
+      "filePath": "src/app/utils/pawn-captures.util.ts",
+      "summary": "Finds the squares from which pawns of a specified color can capture a target square.",
+      "tags": ["utility", "chess-moves", "pawn-captures"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/utils/pawn-captures.util.ts:pawnCaptures",
+      "type": "function",
+      "name": "pawnCaptures",
+      "filePath": "src/app/utils/pawn-captures.util.ts",
+      "lineRange": [3, 38],
+      "summary": "Computes the two color-dependent diagonal source squares for a pawn capture and filters out off-board squares.",
+      "tags": ["utility", "chess-moves", "pawn-captures"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/utils/time-control.util.ts",
+      "type": "file",
+      "name": "time-control.util.ts",
+      "filePath": "src/app/utils/time-control.util.ts",
+      "summary": "Maps chess clock settings into application time-control categories and serializes selected performance filters.",
+      "tags": ["utility", "time-control", "classification"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/utils/time-control.util.ts:mapGameToTimeControlKey",
+      "type": "function",
+      "name": "mapGameToTimeControlKey",
+      "filePath": "src/app/utils/time-control.util.ts",
+      "lineRange": [3, 16],
+      "summary": "Classifies a clock as correspondence, ultra-bullet, bullet, blitz, rapid, or classical using initial time and 40 increments.",
+      "tags": ["utility", "time-control", "classification"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/utils/time-control.util.ts:timeControlsToPerfType",
+      "type": "function",
+      "name": "timeControlsToPerfType",
+      "filePath": "src/app/utils/time-control.util.ts",
+      "lineRange": [18, 27],
+      "summary": "Returns enabled time-control keys as a comma-separated filter, or undefined when none or all are selected.",
+      "tags": ["utility", "time-control", "filtering"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/utils/calculate-material-imbalance.util.ts",
+      "target": "function:src/app/utils/calculate-material-imbalance.util.ts:calculateMaterialImbalance",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/utils/fen-to-position.utils.ts",
+      "target": "function:src/app/utils/fen-to-position.utils.ts:fenToPosition",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/utils/fen-to-position.utils.ts",
+      "target": "function:src/app/utils/fen-to-position.utils.ts:positionToFiles",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/utils/format-date.util.ts",
+      "target": "function:src/app/utils/format-date.util.ts:formatDate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/utils/knight-moves.util.ts",
+      "target": "function:src/app/utils/knight-moves.util.ts:knightMoves",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/utils/neighboring-squares.util.ts",
+      "target": "function:src/app/utils/neighboring-squares.util.ts:neighboringSquares",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/utils/pawn-captures.util.ts",
+      "target": "function:src/app/utils/pawn-captures.util.ts:pawnCaptures",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/utils/time-control.util.ts",
+      "target": "function:src/app/utils/time-control.util.ts:mapGameToTimeControlKey",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/utils/time-control.util.ts",
+      "target": "function:src/app/utils/time-control.util.ts:timeControlsToPerfType",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/utils/calculate-material-imbalance.util.ts",
+      "target": "function:src/app/utils/calculate-material-imbalance.util.ts:calculateMaterialImbalance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/utils/fen-to-position.utils.ts",
+      "target": "function:src/app/utils/fen-to-position.utils.ts:fenToPosition",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/utils/fen-to-position.utils.ts",
+      "target": "function:src/app/utils/fen-to-position.utils.ts:positionToFiles",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/utils/format-date.util.ts",
+      "target": "function:src/app/utils/format-date.util.ts:formatDate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/utils/knight-moves.util.ts",
+      "target": "function:src/app/utils/knight-moves.util.ts:knightMoves",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/utils/neighboring-squares.util.ts",
+      "target": "function:src/app/utils/neighboring-squares.util.ts:neighboringSquares",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/utils/pawn-captures.util.ts",
+      "target": "function:src/app/utils/pawn-captures.util.ts:pawnCaptures",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/utils/time-control.util.ts",
+      "target": "function:src/app/utils/time-control.util.ts:mapGameToTimeControlKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/utils/time-control.util.ts",
+      "target": "function:src/app/utils/time-control.util.ts:timeControlsToPerfType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

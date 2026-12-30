@@ -1,0 +1,231 @@
+{
+  "input": "26b32dc88c0708b20ec67c1d12a4345e099f6eaf2db1aa24686bc9a301c339db",
+  "dependencies": [
+    {
+      "name": "tsConfigsByFile",
+      "operation": "get",
+      "key": "src/app/model/index.ts",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "get",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/chess-site.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/chess-site.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/title.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/title.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/time-control.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/time-control.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/result.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/result.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/game.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/game.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/profile.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/profile.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/tournament.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/tournament.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/lichess.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/lichess.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/chess-com.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/chess-com.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/fetch.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/fetch.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/constants",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/constants.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/game-trophy.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/game-trophy.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/achievement-result.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/achievement-result.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/category-result.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/category-result.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/user-data-state.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/user-data-state.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/opening-explorer.model",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/model/opening-explorer.model.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    }
+  ],
+  "result": [
+    "src/app/model/achievement-result.model.ts",
+    "src/app/model/category-result.model.ts",
+    "src/app/model/chess-com.model.ts",
+    "src/app/model/chess-site.model.ts",
+    "src/app/model/constants.ts",
+    "src/app/model/fetch.model.ts",
+    "src/app/model/game-trophy.model.ts",
+    "src/app/model/game.model.ts",
+    "src/app/model/lichess.model.ts",
+    "src/app/model/opening-explorer.model.ts",
+    "src/app/model/profile.model.ts",
+    "src/app/model/result.model.ts",
+    "src/app/model/time-control.model.ts",
+    "src/app/model/title.model.ts",
+    "src/app/model/tournament.model.ts",
+    "src/app/model/user-data-state.model.ts"
+  ]
+}
