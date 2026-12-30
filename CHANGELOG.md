@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.13.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.12.1...v1.13.0) (2026-12-30)
+
+### Features
+
+- setup worktrees ([8a7f4d6](https://github.com/PawelGawlikDev/chessroot/commit/8a7f4d6e6e0fdd6b5649f0bd8fa8f8e70c6074ca))
+
 ### [1.12.1](https://github.com/PawelGawlikDev/chessroot/compare/v1.12.0...v1.12.1) (2026-12-30)
 
 ## [1.12.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.11.0...v1.12.0) (2026-12-30)
