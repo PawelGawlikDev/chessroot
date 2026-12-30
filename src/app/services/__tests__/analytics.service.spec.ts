@@ -4,9 +4,10 @@ import { provideRouter } from '@angular/router';
 import { AnalyticsService } from '../analytics.service';
 
 describe('AnalyticsService', () => {
-  const existingDataLayer = window.dataLayer;
+  let existingDataLayer: typeof window.dataLayer;
 
   beforeEach(() => {
+    existingDataLayer = window.dataLayer;
     window.history.replaceState({}, '', '/');
     window.dataLayer = undefined;
     document
@@ -31,7 +32,7 @@ describe('AnalyticsService', () => {
     service.initialize();
     service.track('test_event', { source: 'unit_test' });
 
-    expect(window.dataLayer).toBe(existingDataLayer);
+    expect(window.dataLayer).toBeUndefined();
     expect(document.querySelector('script[src*="googletagmanager.com"]')).toBeNull();
     expect(debug).toHaveBeenCalledWith('[Analytics]', {
       event: 'test_event',

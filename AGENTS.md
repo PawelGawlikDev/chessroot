@@ -145,15 +145,17 @@ checkout with `git worktree remove .worktrees/<name>`, then confirm the remainin
 `git worktree list`. Keep shared Git operations such as branch deletion or worktree removal
 coordinated, and never clean up a worktree another agent is using.
 
-The optional `cwt` zsh function is defined in `scripts/cwt.zsh`. Add this line to `~/.zshrc` to
+The root `cwt.sh` script defines the `cwt` zsh function when sourced. Add this line to `~/.zshrc` to
 source it:
 
 ```sh
-[[ -r "$HOME/chessroot/scripts/cwt.zsh" ]] && source "$HOME/chessroot/scripts/cwt.zsh"
+[[ -r "$HOME/chessroot/cwt.sh" ]] && source "$HOME/chessroot/cwt.sh"
 ```
 
 Then `cwt board-ui` creates `.worktrees/board-ui` on branch `agent/board-ui` and installs
 dependencies there.
+
+From the repository root, `./cwt.sh board-ui` provides the same command without sourcing the function.
 
 <!-- antislop:start -->
 
