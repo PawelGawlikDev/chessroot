@@ -15,7 +15,7 @@
     "e2e:debug": "cross-env E2E=true DEBUG=true playwright test --debug",
     "lint": "yarn eslint . --ext .ts",
     "ng": "ng",
-    "prepare": "husky",
+    "postinstall": "husky",
     "prettier": "prettier --write .",
     "release": "standard-version && git push --follow-tags",
     "start": "ng serve",

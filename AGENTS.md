@@ -125,6 +125,36 @@ both `github.actor` and `github.triggering_actor` against `PawelGawlikDev`. Prod
 5. Format changed files with `yarn prettier` (or let lint-staged handle it on commit).
 6. Do not commit changes unless the user asks.
 
+## Parallel worktrees
+
+Use one independent Git worktree and branch per coding agent. Keep local worktrees under the
+ignored `.worktrees/` directory, and do not edit files in another agent's checkout. From the
+repository root, create a worktree and branch with `cwt <name> [branch]` if the shell shortcut
+is configured, or use:
+
+```sh
+git worktree add .worktrees/<name> -b <branch-name>
+cd .worktrees/<name>
+yarn install --immutable
+```
+
+Each worktree is a separate checkout and needs its own dependencies; do not share or symlink
+`node_modules`. Before merging work, inspect `git worktree list` and verify the branch in its
+own checkout with the relevant project checks. After merging or discarding the work, remove the
+checkout with `git worktree remove .worktrees/<name>`, then confirm the remaining checkouts with
+`git worktree list`. Keep shared Git operations such as branch deletion or worktree removal
+coordinated, and never clean up a worktree another agent is using.
+
+The optional `cwt` zsh function is defined in `scripts/cwt.zsh`. Add this line to `~/.zshrc` to
+source it:
+
+```sh
+[[ -r "$HOME/chessroot/scripts/cwt.zsh" ]] && source "$HOME/chessroot/scripts/cwt.zsh"
+```
+
+Then `cwt board-ui` creates `.worktrees/board-ui` on branch `agent/board-ui` and installs
+dependencies there.
+
 <!-- antislop:start -->
 
 ## antislop
