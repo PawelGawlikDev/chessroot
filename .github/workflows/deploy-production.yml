@@ -47,6 +47,10 @@ jobs:
           fi
       - run: yarn lint
       - run: yarn test --watch=false
+      - name: Register Sentry release
+        run: yarn sentry:release "${{ inputs.tag || github.ref_name }}"
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       - run: yarn build:release
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
@@ -55,10 +59,6 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           command: deploy --env production
-      - name: Register Sentry release
-        run: yarn sentry:release "${{ inputs.tag || github.ref_name }}"
-        env:
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       - name: Register Sentry production deployment
         run: yarn sentry-cli releases deploys --org pawe-gawlik --project chessroot "$SENTRY_RELEASE" new --env production
         env:

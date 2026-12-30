@@ -28,6 +28,10 @@ jobs:
       - run: yarn install --immutable
       - name: Verify release tag
         run: node scripts/check-release-version.mjs "$GITHUB_REF_NAME"
+      - name: Register Sentry release
+        run: yarn sentry:release "$GITHUB_REF_NAME"
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       - run: yarn build:dev:release
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
@@ -36,10 +40,6 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           command: deploy --env development
-      - name: Register Sentry release
-        run: yarn sentry:release "$GITHUB_REF_NAME"
-        env:
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       - name: Register Sentry development deployment
         run: yarn sentry-cli releases deploys --org pawe-gawlik --project chessroot "$GITHUB_REF_NAME" new --env development
         env:
