@@ -1,0 +1,311 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": { "succeeded": 5, "failed": 0 },
+    "callGraph": { "succeeded": 5, "failed": 0, "skipped": 0 }
+  },
+  "sourceHashes": {
+    "src/app/components/move-navigation/models/index.ts": "451081716eaa578ed3c80374df0838f41940cb43a7389c78998bf764468ce8d3",
+    "src/app/components/move-navigation/models/png-move-entry.model.ts": "54c3ffe8b75590d2e92d5cd1c2d08daad54b14b22a8b82896ee05cc10287321c",
+    "src/app/components/move-navigation/move-navigation.component.ts": "6fc8c318e5242e8ead3eec138d13795447d0350747d92902432d3a504d7a469d",
+    "src/app/components/move-navigation/utils/build-png-list.util.ts": "93b3c645bfa83a15fa5d3ce3b10236db1c9b67efd8960e1c9dfd8e7fd46ae559",
+    "src/app/components/move-navigation/utils/index.ts": "16ed86b2762bfb67bc77c9a6b464fdd58097b46da36025b1114db335a67c2745"
+  },
+  "results": [
+    {
+      "path": "src/app/components/move-navigation/models/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": { "importCount": 1, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/components/move-navigation/models/png-move-entry.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 5,
+      "metrics": { "importCount": 0, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/components/move-navigation/move-navigation.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 152,
+      "nonEmptyLines": 138,
+      "classes": [
+        {
+          "name": "MoveNavigationComponent",
+          "startLine": 24,
+          "endLine": 152,
+          "methods": [
+            "constructor",
+            "isFolded",
+            "toggleLine",
+            "moveLabel",
+            "preview",
+            "activePlyIndex"
+          ],
+          "properties": [
+            "plys",
+            "currentIndex",
+            "nodes",
+            "activeNodeId",
+            "continuations",
+            "pickerOpen",
+            "selectedContinuation",
+            "navigateNode",
+            "chooseContinuation",
+            "goEnd",
+            "removeNode",
+            "promoteNode",
+            "$mainLineIds",
+            "folded",
+            "moveList",
+            "$rows",
+            "$activeAncestors",
+            "isExpanded",
+            "isCollapsed",
+            "goForward",
+            "goBack",
+            "reset",
+            "navigate",
+            "$canGoForward",
+            "$canGoBack",
+            "$pgnList"
+          ]
+        }
+      ],
+      "exports": [{ "name": "MoveNavigationComponent", "line": 18, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 18,
+          "callerId": "file:src/app/components/move-navigation/move-navigation.component.ts"
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 25
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 26
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 27
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 28
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 29
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 30
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 31
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 32
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 33
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 34
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 35
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 36
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 37
+        },
+        { "caller": "<anonymous@37:34>", "callee": "this.nodes().find", "lineNumber": 39 },
+        { "caller": "<anonymous@37:34>", "callee": "this.nodes", "lineNumber": 39 },
+        { "caller": "<anonymous@37:34>", "callee": "ids.add", "lineNumber": 41 },
+        { "caller": "<anonymous@37:34>", "callee": "this.nodes().find", "lineNumber": 43 },
+        { "caller": "<anonymous@37:34>", "callee": "this.nodes", "lineNumber": 43 },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 47
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "viewChild",
+          "lineNumber": 48
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 50
+        },
+        { "caller": "<anonymous@50:27>", "callee": "this.nodes", "lineNumber": 52 },
+        { "caller": "<anonymous@50:27>", "callee": "children.get", "lineNumber": 54 },
+        { "caller": "<anonymous@50:27>", "callee": "siblings.push", "lineNumber": 55 },
+        { "caller": "<anonymous@50:27>", "callee": "children.set", "lineNumber": 56 },
+        { "caller": "visit", "callee": "rows.push", "lineNumber": 65 },
+        { "caller": "visit", "callee": "row.moves.push", "lineNumber": 67 },
+        { "caller": "visit", "callee": "children.get", "lineNumber": 68 },
+        { "caller": "visit", "callee": "next.slice", "lineNumber": 69 },
+        { "caller": "visit", "callee": "visit", "lineNumber": 70 },
+        { "caller": "<anonymous@50:27>", "callee": "children.get", "lineNumber": 75 },
+        { "caller": "<anonymous@50:27>", "callee": "visit", "lineNumber": 76 },
+        { "caller": "<anonymous@50:27>", "callee": "roots.slice", "lineNumber": 77 },
+        { "caller": "<anonymous@50:27>", "callee": "visit", "lineNumber": 77 },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 81
+        },
+        { "caller": "<anonymous@81:38>", "callee": "this.nodes", "lineNumber": 83 },
+        { "caller": "<anonymous@81:38>", "callee": "nodes.find", "lineNumber": 84 },
+        { "caller": "<anonymous@84:27>", "callee": "this.activeNodeId", "lineNumber": 84 },
+        { "caller": "<anonymous@81:38>", "callee": "ancestors.add", "lineNumber": 86 },
+        { "caller": "<anonymous@81:38>", "callee": "nodes.find", "lineNumber": 87 },
+        { "caller": "constructor", "callee": "afterRenderEffect", "lineNumber": 93 },
+        { "caller": "<anonymous@93:23>", "callee": "this.activeNodeId", "lineNumber": 94 },
+        { "caller": "<anonymous@93:23>", "callee": "this.moveList", "lineNumber": 95 },
+        { "caller": "<anonymous@93:23>", "callee": "container?.querySelector", "lineNumber": 96 },
+        {
+          "caller": "<anonymous@93:23>",
+          "callee": "container.getBoundingClientRect",
+          "lineNumber": 98
+        },
+        {
+          "caller": "<anonymous@93:23>",
+          "callee": "active.getBoundingClientRect",
+          "lineNumber": 99
+        },
+        { "caller": "isFolded", "callee": "this.folded().has", "lineNumber": 106 },
+        { "caller": "isFolded", "callee": "this.folded", "lineNumber": 106 },
+        { "caller": "isFolded", "callee": "this.$activeAncestors().has", "lineNumber": 106 },
+        { "caller": "isFolded", "callee": "this.$activeAncestors", "lineNumber": 106 },
+        { "caller": "<anonymous@109:23>", "callee": "this.isFolded", "lineNumber": 109 },
+        { "caller": "<anonymous@110:24>", "callee": "this.isFolded", "lineNumber": 110 },
+        { "caller": "toggleLine", "callee": "this.folded.update", "lineNumber": 113 },
+        { "caller": "<anonymous@113:24>", "callee": "next.has", "lineNumber": 115 },
+        { "caller": "<anonymous@113:24>", "callee": "next.delete", "lineNumber": 115 },
+        { "caller": "<anonymous@113:24>", "callee": "next.add", "lineNumber": 116 },
+        { "caller": "moveLabel", "callee": "Math.ceil", "lineNumber": 122 },
+        { "caller": "preview", "callee": "this.nodes().find", "lineNumber": 127 },
+        { "caller": "preview", "callee": "this.nodes", "lineNumber": 127 },
+        { "caller": "preview", "callee": "moves.push", "lineNumber": 129 },
+        { "caller": "preview", "callee": "this.nodes().find", "lineNumber": 131 },
+        { "caller": "preview", "callee": "this.nodes", "lineNumber": 131 },
+        { "caller": "preview", "callee": "moves.join", "lineNumber": 133 },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 136
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 137
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 138
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 139
+        },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 141
+        },
+        { "caller": "<anonymous@141:35>", "callee": "this.nodes", "lineNumber": 142 },
+        { "caller": "<anonymous@141:35>", "callee": "this.continuations", "lineNumber": 143 },
+        { "caller": "<anonymous@141:35>", "callee": "this.currentIndex", "lineNumber": 144 },
+        { "caller": "<anonymous@141:35>", "callee": "this.plys", "lineNumber": 144 },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 146
+        },
+        { "caller": "<anonymous@146:32>", "callee": "this.currentIndex", "lineNumber": 146 },
+        {
+          "caller": "MoveNavigationComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 147
+        },
+        { "caller": "<anonymous@147:30>", "callee": "buildPgnList", "lineNumber": 147 },
+        { "caller": "<anonymous@147:30>", "callee": "this.plys", "lineNumber": 147 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/move-navigation/utils/build-png-list.util.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "buildPgnList",
+          "startLine": 5,
+          "endLine": 20,
+          "params": ["plys"],
+          "returnType": "PgnMoveEntry[]"
+        }
+      ],
+      "exports": [{ "name": "buildPgnList", "line": 5, "isDefault": false }],
+      "callGraph": [
+        { "caller": "buildPgnList", "callee": "Math.floor", "lineNumber": 13 },
+        { "caller": "buildPgnList", "callee": "result.push", "lineNumber": 14 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/components/move-navigation/utils/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": { "importCount": 1, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    }
+  ],
+  "batchIndex": 8,
+  "runId": "e9360e20-b540-4d79-91e7-c59b2966bce7",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742"
+}

@@ -1,0 +1,39 @@
+{
+  "input": "3dec6bdbfe12523d8ef28c42a06f5ef1de46c50b6a038b4ba8b8ae5931b9efc7",
+  "dependencies": [
+    {
+      "name": "tsConfigsByFile",
+      "operation": "get",
+      "key": "src/app/achievements/rosen-trap.ts",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "get",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "workspacePackages",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/types",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/achievements/types.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    }
+  ],
+  "result": ["src/app/achievements/types.ts"]
+}

@@ -1,0 +1,207 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 17,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": { "succeeded": 17, "failed": 0 },
+    "callGraph": { "succeeded": 17, "failed": 0, "skipped": 0 }
+  },
+  "sourceHashes": {
+    "src/app/model/achievement-result.model.ts": "b2237d0800695d10a59389b92aee424984fa4fdfd4e2d8c98fe83094e5def9d5",
+    "src/app/model/category-result.model.ts": "1453302d41fb0a5f5842cec61ce605a9a9912ce2b6fb12a726b0c217c5e24d80",
+    "src/app/model/chess-com.model.ts": "2fcc03de5d476746d9ef7ef7e4dc80698ef5373f364b1682ac0127289365348b",
+    "src/app/model/chess-site.model.ts": "22b29141631248b626a9d663f552d2d55c68e6f632d4bd83706af320cab7f6e1",
+    "src/app/model/constants.ts": "7d0a3c64d4eb01db16bc83230c984ab150b99c64e327d26f0c8ce2ac634ca7c7",
+    "src/app/model/fetch.model.ts": "4392718431a920523497cbda35ee269f136d556499107c36455deab514a82e0f",
+    "src/app/model/game-trophy.model.ts": "76fe5b78745016a6c994be58c1cba370f0c261a2cfbaad4478df81facda0e857",
+    "src/app/model/game.model.ts": "4f7250a6d8f4033d8f4eca4f593ee5796fc18ed3345d4142a57af173fd9aec84",
+    "src/app/model/index.ts": "696e0ebeb2f49ab86e2d7def51dbfd1359b4f06ba8ff788b81275e3673586361",
+    "src/app/model/lichess.model.ts": "85c6028404a92d3ebd5c064bacded297331ba9e31f726787f8922d68f9ccd61d",
+    "src/app/model/opening-explorer.model.ts": "ded7e4f532760d5a0b36697b38cea564b395c7537fe688ac8491a59f89a40b2b",
+    "src/app/model/profile.model.ts": "271bd8d0e1d3785e93c2e8b1ef4fc3b48f1b2f35ef9267d71fa3af67e85dc369",
+    "src/app/model/result.model.ts": "e1da84ffd29641866e588137c6721319e60cf406782e5d4d460eecb331a61627",
+    "src/app/model/time-control.model.ts": "4758decb9c6e40d518c14e715b4f6661b018bf57c25367861beea24c2afb62a9",
+    "src/app/model/title.model.ts": "e732151b3b71e4897b92f31a811710ce3085bcba5caea9a163ac004fd42c9f1c",
+    "src/app/model/tournament.model.ts": "e0b8ac00d6763d844b185125b419e53a2f6cc1261fd0be23914a64e8b8d5e5ca",
+    "src/app/model/user-data-state.model.ts": "3cb1c0eba0aaf20b467627d47336d3382959866805cee5594d4468360aaf785f"
+  },
+  "results": [
+    {
+      "path": "src/app/model/achievement-result.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "metrics": { "importCount": 1, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/category-result.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "metrics": { "importCount": 1, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/chess-com.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 109,
+      "nonEmptyLines": 101,
+      "metrics": { "importCount": 0, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/chess-site.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": { "importCount": 0, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/constants.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 19,
+      "exports": [
+        { "name": "BATCH_SIZE", "line": 1, "isDefault": false },
+        { "name": "CIRC", "line": 3, "isDefault": false },
+        { "name": "TIME_CONTROL_FILTERS", "line": 7, "isDefault": false },
+        { "name": "INITIAL_TIME_CONTROLS", "line": 16, "isDefault": false }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 4, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/fetch.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 19,
+      "classes": [
+        {
+          "name": "FetchError",
+          "startLine": 5,
+          "endLine": 14,
+          "methods": ["constructor"],
+          "properties": []
+        },
+        {
+          "name": "NetworkError",
+          "startLine": 16,
+          "endLine": 21,
+          "methods": ["constructor"],
+          "properties": []
+        }
+      ],
+      "exports": [
+        { "name": "FetchError", "line": 5, "isDefault": false },
+        { "name": "NetworkError", "line": 16, "isDefault": false }
+      ],
+      "callGraph": [
+        { "caller": "constructor", "callee": "super", "lineNumber": 11 },
+        { "caller": "constructor", "callee": "super", "lineNumber": 18 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 2, "functionCount": 0, "classCount": 2 }
+    },
+    {
+      "path": "src/app/model/game-trophy.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 9,
+      "metrics": { "importCount": 0, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/game.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 56,
+      "nonEmptyLines": 50,
+      "metrics": { "importCount": 4, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 16,
+      "metrics": { "importCount": 16, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/lichess.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 215,
+      "nonEmptyLines": 208,
+      "metrics": { "importCount": 3, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/opening-explorer.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 105,
+      "nonEmptyLines": 92,
+      "exports": [
+        { "name": "DEFAULT_BOOK_CONFIG", "line": 80, "isDefault": false },
+        { "name": "RATING_OPTIONS", "line": 86, "isDefault": false },
+        { "name": "SPEED_OPTIONS", "line": 88, "isDefault": false }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 3, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/profile.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 26,
+      "metrics": { "importCount": 1, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/result.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 20,
+      "metrics": { "importCount": 1, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/time-control.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 10,
+      "metrics": { "importCount": 0, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/title.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 4,
+      "nonEmptyLines": 3,
+      "metrics": { "importCount": 0, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/tournament.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 16,
+      "metrics": { "importCount": 2, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/model/user-data-state.model.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 9,
+      "metrics": { "importCount": 1, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    }
+  ],
+  "batchIndex": 2,
+  "runId": "e9360e20-b540-4d79-91e7-c59b2966bce7",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742"
+}

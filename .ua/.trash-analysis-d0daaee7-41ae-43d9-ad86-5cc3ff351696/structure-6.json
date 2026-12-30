@@ -1,0 +1,460 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 10,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": { "succeeded": 10, "failed": 0 },
+    "callGraph": { "succeeded": 10, "failed": 0, "skipped": 0 }
+  },
+  "sourceHashes": {
+    "src/app/app.component.ts": "c167e7818fb0b6cd716c6ed0930a9b46b8f9094c0938ff9e20c47d6b6940dcb1",
+    "src/app/app.config.server.ts": "019b16f9b6834504060726e0b7360bf98e4034836bd7448895c8bdf1ab65345a",
+    "src/app/app.config.ts": "a9e313b0839d246ccb2e623e6b85c656640d3b0e0ac2c8f4a79f143eb702d68c",
+    "src/app/app.routes.server.ts": "b546c50a5cea78e6723157258675fae263c2f3cbaa0f5b86c01bfde5bc8c03d9",
+    "src/app/app.routes.ts": "f377a7085edbcc82248e7aa8e0a4d1c570476a066cb651ceea94e505ea3ca7ba",
+    "src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts": "90d7b6f66d991dd8823ae8b9494a4ec515579f1bdabfb463a8dda4c4b3c895ab",
+    "src/app/components/dialogs/contact-dialog/contact-dialog.component.ts": "6609c3f08f0f9317a28283ef95d8d9f26d7931f56f06f8d437cd260773040feb",
+    "src/app/components/kofi-banner/kofi-banner.component.ts": "5c25808ade4929f52df732cf319405d28d949ef28060b565e58e48f1c47c7616",
+    "src/main.server.ts": "55438ee717f84dbaa4a48440ac2ad2f62c7fce4095e62fde2df18c0fffcf8394",
+    "src/main.ts": "f09c6d5aa6807ef314f64a7582ecf58b022f17edf9ccf3051d10cb2ef2a814fb"
+  },
+  "results": [
+    {
+      "path": "src/app/app.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 171,
+      "nonEmptyLines": 147,
+      "classes": [
+        {
+          "name": "ChessRoot",
+          "startLine": 44,
+          "endLine": 171,
+          "methods": [
+            "constructor",
+            "toggleTheme",
+            "openAcknowledgements",
+            "openContact",
+            "onRouteAttach",
+            "onWindowScroll",
+            "onWindowWheel",
+            "onWindowTouchStart",
+            "onWindowTouchMove",
+            "onWindowTouchEnd",
+            "onWindowKeydown",
+            "setScrollIntent",
+            "hasRecentScrollIntent"
+          ],
+          "properties": [
+            "$isDarkTheme",
+            "$hasHydrated",
+            "$isHeaderHidden",
+            "auth",
+            "router",
+            "iconRegistry",
+            "dialog",
+            "storage",
+            "injector",
+            "lastScrollY",
+            "lastTouchY",
+            "lastScrollIntent",
+            "lastScrollIntentAt",
+            "scrollIntentTtlMs",
+            "version"
+          ]
+        }
+      ],
+      "exports": [{ "name": "ChessRoot", "line": 19, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 19,
+          "callerId": "file:src/app/app.component.ts"
+        },
+        { "caller": "ChessRoot.<instance_initializer>", "callee": "signal", "lineNumber": 45 },
+        { "caller": "ChessRoot.<instance_initializer>", "callee": "signal", "lineNumber": 46 },
+        { "caller": "ChessRoot.<instance_initializer>", "callee": "signal", "lineNumber": 47 },
+        { "caller": "ChessRoot.<instance_initializer>", "callee": "inject", "lineNumber": 48 },
+        { "caller": "ChessRoot.<instance_initializer>", "callee": "inject", "lineNumber": 49 },
+        { "caller": "ChessRoot.<instance_initializer>", "callee": "inject", "lineNumber": 50 },
+        { "caller": "ChessRoot.<instance_initializer>", "callee": "inject", "lineNumber": 51 },
+        { "caller": "ChessRoot.<instance_initializer>", "callee": "inject", "lineNumber": 52 },
+        { "caller": "ChessRoot.<instance_initializer>", "callee": "inject", "lineNumber": 53 },
+        {
+          "caller": "constructor",
+          "callee": "this.iconRegistry.setDefaultFontSetClass",
+          "lineNumber": 63
+        },
+        { "caller": "constructor", "callee": "afterNextRender", "lineNumber": 64 },
+        { "caller": "<anonymous@64:21>", "callee": "this.$hasHydrated.set", "lineNumber": 65 },
+        { "caller": "<anonymous@64:21>", "callee": "this.storage.getItem", "lineNumber": 66 },
+        { "caller": "<anonymous@64:21>", "callee": "this.$isDarkTheme.set", "lineNumber": 67 },
+        { "caller": "<anonymous@64:21>", "callee": "window.matchMedia", "lineNumber": 68 },
+        { "caller": "<anonymous@64:21>", "callee": "effect", "lineNumber": 70 },
+        { "caller": "<anonymous@71:9>", "callee": "this.$isDarkTheme", "lineNumber": 72 },
+        {
+          "caller": "<anonymous@71:9>",
+          "callee": "document.documentElement.classList.toggle",
+          "lineNumber": 73
+        },
+        {
+          "caller": "<anonymous@71:9>",
+          "callee": "document.documentElement.classList.toggle",
+          "lineNumber": 74
+        },
+        { "caller": "<anonymous@71:9>", "callee": "this.storage.setItem", "lineNumber": 75 },
+        { "caller": "toggleTheme", "callee": "this.$isDarkTheme.update", "lineNumber": 83 },
+        { "caller": "openAcknowledgements", "callee": "this.dialog.open", "lineNumber": 87 },
+        { "caller": "openContact", "callee": "this.dialog.open", "lineNumber": 91 },
+        { "caller": "onRouteAttach", "callee": "isRouteReactivatable", "lineNumber": 95 },
+        { "caller": "onRouteAttach", "callee": "component.onRouteReactivated", "lineNumber": 96 },
+        { "caller": "onWindowScroll", "callee": "this.$isHeaderHidden.set", "lineNumber": 104 },
+        { "caller": "onWindowScroll", "callee": "this.$isHeaderHidden.set", "lineNumber": 106 },
+        { "caller": "onWindowScroll", "callee": "this.hasRecentScrollIntent", "lineNumber": 107 },
+        { "caller": "onWindowScroll", "callee": "this.$isHeaderHidden.set", "lineNumber": 108 },
+        { "caller": "onWindowWheel", "callee": "Math.abs", "lineNumber": 115 },
+        { "caller": "onWindowWheel", "callee": "this.setScrollIntent", "lineNumber": 119 },
+        { "caller": "onWindowTouchMove", "callee": "Math.abs", "lineNumber": 133 },
+        { "caller": "onWindowTouchMove", "callee": "this.setScrollIntent", "lineNumber": 134 },
+        {
+          "caller": "onWindowKeydown",
+          "callee": "['ArrowUp', 'PageUp', 'Home'].includes",
+          "lineNumber": 145
+        },
+        { "caller": "onWindowKeydown", "callee": "this.setScrollIntent", "lineNumber": 146 },
+        {
+          "caller": "onWindowKeydown",
+          "callee": "['ArrowDown', 'PageDown', 'End'].includes",
+          "lineNumber": 150
+        },
+        { "caller": "onWindowKeydown", "callee": "this.setScrollIntent", "lineNumber": 151 },
+        { "caller": "onWindowKeydown", "callee": "this.setScrollIntent", "lineNumber": 156 },
+        { "caller": "setScrollIntent", "callee": "performance.now", "lineNumber": 162 },
+        { "caller": "hasRecentScrollIntent", "callee": "performance.now", "lineNumber": 168 }
+      ],
+      "metrics": { "importCount": 4, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/app.config.server.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 15,
+      "exports": [{ "name": "config", "line": 10, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "provideRouter",
+          "lineNumber": 12,
+          "callerId": "file:src/app/app.config.server.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "provideHttpClient",
+          "lineNumber": 13,
+          "callerId": "file:src/app/app.config.server.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "provideClientHydration",
+          "lineNumber": 14,
+          "callerId": "file:src/app/app.config.server.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "withEventReplay",
+          "lineNumber": 14,
+          "callerId": "file:src/app/app.config.server.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "provideServerRendering",
+          "lineNumber": 15,
+          "callerId": "file:src/app/app.config.server.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "withRoutes",
+          "lineNumber": 15,
+          "callerId": "file:src/app/app.config.server.ts"
+        }
+      ],
+      "metrics": { "importCount": 2, "exportCount": 1, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/app.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 56,
+      "nonEmptyLines": 53,
+      "functions": [
+        {
+          "name": "appConfig.providers[6].arguments[0]",
+          "startLine": 44,
+          "endLine": 47,
+          "params": []
+        }
+      ],
+      "exports": [{ "name": "appConfig", "line": 26, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "provideBrowserGlobalErrorListeners",
+          "lineNumber": 28,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "provideRouter",
+          "lineNumber": 29,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "withInMemoryScrolling",
+          "lineNumber": 29,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "provideHttpClient",
+          "lineNumber": 30,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "provideStore",
+          "lineNumber": 31,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "provideEffects",
+          "lineNumber": 35,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "provideStoreDevtools",
+          "lineNumber": 36,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "isDevMode",
+          "lineNumber": 38,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "provideAppInitializer",
+          "lineNumber": 44,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        { "caller": "appConfig.providers[6].arguments[0]", "callee": "inject", "lineNumber": 45 },
+        {
+          "caller": "appConfig.providers[6].arguments[0]",
+          "callee": "authService.init",
+          "lineNumber": 46
+        },
+        {
+          "caller": "<file>",
+          "callee": "provideNativeDateAdapter",
+          "lineNumber": 48,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "Sentry.createErrorHandler",
+          "lineNumber": 52,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "provideClientHydration",
+          "lineNumber": 54,
+          "callerId": "file:src/app/app.config.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "withEventReplay",
+          "lineNumber": 54,
+          "callerId": "file:src/app/app.config.ts"
+        }
+      ],
+      "metrics": { "importCount": 2, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/app.routes.server.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "exports": [{ "name": "serverRoutes", "line": 3, "isDefault": false }],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/app.routes.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 10,
+      "exports": [{ "name": "routes", "line": 5, "isDefault": false }],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 28,
+      "classes": [
+        {
+          "name": "AcknowledgementsDialogComponent",
+          "startLine": 18,
+          "endLine": 30,
+          "methods": [],
+          "properties": ["acknowledgements"]
+        }
+      ],
+      "exports": [{ "name": "AcknowledgementsDialogComponent", "line": 11, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 11,
+          "callerId": "file:src/app/components/dialogs/acknowledgements-dialog/acknowledgements-dialog.component.ts"
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/dialogs/contact-dialog/contact-dialog.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 40,
+      "classes": [
+        {
+          "name": "ContactDialogComponent",
+          "startLine": 14,
+          "endLine": 41,
+          "methods": [],
+          "properties": ["contacts"]
+        }
+      ],
+      "exports": [{ "name": "ContactDialogComponent", "line": 7, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 7,
+          "callerId": "file:src/app/components/dialogs/contact-dialog/contact-dialog.component.ts"
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/kofi-banner/kofi-banner.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 32,
+      "classes": [
+        {
+          "name": "KofiBannerComponent",
+          "startLine": 16,
+          "endLine": 39,
+          "methods": ["constructor", "dismiss"],
+          "properties": ["storage", "visible", "dismissed"]
+        }
+      ],
+      "exports": [{ "name": "KofiBannerComponent", "line": 10, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 10,
+          "callerId": "file:src/app/components/kofi-banner/kofi-banner.component.ts"
+        },
+        {
+          "caller": "KofiBannerComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 17
+        },
+        {
+          "caller": "KofiBannerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 19
+        },
+        {
+          "caller": "KofiBannerComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 21
+        },
+        { "caller": "constructor", "callee": "afterNextRender", "lineNumber": 24 },
+        { "caller": "<anonymous@24:21>", "callee": "this.storage.getItem", "lineNumber": 25 },
+        { "caller": "<anonymous@24:21>", "callee": "this.visible.set", "lineNumber": 26 },
+        { "caller": "constructor", "callee": "effect", "lineNumber": 28 },
+        { "caller": "<anonymous@28:12>", "callee": "this.dismissed", "lineNumber": 29 },
+        { "caller": "<anonymous@28:12>", "callee": "this.visible.set", "lineNumber": 30 },
+        { "caller": "dismiss", "callee": "this.dismissed.set", "lineNumber": 36 },
+        { "caller": "dismiss", "callee": "this.storage.setItem", "lineNumber": 37 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/main.server.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 5,
+      "functions": [{ "name": "bootstrap", "startLine": 6, "endLine": 6, "params": ["context"] }],
+      "exports": [{ "name": "default", "line": 8, "isDefault": true }],
+      "callGraph": [{ "caller": "bootstrap", "callee": "bootstrapApplication", "lineNumber": 6 }],
+      "metrics": { "importCount": 2, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/main.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 18,
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Sentry.init",
+          "lineNumber": 15,
+          "callerId": "file:src/main.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "isDevMode",
+          "lineNumber": 19,
+          "callerId": "file:src/main.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "bootstrapApplication(ChessRoot, appConfig).catch",
+          "lineNumber": 22,
+          "callerId": "file:src/main.ts"
+        },
+        {
+          "caller": "<file>",
+          "callee": "bootstrapApplication",
+          "lineNumber": 22,
+          "callerId": "file:src/main.ts"
+        },
+        { "caller": "<anonymous@22:50>", "callee": "console.error", "lineNumber": 22 }
+      ],
+      "metrics": { "importCount": 2, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    }
+  ],
+  "batchIndex": 6,
+  "runId": "e9360e20-b540-4d79-91e7-c59b2966bce7",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742"
+}

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.11.0...v1.12.0) (2026-12-30)
+
+### Features
+
+- add ua and new skills ([f5328ce](https://github.com/PawelGawlikDev/chessroot/commit/f5328ce97fe419b19b135c4f10032d091bb2a4e1))
+
 ## [1.11.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.10.0...v1.11.0) (2026-12-05)
 
 ### Features

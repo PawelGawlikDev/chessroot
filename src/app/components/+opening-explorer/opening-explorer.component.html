@@ -74,6 +74,7 @@
               <button
                 class="board-toolbar__btn"
                 [matTooltip]="$soundEnabled() ? 'Mute sounds' : 'Unmute sounds'"
+                [attr.aria-label]="$soundEnabled() ? 'Mute sounds' : 'Unmute sounds'"
                 (click)="toggleSound()"
               >
                 <mat-icon>{{ $soundEnabled() ? 'volume_up' : 'volume_off' }}</mat-icon>

@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 
-import { ToolPage } from './tool-page';
 import { SEO_PAGES } from '../../seo-pages';
 import { SeoService } from '../../services/seo.service';
+import { ToolPage } from './tool-page';
 
 describe('ToolPage', () => {
   for (const tool of ['explorer', 'tools', 'achievements'] as const) {

@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-22T00:00:00Z",
+  "files": {
+    "src/main.ts": {
+      "overview": "This is the browser entry point: it initializes Sentry with build-time release and environment values, then starts the standalone Angular application. Tour step 1 follows this short file to connect runtime setup to the application shell.",
+      "sections": [
+        {
+          "title": "Imports and build metadata",
+          "lineRange": [1, 13],
+          "explanation": "The file imports Angular bootstrap and development-mode helpers, Sentry, the package version, and the root component/configuration. The declared constants are supplied by Angular's build configuration rather than read from the browser at runtime; the release can therefore track the deployed tag while local builds fall back to package metadata.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Monitoring and bootstrap",
+          "lineRange": [15, 22],
+          "explanation": "Sentry receives the public DSN, compiled environment, and release identifier, and is disabled in Angular development mode. After monitoring is configured, `bootstrapApplication` mounts `ChessRoot` with the shared `appConfig`; startup failures are logged to the console.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "src/app/app.config.ts": {
+      "overview": "This application-level configuration gathers Angular providers for routing, HTTP, NgRx, authentication startup, hydration, and error reporting. Tour step 2 uses it alongside the route table to show how the shell's cross-cutting services are wired before pages run.",
+      "sections": [
+        {
+          "title": "Provider dependencies",
+          "lineRange": [1, 24],
+          "explanation": "The imports identify the app-wide capabilities being assembled: HTTP, router, store/effects, Material date handling, hydration, Sentry, and project-specific auth/state providers. The route table and custom reuse strategy are imported locally, keeping this file as the composition point rather than embedding route definitions here.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Application providers",
+          "lineRange": [26, 55],
+          "explanation": "The provider list enables browser error listeners, in-memory anchor scrolling, HttpClient, feature reducers, and explorer effects. Store DevTools are capped and become log-only outside development; an app initializer awaits Lichess authentication initialization before startup is complete. The remaining providers install the date adapter, custom route reuse, Sentry's error handler, and hydration with event replay.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Configuration boundary",
+          "lineRange": [56, 56],
+          "explanation": "The final brace closes the `ApplicationConfig` object. Angular consumes this exported configuration when `main.ts` calls `bootstrapApplication`.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "src/app/app.routes.ts": {
+      "overview": "This file declares the application's top-level URL-to-page mapping. In tour step 2, the routes show how a compact shared tool page is selected for achievements, tools, and explorer while the landing page has its own component.",
+      "sections": [
+        {
+          "title": "Route declarations",
+          "lineRange": [1, 11],
+          "explanation": "The root path renders `LandingComponent`; three named paths render `ToolPage` with route data identifying which tool to show. A wildcard route redirects unknown URLs to the landing page, so there is a defined fallback rather than an unmatched route. `app.config.ts` provides this array to Angular's router.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "src/app/model/game.model.ts": {
+      "overview": "This model defines the normalized game vocabulary shared by platform services and chess-analysis features. Tour step 3 focuses on how player, game, and optional analysis fields provide a common shape for later fetch and achievement workflows.",
+      "sections": [
+        {
+          "title": "Player and base types",
+          "lineRange": [1, 17],
+          "explanation": "The model composes shared chess-site, result, time-control, and title types rather than redefining those domains. `GamePlayer` allows username and rating to be absent but requires a title; the base object records platform and distinguishes profile, game, and tournament kinds, with tournament kinds narrowed to arena or Swiss.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Normalized game shape",
+          "lineRange": [19, 43],
+          "explanation": "`Game` narrows the base kind to a game and adds an ID, per-player links, timestamps, standard-game flag, result, color-keyed players, and time control. Opening metadata, move objects, and clock values support exploration and analysis; the optional analysis array allows source data without engine annotations to remain representable.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Analysis and callback",
+          "lineRange": [45, 56],
+          "explanation": "Each analysis record can contain a centipawn evaluation or mate distance, best move, variation, and a named/commented judgment. `GameCallback` gives consumers a reusable callback signature for receiving normalized games.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/app/services/chess-fetch.service.ts": {
+      "overview": "ChessFetchService centralizes outbound chess-platform HTTP behavior, including Lichess authorization, retry/error normalization, streaming, and cancellation. Tour step 4 presents it as the transport layer that keeps feature services from duplicating request mechanics.",
+      "sections": [
+        {
+          "title": "Retry setup and state",
+          "lineRange": [1, 21],
+          "explanation": "The service uses Angular HttpClient for ordinary JSON requests and RxJS to convert its observable to a promise, retry, and map errors. A small retry configuration allows three retries. The injectable service stores the HttpClient, optional Lichess token, and an abort controller used by streamed fetches.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Credentials and cancellation",
+          "lineRange": [23, 34],
+          "explanation": "Token setters let authentication code supply or clear the bearer credential. `cancelFetch` aborts the current stream and immediately replaces the controller, allowing later stream requests to use a fresh signal rather than an already-aborted one.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Endpoint request flow",
+          "lineRange": [36, 75],
+          "explanation": "The request builds headers first and routes NDJSON requests to the streaming implementation. Other requests use HttpClient with retry; client-side 4xx responses are rethrown without retry, while other failures use the configured delay. HTTP errors become `FetchError`, and unexpected failures become `NetworkError`; successful body data is wrapped in a Response-shaped object for callers.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Status and headers",
+          "lineRange": [77, 101],
+          "explanation": "`checkForServerError` converts a non-OK response into the same domain-specific `FetchError` contract used elsewhere. Header construction defaults to JSON while preserving caller-provided headers, and adds a bearer token only for Lichess site or explorer URLs, avoiding accidental credential leakage to unrelated hosts.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Streaming and response adapter",
+          "lineRange": [103, 127],
+          "explanation": "NDJSON streaming uses native `fetch` so the response body remains stream-capable and ties cancellation to the current abort signal. Abort failures are reported specifically as a cancelled request; other failures become network errors. Ordinary HttpClient values are adapted to the subset of `Response` used by callers, with an async `json()` method.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "src/app/components/+achivements/achievements.component.ts": {
+      "overview": "AchievementsComponent owns the achievements page workflow: it fetches player games, filters them, analyzes them, and derives category and progress state for presentation. Tour step 5 follows this feature-level orchestration as it connects platform services, shared game data, and achievement checking.",
+      "sections": [
+        {
+          "title": "Component setup and state",
+          "lineRange": [1, 72],
+          "explanation": "The standalone OnPush component imports the fetch panel and category renderer, then injects SEO, platform, checker, store, and change-detection dependencies. Signals hold username, loading/progress counters, results, and expanded categories; store selectors provide platform/date/time-control filters. A buffer and processing flag support incremental analysis rather than doing all game work in one uninterrupted pass.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Derived view state",
+          "lineRange": [73, 139],
+          "explanation": "Progress uses the known total when available and falls back to received games otherwise. Computed totals summarize trophies and nonempty achievement types, while `$summary` creates the displayed summary markup. `$categories` groups metadata and matching trophies in an explicit display order, then sorts completed goals ahead of empty ones and higher trophy counts ahead of lower counts.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Fetch and filter workflow",
+          "lineRange": [141, 204],
+          "explanation": "`fetchGames` resets prior state, looks up the profile to establish a total, and marks an invalid username if profile retrieval fails. It derives date boundaries and performance filters, then streams Lichess games or applies local filters to Chess.com games before forwarding each game to the buffer. After retrieval it waits for buffered analysis to finish, updates the success version, and reliably clears loading state in `finally`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Buffered game processing",
+          "lineRange": [206, 241],
+          "explanation": "Incoming games increment the received count and start processing only when no worker loop is already active. The loop drains `BATCH_SIZE` chunks, analyzes each game, updates position and analyzed counts, and yields with a zero-delay timer so rendering can proceed. `drainBuffer` polls via animation frames until both the processing flag and buffer indicate completion.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Interaction and filters",
+          "lineRange": [243, 267],
+          "explanation": "Toggling an achievement copies the Set before changing it, which gives signal consumers a new reference to observe. `applyFilters` rejects games outside inclusive date bounds or disabled time-control categories and otherwise accepts them; the date end is expanded to the end of the selected day.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Trophy extraction",
+          "lineRange": [269, 318],
+          "explanation": "The component delegates achievement detection to `GameCheckerService`, then keeps only trophies belonging to the searched player's color. It builds opponent, game URL, date, and move metadata, adding a move fragment for Lichess links when available. Results are merged immutably by achievement key, and the method returns the number of game positions for progress accounting.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "src/app/services/game-checker.service.ts": {
+      "overview": "GameCheckerService coordinates the project's achievement checks over a normalized game and returns results keyed by achievement identifier. Tour step 6 traces this evaluation pipeline from move-level checks through position scans and final-position checks.",
+      "sections": [
+        {
+          "title": "Dependencies and entry guard",
+          "lineRange": [1, 42],
+          "explanation": "Imports gather individual achievement functions alongside chess.js and the shared game/result types; namespace imports group checks by game, move, structure, and dirty-win domain. `checkGame` creates a result map and treats the model's generic move objects as checker input. Games with no moves return an empty map immediately, avoiding meaningless downstream checks.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Move-based achievements",
+          "lineRange": [43, 71],
+          "explanation": "The first batch runs checks directly against move sequences or the whole game and stores each outcome under its stable key. Parameterized checks supply explicit thresholds or move numbers, and a loop adds checkmate-at-move-number variants for moves two through four. This makes the service the registry/coordinator, while the actual chess-pattern logic remains in focused checker functions.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Position-by-position checks",
+          "lineRange": [72, 160],
+          "explanation": "A fresh chess.js instance replays each move and derives the resulting FEN after every ply. Structural patterns are checked against each intermediate position and merged into accumulated result entries, preserving multiple occurrences across the game. The explicit keys include parameterized rank/diagonal variants, which lets the result map distinguish related achievement configurations.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Final-position checks",
+          "lineRange": [162, 217],
+          "explanation": "After replay, the final FEN is passed to end-state and game-context checks such as mating formations and dirty-win conditions. Each result is merged with any earlier result under the same key, and the completed map is returned to the calling feature for player-specific trophy filtering.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Result aggregation",
+          "lineRange": [220, 232],
+          "explanation": "`mergeResults` handles absent or empty arrays without unnecessary allocation: it returns the new result when there was no prior data, and preserves existing data when the new result is empty. When both sides contain matches, it concatenates them so repeated findings are not discarded.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "src/app/achievements/index.ts": {
+      "overview": "This barrel file defines the public import surface for achievement domain code. Tour step 6 pairs it with GameCheckerService: consumers can import shared types, metadata, and checker functions through the `@achievements` alias instead of listing implementation modules individually.",
+      "sections": [
+        {
+          "title": "Achievement exports",
+          "lineRange": [1, 20],
+          "explanation": "Each statement re-exports a focused module, beginning with shared types and metadata and continuing through individual checkers and grouped logic. This file contains no evaluation behavior itself; it provides a coherent module boundary used by the coordinator and UI. The visible list also makes the available achievement families discoverable from one import path.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "src/app/components/chessboard/chessboard.component.ts": {
+      "overview": "ChessBoardComponent adapts Chessground into a reusable Angular board with signal inputs and a move output. Tour step 7 highlights how it configures interaction from a FEN, validates moves with chess.js, and updates the board as inputs change.",
+      "sections": [
+        {
+          "title": "Component contract",
+          "lineRange": [1, 41],
+          "explanation": "The component imports Angular signal/effect primitives, Chessground types, the wrapper, chess.js, and the injected board factory. Its required FEN plus optional orientation, turn, last move, arrows, and interactivity inputs define the board's display contract; `movePlayed` emits a legal SAN move. Internal signals retain the created Chessground API and destruction context.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Chessground initialization",
+          "lineRange": [43, 87],
+          "explanation": "`runFn` builds a Chessground configuration from current inputs, enabling movable destinations and drag/select behavior only when interactive mode is on. The move callback replays the attempted coordinates against the current FEN, defaults promotion to a queen, and emits SAN only when chess.js accepts the move. The factory creates the API and stores it so later effects can synchronize it.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Reactive synchronization and cleanup",
+          "lineRange": [89, 129],
+          "explanation": "An Angular effect reads the API and current signals, validates the FEN, filters drawable shapes, and pushes updated position and interaction settings into Chessground. Invalid FEN is captured and leaves the existing board unchanged. The destroy hook tears down the Chessground API to release its resources when the component disappears.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "src/app/components/+opening-explorer/opening-explorer.component.ts": {
+      "overview": "OpeningExplorerComponent composes board navigation, fetched player-game trees, opening-book data, and optional Stockfish analysis into one feature. Tour step 8 uses it as the integration point where reusable board and service behavior becomes an interactive opening-exploration workflow.",
+      "sections": [
+        {
+          "title": "Component dependencies and state",
+          "lineRange": [1, 120],
+          "explanation": "The standalone component imports UI pieces, chess.js, store selectors/actions, and services for platform games, opening graphs/books, navigation, sound, and engine analysis. Signals track the search workflow, tab, board orientation, highlight, and dimensions; engine signals are exposed directly for the template. The component also listens for document-level keyboard and pointer events through host bindings.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Lifecycle and board state",
+          "lineRange": [121, 199],
+          "explanation": "An `afterRenderEffect` measures the board and observes resize changes, cleaning up the observer when dependencies/rendering change. A reactive effect starts engine analysis only when the analysis tab is active and the engine is enabled and ready. Initialization updates SEO and requests the starting book position; computed FEN, navigation state, turn color, and last move connect the manager to board presentation.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Move lists and board arrows",
+          "lineRange": [201, 283],
+          "explanation": "Player-tree moves are derived from the current FEN, while successful book results are converted from SAN to origin/destination coordinates. The merged list annotates matching player moves with comparative scores except on the dedicated book tab. Arrow computation highlights the selected move and draws up to four candidate moves, choosing colors based on side to move and move level.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Game retrieval and graph building",
+          "lineRange": [285, 378],
+          "explanation": "A new search clears prior graph, book cache, navigation, and counters, then loads the profile total and derives platform filters. Lichess can apply opening/date/performance/color parameters server-side; Chess.com games are filtered locally before being added. Accepted games extend the opening graph and counters, after which the component marks data loaded and fetches book moves for the current FEN. Player color is resolved by case-insensitive username comparison.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Move navigation actions",
+          "lineRange": [380, 465],
+          "explanation": "Board and table moves are parsed through chess.js, stored in the opening manager, sounded, and followed by a book request for the new FEN. Navigation methods cover index, forward/back, reset, node selection, branches, deletion, promotion, and end-of-line behavior; each refreshes book data where the current position may change. Sound can be toggled independently.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Engine controls and display",
+          "lineRange": [467, 541],
+          "explanation": "Tab switching stops engine work when leaving analysis, and controls delegate enablement and validated settings to StockfishAnalysisService. Evaluation helpers convert centipawn and mate results into labels and proportional white/black bar widths. `pvSan` replays UCI principal-variation moves from a FEN to return the requested SAN move, reporting conversion failures and falling back to the original UCI token.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Book settings and keyboard",
+          "lineRange": [544, 606],
+          "explanation": "The settings dialog receives the current book configuration; a returned configuration updates the service and triggers a new fetch. Keyboard handling ignores modified keys, form/dialog/menu contexts, and open dialogs before mapping navigation keys and continuation-picker controls. Pointer presses outside move navigation close the continuation picker, preventing stale overlays from remaining open.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Book score helpers",
+          "lineRange": [608, 618],
+          "explanation": "`score` computes a white-oriented points percentage, counting draws as half a win and returning zero when there is no data. `values` returns white-win percentage and white-or-draw percentage as a pair, also guarding against division by zero. These pure functions support comparisons between the player's move sample and book statistics.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "src/app/services/opening-book.service.ts": {
+      "overview": "OpeningBookService retrieves and normalizes Lichess opening-explorer statistics for a FEN, with configuration-driven requests and an in-memory cache. Tour step 8 follows this service as the explorer's source of book moves and metadata.",
+      "sections": [
+        {
+          "title": "Service state and configuration",
+          "lineRange": [1, 24],
+          "explanation": "The service depends on the shared fetch abstraction and the opening-book API/model types. It stores cached results by FEN, remembers the most recent opening name when responses omit it, and exposes the current configuration as a signal. Updating configuration clears cached responses so subsequent calls use the new settings.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Fetch and normalize book data",
+          "lineRange": [26, 82],
+          "explanation": "Disabled books return an `off` state, and cached FEN results avoid duplicate network requests; a pending marker is inserted before fetching. The configured book type, ratings, and speeds form the Lichess explorer URL, then the shared fetch service checks status and parses the response. API moves are normalized into app statistics with totals and average rating; failures are captured, cached as `failed`, and returned as data rather than thrown to the caller.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Cache invalidation",
+          "lineRange": [84, 88],
+          "explanation": "Clearing removes all FEN results and resets the remembered opening name. This is used when settings change or a new game-search workflow needs fresh book data.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "src/app/services/stockfish-analysis.service.ts": {
+      "overview": "StockfishAnalysisService manages a local Web Worker engine and exposes its readiness, settings, and analysis through Angular signals. Tour step 8 connects this service to the explorer's optional analysis tab without requiring server-side engine requests.",
+      "sections": [
+        {
+          "title": "Analysis data and service state",
+          "lineRange": [1, 46],
+          "explanation": "The result interfaces define evaluation, best move, principal variation, depth, and ranked lines; `emptyResult` provides a consistent reset value. Signals expose engine lifecycle and controls, while private fields hold the UCI wrapper and FEN currently being analyzed. Destruction automatically disables the worker, tying its lifetime to Angular's injector scope.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Engine lifecycle and callbacks",
+          "lineRange": [48, 102],
+          "explanation": "Enabling creates a worker-backed `UciEngine` and wires callbacks for readiness, name, search state, variations, and errors. Results are ignored when they belong to an outdated FEN; current variations update line state and rank one becomes the headline result. Failures are reported and disable the engine, while `disable` disposes defensively, stops work, resets state, and restores the default name; `toggle` selects the lifecycle action.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Analysis settings and execution",
+          "lineRange": [104, 157],
+          "explanation": "Depth, search mode, time, and MultiPV setters validate or clamp input and restart active analysis. Stopping clears the tracked FEN and output state. `analyzePosition` uses `untracked` so reading settings/results inside the service does not accidentally expand the caller's signal-effect dependencies, then sends the selected limit and number of variations to the engine. The private restart method reuses the active FEN.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Variation normalization",
+          "lineRange": [159, 183],
+          "explanation": "The engine's score is signed according to which side is to move in the analyzed FEN, producing a consistent perspective for the UI. The first UCI move is converted to SAN with chess.js where possible, and conversion errors are captured without discarding the engine line. The returned line preserves rank, signed evaluation, best move, full PV, and search depth.",
+          "tourOrder": 8
+        }
+      ]
+    }
+  }
+}

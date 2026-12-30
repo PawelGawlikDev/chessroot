@@ -1,0 +1,27 @@
+{
+  "input": "624e4788bbf63a7ec313d464abfd442c3b5a64fb16556e637822fcda12895f1b",
+  "dependencies": [
+    {
+      "name": "tsConfigsByFile",
+      "operation": "get",
+      "key": "src/app/services/local-storage.service.ts",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "get",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "workspacePackages",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    }
+  ],
+  "result": []
+}

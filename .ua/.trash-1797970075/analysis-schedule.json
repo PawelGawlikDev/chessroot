@@ -1,0 +1,77 @@
+{
+  "runId": "84bc38f4-7ff2-4435-b6a4-adcf3881e136",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742",
+  "completedBatches": [],
+  "batches": [
+    {
+      "batchIndex": 3,
+      "structurePath": "structure-3.json",
+      "inputBytes": 61941,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 14
+    },
+    {
+      "batchIndex": 1,
+      "structurePath": "structure-1.json",
+      "inputBytes": 50444,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 22
+    },
+    {
+      "batchIndex": 4,
+      "structurePath": "structure-4.json",
+      "inputBytes": 48874,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 12
+    },
+    {
+      "batchIndex": 10,
+      "structurePath": "structure-10.json",
+      "inputBytes": 26195,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 13
+    },
+    {
+      "batchIndex": 6,
+      "structurePath": "structure-6.json",
+      "inputBytes": 12983,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 10
+    },
+    {
+      "batchIndex": 5,
+      "structurePath": "structure-5.json",
+      "inputBytes": 11960,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 12
+    },
+    {
+      "batchIndex": 8,
+      "structurePath": "structure-8.json",
+      "inputBytes": 9231,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 5
+    },
+    {
+      "batchIndex": 7,
+      "structurePath": "structure-7.json",
+      "inputBytes": 7943,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 8
+    },
+    {
+      "batchIndex": 2,
+      "structurePath": "structure-2.json",
+      "inputBytes": 6420,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 17
+    },
+    {
+      "batchIndex": 9,
+      "structurePath": "structure-9.json",
+      "inputBytes": 3139,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 3
+    }
+  ]
+}

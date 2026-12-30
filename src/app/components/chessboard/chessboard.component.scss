@@ -2,5 +2,10 @@
   display: block;
 }
 cg-board {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+
+  &:focus-visible {
+    outline-color: var(--cr-primary);
+  }
 }

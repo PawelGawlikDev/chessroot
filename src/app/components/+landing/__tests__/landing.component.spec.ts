@@ -45,7 +45,7 @@ describe('LandingComponent', () => {
       (link) => link.getAttribute('href') === 'https://ko-fi.com/N0F523L5OT',
     );
 
-    expect(supportLink?.textContent?.trim()).toBe('Ko-fi →');
+    expect(supportLink?.textContent?.trim()).toBe('Ko-fi');
   });
 
   it('shows the disclosed Chess.com affiliate link near the homepage actions', () => {
@@ -78,7 +78,7 @@ describe('LandingComponent', () => {
     expect(url.origin).toBe('https://www.chess.com');
     expect(url.pathname).toBe('/membership');
     expect(url.searchParams.get('ref_id')).toBe('78564684');
-    expect(link?.textContent?.trim()).toBe('Chess.com Premium →');
+    expect(link?.textContent?.trim()).toBe('Chess.com Premium');
     expect(link?.target).toBe('_blank');
     expect(link?.relList.contains('sponsored')).toBe(true);
     expect(link?.relList.contains('noopener')).toBe(true);

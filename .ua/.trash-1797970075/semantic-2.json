@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/model/achievement-result.model.ts",
+      "summary": "Defines the achievement result shape, combining achievement metadata with earned game trophies and their count.",
+      "tags": ["data-model", "achievement", "result", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/category-result.model.ts",
+      "summary": "Defines a grouped achievement result with its category, display title, and achievement goals.",
+      "tags": ["data-model", "achievement", "category", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/chess-com.model.ts",
+      "summary": "Declares TypeScript interfaces for Chess.com API parameters, games, players, archives, statistics, and tournaments.",
+      "tags": ["data-model", "api", "chess-com", "type-definition"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/model/chess-site.model.ts",
+      "summary": "Defines the supported chess-site identifiers and player-color values shared by application models.",
+      "tags": ["data-model", "shared-types", "chess-site", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/constants.ts",
+      "summary": "Provides shared batching, chart-circumference, and time-control filter defaults for the application.",
+      "tags": ["configuration", "constants", "time-control", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/fetch.model.ts",
+      "summary": "Defines fetch request options and typed errors for HTTP-status and network failures.",
+      "tags": ["data-model", "errors", "fetch", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/game-trophy.model.ts",
+      "summary": "Defines the identifying, opponent, date, color, and move metadata attached to an achievement trophy.",
+      "tags": ["data-model", "achievement", "game", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/game.model.ts",
+      "summary": "Models normalized chess games, players, results, timing, openings, moves, and optional analysis.",
+      "tags": ["data-model", "chess-game", "analysis", "type-definition"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/model/index.ts",
+      "summary": "Re-exports the model directory's shared chess, game, platform, API, and opening-explorer types and constants.",
+      "tags": ["barrel", "exports", "data-model", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/lichess.model.ts",
+      "summary": "Defines request parameters and response shapes for Lichess games, players, analysis, arenas, and Swiss tournaments.",
+      "tags": ["data-model", "api", "lichess", "type-definition"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/model/opening-explorer.model.ts",
+      "summary": "Models opening-book moves, statistics, PGN navigation and configuration, and supplies default book and filter options.",
+      "tags": ["data-model", "opening-explorer", "configuration", "type-definition"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/model/profile.model.ts",
+      "summary": "Defines a normalized chess-site player profile, including identity, activity, ratings, counts, and status flags.",
+      "tags": ["data-model", "player-profile", "chess-site", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/result.model.ts",
+      "summary": "Defines normalized chess game outcomes, including winner or draw, termination reason, and PGN result label.",
+      "tags": ["data-model", "game-result", "chess", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/time-control.model.ts",
+      "summary": "Defines general and Lichess-specific chess time-control representations.",
+      "tags": ["data-model", "time-control", "lichess", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/title.model.ts",
+      "summary": "Defines supported chess titles and a username-to-title mapping.",
+      "tags": ["data-model", "chess-title", "player", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/tournament.model.ts",
+      "summary": "Defines the normalized tournament model shared across chess sites, including timing, status, player count, and statistics.",
+      "tags": ["data-model", "tournament", "chess-site", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/model/user-data-state.model.ts",
+      "summary": "Defines the user-selected platform, player color, date bounds, and time-control filters used to query game data.",
+      "tags": ["data-model", "user-settings", "state", "type-definition"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/model/achievement-result.model.ts",
+      "target": "file:src/app/model/game-trophy.model.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

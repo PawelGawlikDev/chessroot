@@ -1,0 +1,38 @@
+# .understandignore — scan src/app TypeScript code (components, services, state, models, utils, achievements)
+# Syntax: same as .gitignore (globs, # comments, ! negation, trailing / for dirs)
+
+# --- Tests (excluded per user request) ---
+e2e/
+**/__tests__/
+**/*.spec.*
+**/*.test.*
+src/test-setup.ts
+src/test-ng-setup.ts
+test-results/
+playwright-report/
+playwright.config.*
+
+# --- Scope to application TypeScript only ---
+/*
+!src/
+src/*
+!src/app/
+!src/main.ts
+!src/main.server.ts
+!worker.ts
+
+# --- Non-TypeScript files ---
+*.html
+*.scss
+*.css
+*.md
+*.json
+*.jsonc
+*.yml
+*.yaml
+*.svg
+*.mp3
+*.wasm
+*.js
+*.mjs
+*.cjs

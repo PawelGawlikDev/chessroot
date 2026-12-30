@@ -1,0 +1,908 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 13,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": { "succeeded": 13, "failed": 0 },
+    "callGraph": { "succeeded": 13, "failed": 0, "skipped": 0 }
+  },
+  "sourceHashes": {
+    "src/app/components/+opening-explorer/components/book-settings-dialog/book-settings-dialog.component.ts": "d5e6fe33f7fe8b20f83bf282cf6abc9368bf1fc194bb72269db8f306056b65da",
+    "src/app/components/bar-chart/bar-chart.component.ts": "aa0aa01054c3135cb8d06d7d1d18cb955ca372797c54119dbe336703c94c4c41",
+    "src/app/components/chessboard/chessboard.component.ts": "f6ce2b9207fa545311a71c330efe80e8006b984bb896cd627094dfa97f189a54",
+    "src/app/components/chessboard/chessground-factory.ts": "4530e493d317eeab6b00e0ce71559d2f10a8f3335e5451ed4205101763d0c332",
+    "src/app/components/game-fetch-panel/game-fetch-panel.component.ts": "ad722754eaa8040708ce82bb546feaeba4cf93e058fc3157dc621a8a5e15262d",
+    "src/app/components/stat-card/stat-card.component.ts": "efe982d7eb63c32914d07bba32ce1b806ba39cc09190b7639f7bdfdea76db48b",
+    "src/app/components/trophy-collection/trophy-collection.component.ts": "284d84bf3c6cc34fdc781d4535c2bfb6db51e19e3349242eb14d8e5c1b9e8e0c",
+    "src/app/components/user-data-form/user-data-form.component.ts": "928ff4d61bda3a6124818f7e57d43497c04905161525933ef702f980df2d67bb",
+    "src/app/enums/index.ts": "87a5c5ea002df9cfc6680646dbe6c75f6ad9d3ad82568fd65ef83af9cbad53e3",
+    "src/app/enums/platform.enum.ts": "19e9e84d715a8cb8d6d4d25bbc648030ef5519863767b59fd70858fef312e7b7",
+    "src/app/pipes/camelCaseToTitle.pipe.ts": "c130008cd40eae88d9c13fb37b67f00f89e7037eeaca9740497af35a15b6ba38",
+    "src/app/pipes/index.ts": "d2883deddf2db1bbb9981c9e675527bac0743d2ecdb875171c5bef5fa01868a8",
+    "worker.ts": "fa795c11b4ba777d561ea304a6e326190269e9e534093fd7f155b581100f4a1a"
+  },
+  "results": [
+    {
+      "path": "src/app/components/+opening-explorer/components/book-settings-dialog/book-settings-dialog.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 43,
+      "classes": [
+        {
+          "name": "BookSettingsDialogComponent",
+          "startLine": 17,
+          "endLine": 51,
+          "methods": ["setBookType", "toggleRating", "toggleSpeed", "save"],
+          "properties": ["ref", "data", "ratingOptions", "speedOptions", "config"]
+        }
+      ],
+      "exports": [{ "name": "BookSettingsDialogComponent", "line": 10, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 10,
+          "callerId": "file:src/app/components/+opening-explorer/components/book-settings-dialog/book-settings-dialog.component.ts"
+        },
+        {
+          "caller": "BookSettingsDialogComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 18
+        },
+        {
+          "caller": "BookSettingsDialogComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 19
+        },
+        {
+          "caller": "BookSettingsDialogComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 24
+        },
+        { "caller": "setBookType", "callee": "this.config.update", "lineNumber": 27 },
+        { "caller": "toggleRating", "callee": "this.config.update", "lineNumber": 31 },
+        { "caller": "<anonymous@31:24>", "callee": "c.ratings.includes", "lineNumber": 32 },
+        { "caller": "<anonymous@31:24>", "callee": "c.ratings.filter", "lineNumber": 33 },
+        {
+          "caller": "<anonymous@31:24>",
+          "callee": "[...c.ratings, rating].sort",
+          "lineNumber": 34
+        },
+        { "caller": "toggleSpeed", "callee": "this.config.update", "lineNumber": 40 },
+        { "caller": "<anonymous@40:24>", "callee": "c.speeds.includes", "lineNumber": 41 },
+        { "caller": "<anonymous@40:24>", "callee": "c.speeds.filter", "lineNumber": 42 },
+        { "caller": "save", "callee": "this.ref.close", "lineNumber": 49 },
+        { "caller": "save", "callee": "this.config", "lineNumber": 49 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/bar-chart/bar-chart.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 22,
+      "classes": [
+        {
+          "name": "BarChartComponent",
+          "startLine": 20,
+          "endLine": 24,
+          "methods": [],
+          "properties": ["title", "rows", "barColor"]
+        }
+      ],
+      "exports": [{ "name": "BarChartComponent", "line": 13, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 13,
+          "callerId": "file:src/app/components/bar-chart/bar-chart.component.ts"
+        },
+        {
+          "caller": "BarChartComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 21
+        },
+        {
+          "caller": "BarChartComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 22
+        },
+        {
+          "caller": "BarChartComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 23
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/chessboard/chessboard.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 129,
+      "nonEmptyLines": 120,
+      "classes": [
+        {
+          "name": "ChessBoardComponent",
+          "startLine": 29,
+          "endLine": 129,
+          "methods": ["constructor"],
+          "properties": [
+            "fen",
+            "orientation",
+            "turnColor",
+            "lastMove",
+            "arrows",
+            "interactive",
+            "movePlayed",
+            "groundApi",
+            "destroyRef",
+            "createGround",
+            "runFn"
+          ]
+        }
+      ],
+      "exports": [{ "name": "ChessBoardComponent", "line": 22, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 22,
+          "callerId": "file:src/app/components/chessboard/chessboard.component.ts"
+        },
+        {
+          "caller": "ChessBoardComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 30
+        },
+        {
+          "caller": "ChessBoardComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 31
+        },
+        {
+          "caller": "ChessBoardComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 32
+        },
+        {
+          "caller": "ChessBoardComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 33
+        },
+        {
+          "caller": "ChessBoardComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 34
+        },
+        {
+          "caller": "ChessBoardComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 35
+        },
+        {
+          "caller": "ChessBoardComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 37
+        },
+        {
+          "caller": "ChessBoardComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 39
+        },
+        {
+          "caller": "ChessBoardComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 40
+        },
+        {
+          "caller": "ChessBoardComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 41
+        },
+        {
+          "caller": "ChessBoardComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 43
+        },
+        { "caller": "<anonymous@43:51>", "callee": "this.fen", "lineNumber": 45 },
+        { "caller": "<anonymous@43:51>", "callee": "this.orientation", "lineNumber": 46 },
+        { "caller": "<anonymous@43:51>", "callee": "this.turnColor", "lineNumber": 47 },
+        { "caller": "<anonymous@43:51>", "callee": "this.lastMove", "lineNumber": 48 },
+        { "caller": "<anonymous@43:51>", "callee": "this.interactive", "lineNumber": 51 },
+        { "caller": "<anonymous@43:51>", "callee": "this.turnColor", "lineNumber": 51 },
+        { "caller": "<anonymous@43:51>", "callee": "this.interactive", "lineNumber": 52 },
+        { "caller": "<anonymous@43:51>", "callee": "toDests", "lineNumber": 52 },
+        { "caller": "<anonymous@43:51>", "callee": "this.fen", "lineNumber": 52 },
+        { "caller": "<anonymous@43:51>", "callee": "this.interactive", "lineNumber": 53 },
+        { "caller": "<anonymous@43:51>", "callee": "this.interactive", "lineNumber": 55 },
+        { "caller": "<anonymous@43:51>", "callee": "this.interactive", "lineNumber": 57 },
+        { "caller": "<anonymous@59:15>", "callee": "this.interactive", "lineNumber": 60 },
+        { "caller": "<anonymous@59:15>", "callee": "this.fen", "lineNumber": 62 },
+        { "caller": "<anonymous@59:15>", "callee": "chess.move", "lineNumber": 63 },
+        { "caller": "<anonymous@59:15>", "callee": "this.movePlayed.emit", "lineNumber": 65 },
+        { "caller": "<anonymous@59:15>", "callee": "captureException", "lineNumber": 68 },
+        { "caller": "<anonymous@43:51>", "callee": "this.createGround", "lineNumber": 84 },
+        { "caller": "<anonymous@43:51>", "callee": "this.groundApi.set", "lineNumber": 85 },
+        { "caller": "constructor", "callee": "effect", "lineNumber": 90 },
+        { "caller": "<anonymous@90:12>", "callee": "this.groundApi", "lineNumber": 91 },
+        { "caller": "<anonymous@90:12>", "callee": "chess.load", "lineNumber": 95 },
+        { "caller": "<anonymous@90:12>", "callee": "this.fen", "lineNumber": 95 },
+        { "caller": "<anonymous@90:12>", "callee": "captureException", "lineNumber": 97 },
+        {
+          "caller": "<anonymous@90:12>",
+          "callee": "(this.arrows() ?? []).filter",
+          "lineNumber": 103
+        },
+        { "caller": "<anonymous@90:12>", "callee": "this.arrows", "lineNumber": 103 },
+        { "caller": "<anonymous@90:12>", "callee": "api.set", "lineNumber": 107 },
+        { "caller": "<anonymous@90:12>", "callee": "this.fen", "lineNumber": 108 },
+        { "caller": "<anonymous@90:12>", "callee": "this.orientation", "lineNumber": 109 },
+        { "caller": "<anonymous@90:12>", "callee": "this.turnColor", "lineNumber": 110 },
+        { "caller": "<anonymous@90:12>", "callee": "this.lastMove", "lineNumber": 111 },
+        { "caller": "<anonymous@90:12>", "callee": "this.interactive", "lineNumber": 113 },
+        { "caller": "<anonymous@90:12>", "callee": "this.turnColor", "lineNumber": 113 },
+        { "caller": "<anonymous@90:12>", "callee": "this.interactive", "lineNumber": 114 },
+        { "caller": "<anonymous@90:12>", "callee": "toDests", "lineNumber": 114 },
+        { "caller": "<anonymous@90:12>", "callee": "this.interactive", "lineNumber": 115 },
+        { "caller": "<anonymous@90:12>", "callee": "this.interactive", "lineNumber": 117 },
+        { "caller": "<anonymous@90:12>", "callee": "this.interactive", "lineNumber": 119 },
+        { "caller": "constructor", "callee": "this.destroyRef.onDestroy", "lineNumber": 125 },
+        {
+          "caller": "<anonymous@125:31>",
+          "callee": "this.groundApi()?.destroy",
+          "lineNumber": 126
+        },
+        { "caller": "<anonymous@125:31>", "callee": "this.groundApi", "lineNumber": 126 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/chessboard/chessground-factory.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 17,
+      "functions": [
+        {
+          "name": "CHESSGROUND_FACTORY.arguments[1].factory",
+          "startLine": 18,
+          "endLine": 18,
+          "params": []
+        }
+      ],
+      "exports": [{ "name": "CHESSGROUND_FACTORY", "line": 16, "isDefault": false }],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/components/game-fetch-panel/game-fetch-panel.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 160,
+      "nonEmptyLines": 140,
+      "classes": [
+        {
+          "name": "GameFetchPanelComponent",
+          "startLine": 36,
+          "endLine": 160,
+          "methods": ["constructor", "toggleForm", "showGuide", "hideGuide", "setFormCollapsed"],
+          "properties": [
+            "router",
+            "storage",
+            "store",
+            "lastSuccessVersion",
+            "controls",
+            "title",
+            "panelKey",
+            "username",
+            "usernameError",
+            "headerIcon",
+            "buttonLabel",
+            "buttonIcon",
+            "intro",
+            "helperTitle",
+            "helperText",
+            "helperItems",
+            "helperNote",
+            "successVersion",
+            "isLoading",
+            "isButtonDisabled",
+            "progress",
+            "gameCount",
+            "gamesAnalyzed",
+            "totalGames",
+            "extraStat",
+            "summary",
+            "showColorFilter",
+            "fetch",
+            "$platform",
+            "$playerColor",
+            "$fromDate",
+            "$toDate",
+            "$timeControls",
+            "$isFormCollapsed",
+            "$isGuideHidden",
+            "$isExplorerPage",
+            "$visibleTimeControls",
+            "$collapsedSummary"
+          ]
+        }
+      ],
+      "exports": [{ "name": "GameFetchPanelComponent", "line": 30, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 30,
+          "callerId": "file:src/app/components/game-fetch-panel/game-fetch-panel.component.ts"
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 37
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 38
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 39
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "viewChild.required",
+          "lineNumber": 41
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 43
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 44
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "model",
+          "lineNumber": 45
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "model",
+          "lineNumber": 46
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 47
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 48
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 49
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 50
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 51
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 52
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 53
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 54
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 55
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 56
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 57
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 58
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 59
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 60
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 61
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 62
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 63
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 64
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "output",
+          "lineNumber": 66
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 68
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 69
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 70
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 71
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 72
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "linkedSignal",
+          "lineNumber": 74
+        },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "linkedSignal",
+          "lineNumber": 75
+        },
+        { "caller": "<anonymous@76:5>", "callee": "this.storage.getItem", "lineNumber": 76 },
+        { "caller": "<anonymous@76:5>", "callee": "this.panelKey", "lineNumber": 76 },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 78
+        },
+        { "caller": "<anonymous@78:37>", "callee": "this.router.url.includes", "lineNumber": 78 },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 79
+        },
+        { "caller": "<anonymous@79:42>", "callee": "this.$timeControls", "lineNumber": 80 },
+        {
+          "caller": "<anonymous@79:42>",
+          "callee": "Object.entries(TIME_CONTROL_FILTERS)\n      .filter(([key]) => active[key])\n      .map",
+          "lineNumber": 81
+        },
+        {
+          "caller": "<anonymous@79:42>",
+          "callee": "Object.entries(TIME_CONTROL_FILTERS)\n      .filter",
+          "lineNumber": 81
+        },
+        { "caller": "<anonymous@79:42>", "callee": "Object.entries", "lineNumber": 81 },
+        {
+          "caller": "GameFetchPanelComponent.<instance_initializer>",
+          "callee": "computed",
+          "lineNumber": 85
+        },
+        { "caller": "<anonymous@85:39>", "callee": "this.username().trim", "lineNumber": 87 },
+        { "caller": "<anonymous@85:39>", "callee": "this.username", "lineNumber": 87 },
+        { "caller": "<anonymous@85:39>", "callee": "details.push", "lineNumber": 90 },
+        { "caller": "<anonymous@85:39>", "callee": "details.push", "lineNumber": 93 },
+        { "caller": "<anonymous@85:39>", "callee": "this.$platform", "lineNumber": 93 },
+        { "caller": "<anonymous@85:39>", "callee": "this.showColorFilter", "lineNumber": 95 },
+        { "caller": "<anonymous@85:39>", "callee": "details.push", "lineNumber": 96 },
+        { "caller": "<anonymous@85:39>", "callee": "this.$playerColor", "lineNumber": 96 },
+        { "caller": "<anonymous@85:39>", "callee": "this.$fromDate", "lineNumber": 99 },
+        { "caller": "<anonymous@85:39>", "callee": "this.$toDate", "lineNumber": 100 },
+        { "caller": "<anonymous@85:39>", "callee": "details.push", "lineNumber": 102 },
+        { "caller": "<anonymous@85:39>", "callee": "this.$visibleTimeControls", "lineNumber": 105 },
+        { "caller": "<anonymous@85:39>", "callee": "Object.keys", "lineNumber": 108 },
+        { "caller": "<anonymous@85:39>", "callee": "details.push", "lineNumber": 110 },
+        { "caller": "<anonymous@85:39>", "callee": "visibleTimeControls.join", "lineNumber": 110 },
+        { "caller": "constructor", "callee": "effect", "lineNumber": 117 },
+        { "caller": "<anonymous@117:12>", "callee": "this.successVersion", "lineNumber": 118 },
+        { "caller": "<anonymous@117:12>", "callee": "this.username().trim", "lineNumber": 120 },
+        { "caller": "<anonymous@117:12>", "callee": "this.username", "lineNumber": 120 },
+        { "caller": "<anonymous@117:12>", "callee": "this.setFormCollapsed", "lineNumber": 121 },
+        { "caller": "toggleForm", "callee": "this.setFormCollapsed", "lineNumber": 129 },
+        { "caller": "toggleForm", "callee": "this.$isFormCollapsed", "lineNumber": 129 },
+        { "caller": "showGuide", "callee": "this.$isGuideHidden.set", "lineNumber": 133 },
+        { "caller": "showGuide", "callee": "this.storage.setItem", "lineNumber": 134 },
+        { "caller": "showGuide", "callee": "this.panelKey", "lineNumber": 134 },
+        { "caller": "hideGuide", "callee": "this.$isGuideHidden.set", "lineNumber": 138 },
+        { "caller": "hideGuide", "callee": "this.storage.setItem", "lineNumber": 139 },
+        { "caller": "hideGuide", "callee": "this.panelKey", "lineNumber": 139 },
+        {
+          "caller": "setFormCollapsed",
+          "callee": "this.controls().nativeElement.getBoundingClientRect",
+          "lineNumber": 145
+        },
+        { "caller": "setFormCollapsed", "callee": "this.controls", "lineNumber": 145 },
+        { "caller": "setFormCollapsed", "callee": "this.$isFormCollapsed.set", "lineNumber": 148 },
+        { "caller": "setFormCollapsed", "callee": "requestAnimationFrame", "lineNumber": 154 },
+        { "caller": "<anonymous@154:27>", "callee": "window.scrollTo", "lineNumber": 156 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/stat-card/stat-card.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 13,
+      "classes": [
+        {
+          "name": "StatCardComponent",
+          "startLine": 11,
+          "endLine": 14,
+          "methods": [],
+          "properties": ["value", "label"]
+        }
+      ],
+      "exports": [{ "name": "StatCardComponent", "line": 4, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 4,
+          "callerId": "file:src/app/components/stat-card/stat-card.component.ts"
+        },
+        {
+          "caller": "StatCardComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 12
+        },
+        {
+          "caller": "StatCardComponent.<instance_initializer>",
+          "callee": "input.required",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/trophy-collection/trophy-collection.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 13,
+      "classes": [
+        {
+          "name": "TrophyCollectionComponent",
+          "startLine": 8,
+          "endLine": 15,
+          "methods": ["getTrophiesArray"],
+          "properties": ["count", "size"]
+        }
+      ],
+      "exports": [{ "name": "TrophyCollectionComponent", "line": 3, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 3,
+          "callerId": "file:src/app/components/trophy-collection/trophy-collection.component.ts"
+        },
+        {
+          "caller": "TrophyCollectionComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 9
+        },
+        {
+          "caller": "TrophyCollectionComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 10
+        },
+        { "caller": "getTrophiesArray", "callee": "Array(this.count()).fill", "lineNumber": 13 },
+        { "caller": "getTrophiesArray", "callee": "Array", "lineNumber": 13 },
+        { "caller": "getTrophiesArray", "callee": "this.count", "lineNumber": 13 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/components/user-data-form/user-data-form.component.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 111,
+      "nonEmptyLines": 97,
+      "classes": [
+        {
+          "name": "UserDataFormComponent",
+          "startLine": 34,
+          "endLine": 111,
+          "methods": ["constructor", "onTimeControlChange"],
+          "properties": [
+            "store",
+            "username",
+            "usernameError",
+            "timeControlFilters",
+            "platformOptions",
+            "colorOptions",
+            "showColorFilter",
+            "$filtersOpen",
+            "userDataForm",
+            "$timeControls"
+          ]
+        }
+      ],
+      "exports": [{ "name": "UserDataFormComponent", "line": 18, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Component",
+          "lineNumber": 18,
+          "callerId": "file:src/app/components/user-data-form/user-data-form.component.ts"
+        },
+        {
+          "caller": "UserDataFormComponent.<instance_initializer>",
+          "callee": "inject",
+          "lineNumber": 35
+        },
+        {
+          "caller": "UserDataFormComponent.<instance_initializer>",
+          "callee": "model",
+          "lineNumber": 37
+        },
+        {
+          "caller": "UserDataFormComponent.<instance_initializer>",
+          "callee": "model",
+          "lineNumber": 38
+        },
+        {
+          "caller": "UserDataFormComponent.<instance_initializer>",
+          "callee": "Object.entries(TIME_CONTROL_FILTERS).map",
+          "lineNumber": 40
+        },
+        {
+          "caller": "UserDataFormComponent.<instance_initializer>",
+          "callee": "Object.entries",
+          "lineNumber": 40
+        },
+        {
+          "caller": "UserDataFormComponent.<instance_initializer>",
+          "callee": "input",
+          "lineNumber": 46
+        },
+        {
+          "caller": "UserDataFormComponent.<instance_initializer>",
+          "callee": "signal",
+          "lineNumber": 48
+        },
+        {
+          "caller": "UserDataFormComponent.<instance_initializer>",
+          "callee": "this.store.selectSignal",
+          "lineNumber": 58
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.userDataForm.controls.username.valueChanges\n      .pipe(takeUntilDestroyed())\n      .subscribe",
+          "lineNumber": 61
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.userDataForm.controls.username.valueChanges\n      .pipe",
+          "lineNumber": 61
+        },
+        { "caller": "constructor", "callee": "takeUntilDestroyed", "lineNumber": 62 },
+        { "caller": "<anonymous@63:18>", "callee": "this.username.set", "lineNumber": 64 },
+        { "caller": "<anonymous@63:18>", "callee": "this.usernameError.set", "lineNumber": 65 },
+        {
+          "caller": "<anonymous@63:18>",
+          "callee": "this.userDataForm.controls.username.setErrors",
+          "lineNumber": 66
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.userDataForm.controls.platform.valueChanges\n      .pipe(takeUntilDestroyed())\n      .subscribe",
+          "lineNumber": 69
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.userDataForm.controls.platform.valueChanges\n      .pipe",
+          "lineNumber": 69
+        },
+        { "caller": "constructor", "callee": "takeUntilDestroyed", "lineNumber": 70 },
+        { "caller": "<anonymous@71:18>", "callee": "this.store.dispatch", "lineNumber": 71 },
+        { "caller": "<anonymous@71:18>", "callee": "UserActions.updatePlatform", "lineNumber": 71 },
+        {
+          "caller": "constructor",
+          "callee": "this.userDataForm.controls.playerColor.valueChanges\n      .pipe(takeUntilDestroyed())\n      .subscribe",
+          "lineNumber": 73
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.userDataForm.controls.playerColor.valueChanges\n      .pipe",
+          "lineNumber": 73
+        },
+        { "caller": "constructor", "callee": "takeUntilDestroyed", "lineNumber": 74 },
+        { "caller": "<anonymous@75:18>", "callee": "this.store.dispatch", "lineNumber": 76 },
+        {
+          "caller": "<anonymous@75:18>",
+          "callee": "UserActions.updatePlayerColor",
+          "lineNumber": 76
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.userDataForm.controls.fromDate.valueChanges\n      .pipe(takeUntilDestroyed())\n      .subscribe",
+          "lineNumber": 79
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.userDataForm.controls.fromDate.valueChanges\n      .pipe",
+          "lineNumber": 79
+        },
+        { "caller": "constructor", "callee": "takeUntilDestroyed", "lineNumber": 80 },
+        { "caller": "<anonymous@81:18>", "callee": "this.store.dispatch", "lineNumber": 82 },
+        { "caller": "<anonymous@81:18>", "callee": "UserActions.updateFromDate", "lineNumber": 83 },
+        { "caller": "<anonymous@81:18>", "callee": "formatDate", "lineNumber": 83 },
+        {
+          "caller": "constructor",
+          "callee": "this.userDataForm.controls.toDate.valueChanges\n      .pipe(takeUntilDestroyed())\n      .subscribe",
+          "lineNumber": 87
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.userDataForm.controls.toDate.valueChanges\n      .pipe",
+          "lineNumber": 87
+        },
+        { "caller": "constructor", "callee": "takeUntilDestroyed", "lineNumber": 88 },
+        { "caller": "<anonymous@89:18>", "callee": "this.store.dispatch", "lineNumber": 90 },
+        { "caller": "<anonymous@89:18>", "callee": "UserActions.updateToDate", "lineNumber": 91 },
+        { "caller": "<anonymous@89:18>", "callee": "formatDate", "lineNumber": 91 },
+        { "caller": "constructor", "callee": "effect", "lineNumber": 95 },
+        { "caller": "<anonymous@95:12>", "callee": "this.usernameError", "lineNumber": 97 },
+        { "caller": "<anonymous@95:12>", "callee": "control.setErrors", "lineNumber": 98 },
+        { "caller": "<anonymous@95:12>", "callee": "control.markAsTouched", "lineNumber": 99 },
+        { "caller": "<anonymous@95:12>", "callee": "control.hasError", "lineNumber": 100 },
+        { "caller": "<anonymous@95:12>", "callee": "control.setErrors", "lineNumber": 101 },
+        { "caller": "onTimeControlChange", "callee": "this.$timeControls", "lineNumber": 107 },
+        { "caller": "onTimeControlChange", "callee": "this.store.dispatch", "lineNumber": 109 },
+        {
+          "caller": "onTimeControlChange",
+          "callee": "UserActions.updateTimeControls",
+          "lineNumber": 109
+        }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/enums/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": { "importCount": 1, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/enums/platform.enum.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 4,
+      "nonEmptyLines": 4,
+      "metrics": { "importCount": 0, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/pipes/camelCaseToTitle.pipe.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 13,
+      "classes": [
+        {
+          "name": "CamelCaseToTitlePipe",
+          "startLine": 6,
+          "endLine": 15,
+          "methods": ["transform"],
+          "properties": []
+        }
+      ],
+      "exports": [{ "name": "CamelCaseToTitlePipe", "line": 3, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Pipe",
+          "lineNumber": 3,
+          "callerId": "file:src/app/pipes/camelCaseToTitle.pipe.ts"
+        },
+        {
+          "caller": "transform",
+          "callee": "value.replace(/([A-Z])/g, ' $1').trim",
+          "lineNumber": 12
+        },
+        { "caller": "transform", "callee": "value.replace", "lineNumber": 12 },
+        { "caller": "transform", "callee": "titleCased.charAt(0).toUpperCase", "lineNumber": 13 },
+        { "caller": "transform", "callee": "titleCased.charAt", "lineNumber": 13 },
+        { "caller": "transform", "callee": "titleCased.slice", "lineNumber": 13 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    },
+    {
+      "path": "src/app/pipes/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": { "importCount": 1, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "worker.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 6,
+      "functions": [
+        {
+          "name": "default.fetch",
+          "startLine": 3,
+          "endLine": 5,
+          "params": ["request", "env"],
+          "returnType": "Promise<Response>"
+        }
+      ],
+      "exports": [{ "name": "default", "line": 2, "isDefault": true }],
+      "callGraph": [{ "caller": "default.fetch", "callee": "env.ASSETS.fetch", "lineNumber": 4 }],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    }
+  ],
+  "batchIndex": 10,
+  "runId": "84bc38f4-7ff2-4435-b6a4-adcf3881e136",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742"
+}

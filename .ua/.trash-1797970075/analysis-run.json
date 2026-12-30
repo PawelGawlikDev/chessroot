@@ -1,0 +1,17 @@
+{
+  "runId": "84bc38f4-7ff2-4435-b6a4-adcf3881e136",
+  "projectRoot": "/Users/pawel/chessroot",
+  "inputIdentity": "370ff3e8076202504721ced126e03c98b663364dc48c8337dcbc67c4cfa24ae4",
+  "configuration": {
+    "outputLanguage": "en",
+    "exclude": [],
+    "review": false,
+    "mode": "full"
+  },
+  "context": {
+    "configurationFile": "/Users/pawel/chessroot/.ua/intermediate/analysis-config.json"
+  },
+  "selectionDigest": "5e5ffa46fe07ba4a1fcb20ae3130933863d0a7eb3b6d276c89cdaa5b23a6e0ad",
+  "manifestFile": "batches.json",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742"
+}

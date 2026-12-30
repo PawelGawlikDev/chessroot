@@ -1,0 +1,69 @@
+[
+  {
+    "order": 1,
+    "title": "Application Entry",
+    "description": "Since README.md is not represented in the saved graph, begin at the browser entry point. It initializes Sentry with the compiled environment and release metadata, then bootstraps Angular, providing the first link between runtime setup and the application architecture.",
+    "nodeIds": ["file:src/main.ts"]
+  },
+  {
+    "order": 2,
+    "title": "Shell and Routes",
+    "description": "Building on bootstrap, the application configuration wires routing, NgRx state and effects, authentication initialization, hydration, and error handling. The route table maps the landing, achievements, tools, and explorer paths to their page components, showing how the app shell exposes its major features.",
+    "nodeIds": ["file:src/app/app.config.ts", "file:src/app/app.routes.ts"]
+  },
+  {
+    "order": 3,
+    "title": "Shared Game Model",
+    "description": "The routed features share a normalized representation of chess games rather than each inventing its own shape. This model covers players, results, timing, openings, moves, and optional analysis, giving downstream data fetching and domain checks a common vocabulary.",
+    "nodeIds": ["file:src/app/model/game.model.ts"]
+  },
+  {
+    "order": 4,
+    "title": "Platform Data Access",
+    "description": "With the shared game vocabulary in place, the platform services connect the application to chess-site data. ChessFetchService centralizes HTTP behavior such as OAuth headers, retries, cancellation, and streamed responses, which keeps feature workflows from duplicating transport concerns.",
+    "nodeIds": ["file:src/app/services/chess-fetch.service.ts"]
+  },
+  {
+    "order": 5,
+    "title": "Achievements Workflow",
+    "description": "The achievements page loads games from Lichess or Chess.com, filters and analyzes them, then presents results and progress. This is the user-facing workflow where the shell, shared game data, and platform access come together.",
+    "nodeIds": ["file:src/app/components/+achivements/achievements.component.ts"]
+  },
+  {
+    "order": 6,
+    "title": "Achievement Evaluation",
+    "description": "Once games are loaded, GameCheckerService coordinates move-, position-, and checkmate-based achievement checks and aggregates the resulting trophies. The achievement barrel exposes the checkers, metadata, and shared result types as a coherent domain-analysis surface.",
+    "nodeIds": [
+      "file:src/app/services/game-checker.service.ts",
+      "file:src/app/achievements/index.ts"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Interactive Chessboard",
+    "description": "The chessboard component supplies the interactive board experience used by chess workflows. It integrates Chessground with chess.js to synchronize positions, validate moves, and communicate legal moves and invalid board data through Angular signal inputs and outputs.",
+    "nodeIds": ["file:src/app/components/chessboard/chessboard.component.ts"]
+  },
+  {
+    "order": 8,
+    "title": "Opening Explorer",
+    "description": "Beyond achievement analysis, the opening explorer combines game retrieval, board navigation, opening-tree controls, and optional engine analysis. It illustrates how a feature component composes reusable board behavior with chess-specific exploration services.",
+    "nodeIds": [
+      "file:src/app/components/+opening-explorer/opening-explorer.component.ts",
+      "file:src/app/services/opening-book.service.ts",
+      "file:src/app/services/stockfish-analysis.service.ts"
+    ]
+  },
+  {
+    "order": 9,
+    "title": "Explorer State Effects",
+    "description": "Opening-book requests also flow through NgRx effects: the explorer effect handles fetch actions, authentication requirements, and maps service results or errors to success and failure actions. This makes asynchronous feature work explicit in the state-management layer rather than burying it in presentation code.",
+    "nodeIds": ["file:src/app/state/effects/explorer.effects.ts"]
+  },
+  {
+    "order": 10,
+    "title": "Cloudflare Runtime",
+    "description": "At deployment time, the Worker entry point receives incoming requests and delegates them to the configured static asset binding. This is the final runtime layer: it serves the built application without changing the Angular feature architecture explored in the preceding steps.",
+    "nodeIds": ["file:worker.ts"]
+  }
+]

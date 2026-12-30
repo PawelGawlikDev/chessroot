@@ -1,0 +1,266 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 8,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": { "succeeded": 8, "failed": 0 },
+    "callGraph": { "succeeded": 8, "failed": 0, "skipped": 0 }
+  },
+  "sourceHashes": {
+    "src/app/utils/calculate-material-imbalance.util.ts": "2e82c038c4097cd6d44e840ddfe8f57c6feba2afb6437bee82e02ce2f9018438",
+    "src/app/utils/fen-to-position.utils.ts": "049f7d2d9ce53c2881ff52e823605c572c886663f9929ec0ffe1db287cc3909a",
+    "src/app/utils/format-date.util.ts": "a19523586f813520ebd418688ba0a79b1f198dd28ce30a12f50c7c79894b71f6",
+    "src/app/utils/index.ts": "291b2c6262658ce02688370aa76fc7d0b18d4ac3ebc8d0f9e2ba24e0017379d4",
+    "src/app/utils/knight-moves.util.ts": "bce1d635a0db4ba722e22b2e8351b3c2812a2a0a72d0b5c0aa9f6471743b282c",
+    "src/app/utils/neighboring-squares.util.ts": "7e15979a32c7f79621e78435c0e14d55a54d064945f5be4d936f662dcd5b759f",
+    "src/app/utils/pawn-captures.util.ts": "89c5a37b565def8f7a21a2ff5cb84719b645caf7a23ea15a1c9c38e897dcd003",
+    "src/app/utils/time-control.util.ts": "987e1243040a3a214eac25470881fc44f0e4c1e04f92adbbc013edbbf1232146"
+  },
+  "results": [
+    {
+      "path": "src/app/utils/calculate-material-imbalance.util.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 14,
+      "functions": [
+        {
+          "name": "calculateMaterialImbalance",
+          "startLine": 1,
+          "endLine": 15,
+          "params": ["position"],
+          "returnType": "number"
+        }
+      ],
+      "exports": [{ "name": "calculateMaterialImbalance", "line": 1, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "calculateMaterialImbalance",
+          "callee": "position.split('').map",
+          "lineNumber": 2
+        },
+        { "caller": "calculateMaterialImbalance", "callee": "position.split", "lineNumber": 2 },
+        { "caller": "calculateMaterialImbalance", "callee": "values.reduce", "lineNumber": 14 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/utils/fen-to-position.utils.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "fenToPosition",
+          "startLine": 1,
+          "endLine": 7,
+          "params": ["fen"],
+          "returnType": "string"
+        },
+        {
+          "name": "positionToFiles",
+          "startLine": 9,
+          "endLine": 23,
+          "params": ["position"],
+          "returnType": "string[]"
+        }
+      ],
+      "exports": [
+        { "name": "fenToPosition", "line": 1, "isDefault": false },
+        { "name": "positionToFiles", "line": 9, "isDefault": false }
+      ],
+      "callGraph": [
+        {
+          "caller": "fenToPosition",
+          "callee": "fen\n    .split(' ')[0]\n    .split('/')\n    .map((rank) => rank.replace(/[1-8]/g, (m) => '.'.repeat(parseInt(m))))\n    .join",
+          "lineNumber": 2
+        },
+        {
+          "caller": "fenToPosition",
+          "callee": "fen\n    .split(' ')[0]\n    .split('/')\n    .map",
+          "lineNumber": 2
+        },
+        {
+          "caller": "fenToPosition",
+          "callee": "fen\n    .split(' ')[0]\n    .split",
+          "lineNumber": 2
+        },
+        { "caller": "fenToPosition", "callee": "fen\n    .split", "lineNumber": 2 },
+        { "caller": "<anonymous@5:10>", "callee": "rank.replace", "lineNumber": 5 },
+        { "caller": "<anonymous@5:43>", "callee": "'.'.repeat", "lineNumber": 5 },
+        { "caller": "<anonymous@5:43>", "callee": "parseInt", "lineNumber": 5 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 2, "functionCount": 2, "classCount": 0 }
+    },
+    {
+      "path": "src/app/utils/format-date.util.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 6,
+      "functions": [
+        {
+          "name": "formatDate",
+          "startLine": 1,
+          "endLine": 6,
+          "params": ["date"],
+          "returnType": "string"
+        }
+      ],
+      "exports": [{ "name": "formatDate", "line": 1, "isDefault": false }],
+      "callGraph": [
+        { "caller": "formatDate", "callee": "date.getFullYear", "lineNumber": 2 },
+        {
+          "caller": "formatDate",
+          "callee": "String(date.getMonth() + 1).padStart",
+          "lineNumber": 3
+        },
+        { "caller": "formatDate", "callee": "String", "lineNumber": 3 },
+        { "caller": "formatDate", "callee": "date.getMonth", "lineNumber": 3 },
+        { "caller": "formatDate", "callee": "String(date.getDate()).padStart", "lineNumber": 4 },
+        { "caller": "formatDate", "callee": "String", "lineNumber": 4 },
+        { "caller": "formatDate", "callee": "date.getDate", "lineNumber": 4 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/utils/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 7,
+      "metrics": { "importCount": 7, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/utils/knight-moves.util.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 27,
+      "functions": [
+        {
+          "name": "knightMoves",
+          "startLine": 3,
+          "endLine": 35,
+          "params": ["square"],
+          "returnType": "Square[]"
+        }
+      ],
+      "exports": [{ "name": "knightMoves", "line": 3, "isDefault": false }],
+      "callGraph": [
+        { "caller": "knightMoves", "callee": "files.indexOf", "lineNumber": 18 },
+        { "caller": "knightMoves", "callee": "ranks.indexOf", "lineNumber": 19 },
+        { "caller": "knightMoves", "callee": "files.charAt", "lineNumber": 24 },
+        { "caller": "knightMoves", "callee": "ranks.charAt", "lineNumber": 25 },
+        { "caller": "knightMoves", "callee": "destinations.push", "lineNumber": 28 },
+        { "caller": "knightMoves", "callee": "destinations.sort", "lineNumber": 32 },
+        { "caller": "<anonymous@32:36>", "callee": "a.localeCompare", "lineNumber": 32 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/utils/neighboring-squares.util.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 27,
+      "functions": [
+        {
+          "name": "neighboringSquares",
+          "startLine": 3,
+          "endLine": 35,
+          "params": ["square"],
+          "returnType": "Square[]"
+        }
+      ],
+      "exports": [{ "name": "neighboringSquares", "line": 3, "isDefault": false }],
+      "callGraph": [
+        { "caller": "neighboringSquares", "callee": "files.indexOf", "lineNumber": 18 },
+        { "caller": "neighboringSquares", "callee": "ranks.indexOf", "lineNumber": 19 },
+        { "caller": "neighboringSquares", "callee": "files.charAt", "lineNumber": 24 },
+        { "caller": "neighboringSquares", "callee": "ranks.charAt", "lineNumber": 25 },
+        { "caller": "neighboringSquares", "callee": "neighborSquares.push", "lineNumber": 28 },
+        { "caller": "neighboringSquares", "callee": "neighborSquares.sort", "lineNumber": 32 },
+        { "caller": "<anonymous@32:42>", "callee": "a.localeCompare", "lineNumber": 32 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/utils/pawn-captures.util.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 29,
+      "functions": [
+        {
+          "name": "pawnCaptures",
+          "startLine": 3,
+          "endLine": 38,
+          "params": ["colorToMove", "squareToAttack"],
+          "returnType": "Square[]"
+        }
+      ],
+      "exports": [{ "name": "pawnCaptures", "line": 3, "isDefault": false }],
+      "callGraph": [
+        { "caller": "pawnCaptures", "callee": "files.indexOf", "lineNumber": 21 },
+        { "caller": "pawnCaptures", "callee": "ranks.indexOf", "lineNumber": 22 },
+        { "caller": "pawnCaptures", "callee": "files.charAt", "lineNumber": 27 },
+        { "caller": "pawnCaptures", "callee": "ranks.charAt", "lineNumber": 28 },
+        { "caller": "pawnCaptures", "callee": "destinations.push", "lineNumber": 31 },
+        { "caller": "pawnCaptures", "callee": "destinations.sort", "lineNumber": 35 },
+        { "caller": "<anonymous@35:36>", "callee": "a.localeCompare", "lineNumber": 35 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/utils/time-control.util.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 21,
+      "functions": [
+        {
+          "name": "mapGameToTimeControlKey",
+          "startLine": 3,
+          "endLine": 16,
+          "params": ["tc"],
+          "returnType": "string | null"
+        },
+        {
+          "name": "timeControlsToPerfType",
+          "startLine": 18,
+          "endLine": 27,
+          "params": ["timeControls"],
+          "returnType": "string | undefined"
+        }
+      ],
+      "exports": [
+        { "name": "mapGameToTimeControlKey", "line": 3, "isDefault": false },
+        { "name": "timeControlsToPerfType", "line": 18, "isDefault": false }
+      ],
+      "callGraph": [
+        {
+          "caller": "timeControlsToPerfType",
+          "callee": "Object.entries(timeControls)\n    .filter(([, enabled]) => enabled)\n    .map",
+          "lineNumber": 19
+        },
+        {
+          "caller": "timeControlsToPerfType",
+          "callee": "Object.entries(timeControls)\n    .filter",
+          "lineNumber": 19
+        },
+        { "caller": "timeControlsToPerfType", "callee": "Object.entries", "lineNumber": 19 },
+        { "caller": "timeControlsToPerfType", "callee": "Object.keys", "lineNumber": 23 },
+        { "caller": "timeControlsToPerfType", "callee": "selected.join", "lineNumber": 26 }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 2, "functionCount": 2, "classCount": 0 }
+    }
+  ],
+  "batchIndex": 7,
+  "runId": "e9360e20-b540-4d79-91e7-c59b2966bce7",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742"
+}

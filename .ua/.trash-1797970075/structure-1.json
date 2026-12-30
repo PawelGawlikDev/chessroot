@@ -1,0 +1,1524 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 22,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": { "succeeded": 22, "failed": 0 },
+    "callGraph": { "succeeded": 22, "failed": 0, "skipped": 0 }
+  },
+  "sourceHashes": {
+    "src/app/achievements/avoid-the-flag-checkmate.ts": "c33d89c94d1570ee27518e3d877a18fa163ce1fbd2a2ae2fe7efee419cae983b",
+    "src/app/achievements/block-check-with-checkmate.ts": "4be57e7e50a73da05258b3a4a492101554f235ea105310d352badd83b174da64",
+    "src/app/achievements/castle-fork.ts": "aa32d2c9f4b583e694c99816fbab4131333fda911e720e870d523ed30654bd92",
+    "src/app/achievements/checkmate-at-move-number.ts": "ad583529da8599f22da42e4d7b4eb0ce14df0b1fc159cb35b83925caa94865d7",
+    "src/app/achievements/consecutive-captures.ts": "0192b38070c99abb1f30441264984297b55603d466b2dbbd4aef1b3b6d00a9b6",
+    "src/app/achievements/dirty-wins.ts": "9d429a4b34e3ec5129b29099ef5f7d3a12b6540f152c76a29fc79d8b55eb89bb",
+    "src/app/achievements/double-check-checkmate.ts": "4aa98db45e1ad9dca2f3a09b068b9484e31727bde8aeced9eba4c08a3f53f91f",
+    "src/app/achievements/first-capture.ts": "e74d9135c03187f9151aee4a222d47ae641d9197dc0d5e9d242a5fdb09722669",
+    "src/app/achievements/game-checks.ts": "208835b7099ca4394e48c0e56f4837a8022bfbd1b27e17b99febf6aa857ea9bc",
+    "src/app/achievements/index.ts": "f23d7d3d62b912734ade045c013d0d40f5b755fe7e76cf1f232124ea784cbc1b",
+    "src/app/achievements/lefong-trap.ts": "0342f58bea46938e54953558cca611d8ca16409031122289c5677fbca3c39973",
+    "src/app/achievements/metadata.ts": "a4b857e7be162cf9aaba3c29ee2f8fbb1ad81e611c07cfa4f326503e1031b383",
+    "src/app/achievements/mona-lisa-checkmate.ts": "5dd8d5f5b35ed09e33c0b76abb944e831c5d88fac860f9d83362127bbc27e6e1",
+    "src/app/achievements/move-checks.ts": "17c74788e7ad4083c3d4d7adeb64d0a46ac4f87849c79c8be9f46400115d1d43",
+    "src/app/achievements/oh-no-my-queen.ts": "317b2179b4d545350a1edab3ece80da18626618c04d4cbaa255e15bc7a9bef1d",
+    "src/app/achievements/pawn-storm-opening.ts": "d8da68e5ea6d58aea13ac4563053b458370bdd16ba80c1e8d5bca4b3f77bc397",
+    "src/app/achievements/piece-structures.ts": "5afcf5922440db0c92c505801e7944193d901f2acb2105e7757d280d0fbd0035",
+    "src/app/achievements/rosen-trap.ts": "5d95afb4e76c9da0cbceae9903631d0effdf6bd278ececed7d00ccaefa2eebe4",
+    "src/app/achievements/royal-family-fork.ts": "5edf75bde8979485111604f0b95e36874fa2f7bd13c1ad71cb3864582613de7d",
+    "src/app/achievements/smothered-mate.ts": "811bfc25cff6f33dc611bd4cff4c24b7c014e35dfbf7e2f81718988be93e1973",
+    "src/app/achievements/types.ts": "a69438fc9c88ebfc02ce8698813dc20fd91fb1491336f118c8e9a0e225071d73",
+    "src/app/services/game-checker.service.ts": "25d03722c9f4ab5141f39b1136d64efb902cff82cc54f77ad0c65e0f6d4078c1"
+  },
+  "results": [
+    {
+      "path": "src/app/achievements/avoid-the-flag-checkmate.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 40,
+      "functions": [
+        {
+          "name": "checkmateWithTenthSecondLeft",
+          "startLine": 5,
+          "endLine": 27,
+          "params": ["game"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "avoidTheFlagCheckmate",
+          "startLine": 29,
+          "endLine": 51,
+          "params": ["game"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [
+        { "name": "checkmateWithTenthSecondLeft", "line": 5, "isDefault": false },
+        { "name": "avoidTheFlagCheckmate", "line": 29, "isDefault": false }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 2, "functionCount": 2, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/block-check-with-checkmate.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 22,
+      "functions": [
+        {
+          "name": "blockCheckWithCheckmate",
+          "startLine": 5,
+          "endLine": 26,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [{ "name": "blockCheckWithCheckmate", "line": 5, "isDefault": false }],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/castle-fork.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 33,
+      "functions": [
+        {
+          "name": "castleFork",
+          "startLine": 5,
+          "endLine": 40,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [{ "name": "castleFork", "line": 5, "isDefault": false }],
+      "callGraph": [
+        { "caller": "castleFork", "callee": "moves.findIndex", "lineNumber": 7 },
+        {
+          "caller": "<anonymous@7:41>",
+          "callee": "move.notation.notation.endsWith",
+          "lineNumber": 8
+        },
+        { "caller": "castleFork", "callee": "parseInt", "lineNumber": 16 },
+        {
+          "caller": "castleFork",
+          "callee": "moves[moveNumber].notation.notation.endsWith",
+          "lineNumber": 26
+        }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/checkmate-at-move-number.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 14,
+      "functions": [
+        {
+          "name": "checkmateAtMoveNumber",
+          "startLine": 5,
+          "endLine": 18,
+          "params": ["moves", "moveNumber"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [{ "name": "checkmateAtMoveNumber", "line": 5, "isDefault": false }],
+      "callGraph": [{ "caller": "checkmateAtMoveNumber", "callee": "Math.ceil", "lineNumber": 8 }],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/consecutive-captures.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 51,
+      "functions": [
+        {
+          "name": "consecutiveCapturesAnySquare",
+          "startLine": 11,
+          "endLine": 28,
+          "params": ["moves", "count"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "consecutiveCapturesSameSquare",
+          "startLine": 30,
+          "endLine": 61,
+          "params": ["moves", "count"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [
+        { "name": "consecutiveCapturesAnySquare", "line": 11, "isDefault": false },
+        { "name": "consecutiveCapturesSameSquare", "line": 30, "isDefault": false }
+      ],
+      "callGraph": [
+        {
+          "caller": "consecutiveCapturesAnySquare",
+          "callee": "moves.map((move) => (move.notation.strike === 'x' ? 'x' : '.')).join",
+          "lineNumber": 12
+        },
+        { "caller": "consecutiveCapturesAnySquare", "callee": "moves.map", "lineNumber": 12 },
+        {
+          "caller": "consecutiveCapturesAnySquare",
+          "callee": "captures.includes",
+          "lineNumber": 14
+        },
+        { "caller": "consecutiveCapturesAnySquare", "callee": "'x'.repeat", "lineNumber": 14 },
+        {
+          "caller": "consecutiveCapturesAnySquare",
+          "callee": "captures.indexOf",
+          "lineNumber": 18
+        },
+        { "caller": "consecutiveCapturesAnySquare", "callee": "'x'.repeat", "lineNumber": 18 },
+        {
+          "caller": "consecutiveCapturesAnySquare",
+          "callee": "captures.indexOf",
+          "lineNumber": 22
+        },
+        { "caller": "consecutiveCapturesAnySquare", "callee": "'x'.repeat", "lineNumber": 22 },
+        {
+          "caller": "consecutiveCapturesSameSquare",
+          "callee": "moves\n    .map((move, index) => {\n      let previousIndex = Math.max(index - 1, 0);\n\n      const currentDestinationSquare = move.notation.col + move.notation.row;\n      const previousDestinationSquare =\n        moves[previousIndex].notation.col + moves[previousIndex].notation.row;\n\n      if (move.notation.strike === 'x' && currentDestinationSquare === previousDestinationSquare) {\n        return 'x';\n      } else {\n        return '.';\n      }\n    })\n    .join",
+          "lineNumber": 31
+        },
+        {
+          "caller": "consecutiveCapturesSameSquare",
+          "callee": "moves\n    .map",
+          "lineNumber": 31
+        },
+        { "caller": "<anonymous@32:10>", "callee": "Math.max", "lineNumber": 33 },
+        {
+          "caller": "consecutiveCapturesSameSquare",
+          "callee": "captures.includes",
+          "lineNumber": 47
+        },
+        { "caller": "consecutiveCapturesSameSquare", "callee": "'x'.repeat", "lineNumber": 47 },
+        {
+          "caller": "consecutiveCapturesSameSquare",
+          "callee": "captures.indexOf",
+          "lineNumber": 51
+        },
+        { "caller": "consecutiveCapturesSameSquare", "callee": "'x'.repeat", "lineNumber": 51 },
+        {
+          "caller": "consecutiveCapturesSameSquare",
+          "callee": "captures.indexOf",
+          "lineNumber": 55
+        },
+        { "caller": "consecutiveCapturesSameSquare", "callee": "'x'.repeat", "lineNumber": 55 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 2, "functionCount": 2, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/dirty-wins.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 89,
+      "nonEmptyLines": 67,
+      "functions": [
+        {
+          "name": "flagOpponentWhoHadMateInOne",
+          "startLine": 9,
+          "endLine": 28,
+          "params": ["game", "moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "winInsufficientMaterial",
+          "startLine": 30,
+          "endLine": 56,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "clutchPawn",
+          "startLine": 58,
+          "endLine": 89,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [
+        { "name": "flagOpponentWhoHadMateInOne", "line": 9, "isDefault": false },
+        { "name": "winInsufficientMaterial", "line": 30, "isDefault": false },
+        { "name": "clutchPawn", "line": 58, "isDefault": false }
+      ],
+      "callGraph": [
+        { "caller": "flagOpponentWhoHadMateInOne", "callee": "chessJs.loadPgn", "lineNumber": 15 },
+        {
+          "caller": "flagOpponentWhoHadMateInOne",
+          "callee": "moves.map((move) => move.notation.notation).join",
+          "lineNumber": 15
+        },
+        { "caller": "flagOpponentWhoHadMateInOne", "callee": "moves.map", "lineNumber": 15 },
+        {
+          "caller": "flagOpponentWhoHadMateInOne",
+          "callee": "chessJs.moves({ verbose: true }).filter",
+          "lineNumber": 17
+        },
+        { "caller": "flagOpponentWhoHadMateInOne", "callee": "chessJs.moves", "lineNumber": 17 },
+        { "caller": "<anonymous@17:61>", "callee": "move.san.endsWith", "lineNumber": 17 },
+        { "caller": "winInsufficientMaterial", "callee": "fenToPosition", "lineNumber": 35 },
+        { "caller": "winInsufficientMaterial", "callee": "position.replace", "lineNumber": 40 },
+        { "caller": "winInsufficientMaterial", "callee": "position.replace", "lineNumber": 42 },
+        {
+          "caller": "winInsufficientMaterial",
+          "callee": "piecesRemaining.toLowerCase",
+          "lineNumber": 45
+        },
+        { "caller": "clutchPawn", "callee": "fenToPosition", "lineNumber": 63 },
+        { "caller": "clutchPawn", "callee": "position.replace", "lineNumber": 68 },
+        { "caller": "clutchPawn", "callee": "position.replace", "lineNumber": 70 },
+        { "caller": "clutchPawn", "callee": "winnerPiecesRemaining.toLowerCase", "lineNumber": 74 },
+        { "caller": "clutchPawn", "callee": "Math.abs", "lineNumber": 78 },
+        { "caller": "clutchPawn", "callee": "calculateMaterialImbalance", "lineNumber": 78 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 3, "functionCount": 3, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/double-check-checkmate.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 129,
+      "nonEmptyLines": 116,
+      "functions": [
+        {
+          "name": "isPathClear",
+          "startLine": 11,
+          "endLine": 28,
+          "params": ["board", "fromR", "fromC", "toR", "toC"],
+          "returnType": "boolean"
+        },
+        {
+          "name": "doubleCheckCheckmate",
+          "startLine": 30,
+          "endLine": 129,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [{ "name": "doubleCheckCheckmate", "line": 30, "isDefault": false }],
+      "callGraph": [
+        { "caller": "isPathClear", "callee": "Math.sign", "lineNumber": 18 },
+        { "caller": "isPathClear", "callee": "Math.sign", "lineNumber": 19 },
+        { "caller": "doubleCheckCheckmate", "callee": "captureException", "lineNumber": 39 },
+        { "caller": "doubleCheckCheckmate", "callee": "chess.board", "lineNumber": 45 },
+        { "caller": "doubleCheckCheckmate", "callee": "chess.turn", "lineNumber": 46 },
+        { "caller": "doubleCheckCheckmate", "callee": "Math.abs", "lineNumber": 82 },
+        { "caller": "doubleCheckCheckmate", "callee": "Math.abs", "lineNumber": 82 },
+        { "caller": "doubleCheckCheckmate", "callee": "Math.abs", "lineNumber": 83 },
+        { "caller": "doubleCheckCheckmate", "callee": "Math.abs", "lineNumber": 83 },
+        { "caller": "doubleCheckCheckmate", "callee": "Math.abs", "lineNumber": 89 },
+        { "caller": "doubleCheckCheckmate", "callee": "Math.abs", "lineNumber": 89 },
+        { "caller": "doubleCheckCheckmate", "callee": "Math.abs", "lineNumber": 90 },
+        { "caller": "doubleCheckCheckmate", "callee": "isPathClear", "lineNumber": 91 },
+        { "caller": "doubleCheckCheckmate", "callee": "isPathClear", "lineNumber": 99 },
+        { "caller": "doubleCheckCheckmate", "callee": "Math.abs", "lineNumber": 105 },
+        { "caller": "doubleCheckCheckmate", "callee": "Math.abs", "lineNumber": 105 },
+        { "caller": "doubleCheckCheckmate", "callee": "isPathClear", "lineNumber": 107 },
+        { "caller": "doubleCheckCheckmate", "callee": "Math.abs", "lineNumber": 112 },
+        { "caller": "doubleCheckCheckmate", "callee": "Math.abs", "lineNumber": 112 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 2, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/first-capture.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 42,
+      "nonEmptyLines": 36,
+      "functions": [
+        {
+          "name": "getMoveNumberOfFirstCapture",
+          "startLine": 5,
+          "endLine": 7,
+          "params": ["moves"],
+          "returnType": "number"
+        },
+        {
+          "name": "noCapturesBeforeMoveNumber",
+          "startLine": 9,
+          "endLine": 42,
+          "params": ["moves", "beforeMoveNumber"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [
+        { "name": "getMoveNumberOfFirstCapture", "line": 5, "isDefault": false },
+        { "name": "noCapturesBeforeMoveNumber", "line": 9, "isDefault": false }
+      ],
+      "callGraph": [
+        { "caller": "getMoveNumberOfFirstCapture", "callee": "moves.findIndex", "lineNumber": 6 },
+        {
+          "caller": "noCapturesBeforeMoveNumber",
+          "callee": "getMoveNumberOfFirstCapture",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 2, "functionCount": 2, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/game-checks.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 139,
+      "nonEmptyLines": 112,
+      "functions": [
+        {
+          "name": "stalemateTricks",
+          "startLine": 7,
+          "endLine": 37,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "bishopAndKnightMate",
+          "startLine": 39,
+          "endLine": 67,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "specificPieceComboMate",
+          "startLine": 69,
+          "endLine": 99,
+          "params": ["game", "fen", "pieces"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "singleBishopMate",
+          "startLine": 101,
+          "endLine": 103,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "singleKnightMate",
+          "startLine": 105,
+          "endLine": 107,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "twoBishopMate",
+          "startLine": 109,
+          "endLine": 111,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "fourKnightMate",
+          "startLine": 113,
+          "endLine": 115,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "fourKnightCubeMate",
+          "startLine": 117,
+          "endLine": 127,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "sixKnightRectangleMate",
+          "startLine": 129,
+          "endLine": 139,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [
+        { "name": "stalemateTricks", "line": 7, "isDefault": false },
+        { "name": "bishopAndKnightMate", "line": 39, "isDefault": false },
+        { "name": "singleBishopMate", "line": 101, "isDefault": false },
+        { "name": "singleKnightMate", "line": 105, "isDefault": false },
+        { "name": "twoBishopMate", "line": 109, "isDefault": false },
+        { "name": "fourKnightMate", "line": 113, "isDefault": false },
+        { "name": "fourKnightCubeMate", "line": 117, "isDefault": false },
+        { "name": "sixKnightRectangleMate", "line": 129, "isDefault": false }
+      ],
+      "callGraph": [
+        { "caller": "stalemateTricks", "callee": "fenToPosition", "lineNumber": 12 },
+        { "caller": "stalemateTricks", "callee": "Math.abs", "lineNumber": 13 },
+        { "caller": "stalemateTricks", "callee": "calculateMaterialImbalance", "lineNumber": 13 },
+        { "caller": "stalemateTricks", "callee": "fen.split", "lineNumber": 18 },
+        { "caller": "stalemateTricks", "callee": "/b/i.exec", "lineNumber": 24 },
+        { "caller": "stalemateTricks", "callee": "position.replace", "lineNumber": 24 },
+        { "caller": "stalemateTricks", "callee": "fen.split", "lineNumber": 31 },
+        { "caller": "bishopAndKnightMate", "callee": "fenToPosition", "lineNumber": 44 },
+        {
+          "caller": "bishopAndKnightMate",
+          "callee": "position\n    .replace(/[k.]/gi, '')\n    .split('')\n    .sort((a, b) => a.localeCompare(b))\n    .join",
+          "lineNumber": 46
+        },
+        {
+          "caller": "bishopAndKnightMate",
+          "callee": "position\n    .replace(/[k.]/gi, '')\n    .split('')\n    .sort",
+          "lineNumber": 46
+        },
+        {
+          "caller": "bishopAndKnightMate",
+          "callee": "position\n    .replace(/[k.]/gi, '')\n    .split",
+          "lineNumber": 46
+        },
+        { "caller": "bishopAndKnightMate", "callee": "position\n    .replace", "lineNumber": 46 },
+        { "caller": "<anonymous@49:11>", "callee": "a.localeCompare", "lineNumber": 49 },
+        { "caller": "specificPieceComboMate", "callee": "fenToPosition", "lineNumber": 74 },
+        {
+          "caller": "specificPieceComboMate",
+          "callee": "position\n    .replace(/[k.]/gi, '')\n    .split('')\n    .sort((a, b) => a.localeCompare(b))\n    .join",
+          "lineNumber": 76
+        },
+        {
+          "caller": "specificPieceComboMate",
+          "callee": "position\n    .replace(/[k.]/gi, '')\n    .split('')\n    .sort",
+          "lineNumber": 76
+        },
+        {
+          "caller": "specificPieceComboMate",
+          "callee": "position\n    .replace(/[k.]/gi, '')\n    .split",
+          "lineNumber": 76
+        },
+        {
+          "caller": "specificPieceComboMate",
+          "callee": "position\n    .replace",
+          "lineNumber": 76
+        },
+        { "caller": "<anonymous@79:11>", "callee": "a.localeCompare", "lineNumber": 79 },
+        {
+          "caller": "specificPieceComboMate",
+          "callee": "piecesRemaining.replace",
+          "lineNumber": 81
+        },
+        {
+          "caller": "specificPieceComboMate",
+          "callee": "piecesRemaining.replace",
+          "lineNumber": 82
+        },
+        { "caller": "specificPieceComboMate", "callee": "pieces.toUpperCase", "lineNumber": 84 },
+        { "caller": "specificPieceComboMate", "callee": "pieces.toLowerCase", "lineNumber": 90 },
+        { "caller": "singleBishopMate", "callee": "specificPieceComboMate", "lineNumber": 102 },
+        { "caller": "singleKnightMate", "callee": "specificPieceComboMate", "lineNumber": 106 },
+        { "caller": "twoBishopMate", "callee": "specificPieceComboMate", "lineNumber": 110 },
+        { "caller": "fourKnightMate", "callee": "specificPieceComboMate", "lineNumber": 114 },
+        { "caller": "fourKnightCubeMate", "callee": "knightCube", "lineNumber": 122 },
+        { "caller": "fourKnightCubeMate", "callee": "specificPieceComboMate", "lineNumber": 123 },
+        { "caller": "sixKnightRectangleMate", "callee": "knightRectangle", "lineNumber": 134 },
+        {
+          "caller": "sixKnightRectangleMate",
+          "callee": "specificPieceComboMate",
+          "lineNumber": 135
+        }
+      ],
+      "metrics": { "importCount": 2, "exportCount": 8, "functionCount": 9, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 20,
+      "metrics": { "importCount": 20, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/lefong-trap.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 89,
+      "nonEmptyLines": 76,
+      "functions": [
+        {
+          "name": "lefongTrap",
+          "startLine": 6,
+          "endLine": 89,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [{ "name": "lefongTrap", "line": 6, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "lefongTrap",
+          "callee": "moves\n      .slice(0, 10 * 2)\n      .some",
+          "lineNumber": 9
+        },
+        { "caller": "lefongTrap", "callee": "moves\n      .slice", "lineNumber": 9 },
+        {
+          "caller": "<anonymous@11:13>",
+          "callee": "['Bxg7', 'Bxg2', 'Bxb7', 'Bxb2'].includes",
+          "lineNumber": 11
+        },
+        { "caller": "lefongTrap", "callee": "chessJs.loadPgn", "lineNumber": 17 },
+        {
+          "caller": "lefongTrap",
+          "callee": "moves.map((move) => move.notation.notation).join",
+          "lineNumber": 17
+        },
+        { "caller": "lefongTrap", "callee": "moves.map", "lineNumber": 17 },
+        { "caller": "lefongTrap", "callee": "chessJs.history", "lineNumber": 19 },
+        { "caller": "lefongTrap", "callee": "parseInt", "lineNumber": 22 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/metadata.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 275,
+      "nonEmptyLines": 273,
+      "exports": [
+        { "name": "ACHIEVEMENTS_METADATA", "line": 7, "isDefault": false },
+        { "name": "ACHIEVEMENT_CATEGORIES", "line": 267, "isDefault": false }
+      ],
+      "metrics": { "importCount": 0, "exportCount": 2, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/mona-lisa-checkmate.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 15,
+      "functions": [
+        {
+          "name": "monaLisaCheckmate",
+          "startLine": 5,
+          "endLine": 19,
+          "params": ["game", "fen"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [{ "name": "monaLisaCheckmate", "line": 5, "isDefault": false }],
+      "callGraph": [
+        { "caller": "monaLisaCheckmate", "callee": "fen.startsWith", "lineNumber": 10 },
+        { "caller": "monaLisaCheckmate", "callee": "fen.startsWith", "lineNumber": 10 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/move-checks.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 226,
+      "nonEmptyLines": 188,
+      "functions": [
+        {
+          "name": "castleAfterMove40",
+          "startLine": 6,
+          "endLine": 31,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "pawnCheckmate",
+          "startLine": 33,
+          "endLine": 51,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "g5mate",
+          "startLine": 53,
+          "endLine": 70,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "knightCornerMate",
+          "startLine": 72,
+          "endLine": 92,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "enPassantCheckmate",
+          "startLine": 94,
+          "endLine": 121,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "castleKingsideWithCheckmate",
+          "startLine": 123,
+          "endLine": 135,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "castleQueensideWithCheckmate",
+          "startLine": 137,
+          "endLine": 149,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "checkmateWithKing",
+          "startLine": 151,
+          "endLine": 168,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "promoteToBishopCheckmate",
+          "startLine": 170,
+          "endLine": 182,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "promoteToKnightCheckmate",
+          "startLine": 184,
+          "endLine": 196,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "promotePawnBeforeMoveNumber",
+          "startLine": 198,
+          "endLine": 226,
+          "params": ["moves", "beforeMove"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [
+        { "name": "castleAfterMove40", "line": 6, "isDefault": false },
+        { "name": "pawnCheckmate", "line": 33, "isDefault": false },
+        { "name": "g5mate", "line": 53, "isDefault": false },
+        { "name": "knightCornerMate", "line": 72, "isDefault": false },
+        { "name": "enPassantCheckmate", "line": 94, "isDefault": false },
+        { "name": "castleKingsideWithCheckmate", "line": 123, "isDefault": false },
+        { "name": "castleQueensideWithCheckmate", "line": 137, "isDefault": false },
+        { "name": "checkmateWithKing", "line": 151, "isDefault": false },
+        { "name": "promoteToBishopCheckmate", "line": 170, "isDefault": false },
+        { "name": "promoteToKnightCheckmate", "line": 184, "isDefault": false },
+        { "name": "promotePawnBeforeMoveNumber", "line": 198, "isDefault": false }
+      ],
+      "callGraph": [
+        { "caller": "castleAfterMove40", "callee": "moves.findIndex", "lineNumber": 9 },
+        {
+          "caller": "<anonymous@9:37>",
+          "callee": "move.notation.notation.includes",
+          "lineNumber": 10
+        },
+        { "caller": "castleAfterMove40", "callee": "moves.findIndex", "lineNumber": 12 },
+        {
+          "caller": "<anonymous@12:37>",
+          "callee": "move.notation.notation.includes",
+          "lineNumber": 13
+        },
+        { "caller": "castleAfterMove40", "callee": "result.push", "lineNumber": 17 },
+        { "caller": "castleAfterMove40", "callee": "result.push", "lineNumber": 24 },
+        {
+          "caller": "pawnCheckmate",
+          "callee": "lastMove.notation.notation.includes",
+          "lineNumber": 40
+        },
+        { "caller": "knightCornerMate", "callee": "corners.includes", "lineNumber": 81 },
+        { "caller": "enPassantCheckmate", "callee": "chessJs.loadPgn", "lineNumber": 107 },
+        {
+          "caller": "enPassantCheckmate",
+          "callee": "moves.map((move) => move.notation.notation).join",
+          "lineNumber": 107
+        },
+        { "caller": "enPassantCheckmate", "callee": "moves.map", "lineNumber": 107 },
+        { "caller": "enPassantCheckmate", "callee": "chessJs.history", "lineNumber": 109 },
+        {
+          "caller": "enPassantCheckmate",
+          "callee": "chessJsLastMove.flags.includes",
+          "lineNumber": 111
+        },
+        {
+          "caller": "checkmateWithKing",
+          "callee": "lastMove.notation.notation.endsWith",
+          "lineNumber": 158
+        },
+        { "caller": "promotePawnBeforeMoveNumber", "callee": "moves.findIndex", "lineNumber": 202 },
+        { "caller": "promotePawnBeforeMoveNumber", "callee": "moves.findIndex", "lineNumber": 205 },
+        { "caller": "promotePawnBeforeMoveNumber", "callee": "result.push", "lineNumber": 212 },
+        { "caller": "promotePawnBeforeMoveNumber", "callee": "result.push", "lineNumber": 219 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 11, "functionCount": 11, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/oh-no-my-queen.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 49,
+      "functions": [
+        {
+          "name": "ohNoMyQueen",
+          "startLine": 8,
+          "endLine": 63,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [{ "name": "ohNoMyQueen", "line": 8, "isDefault": false }],
+      "callGraph": [
+        { "caller": "ohNoMyQueen", "callee": "moves.some", "lineNumber": 17 },
+        { "caller": "ohNoMyQueen", "callee": "chessJs.loadPgn", "lineNumber": 22 },
+        {
+          "caller": "ohNoMyQueen",
+          "callee": "moves.map((move) => move.notation.notation).join",
+          "lineNumber": 22
+        },
+        { "caller": "ohNoMyQueen", "callee": "moves.map", "lineNumber": 22 },
+        { "caller": "ohNoMyQueen", "callee": "chessJs.history", "lineNumber": 24 },
+        { "caller": "ohNoMyQueen", "callee": "parseInt", "lineNumber": 27 },
+        {
+          "caller": "ohNoMyQueen",
+          "callee": "chessJsMoves[moveNumber + 1].san.endsWith",
+          "lineNumber": 38
+        },
+        {
+          "caller": "ohNoMyQueen",
+          "callee": "chessJsMoves[moveNumber + 3].san.endsWith",
+          "lineNumber": 39
+        },
+        {
+          "caller": "ohNoMyQueen",
+          "callee": "chessJsMoves[moveNumber + 5].san.endsWith",
+          "lineNumber": 40
+        },
+        { "caller": "ohNoMyQueen", "callee": "fenToPosition", "lineNumber": 42 },
+        { "caller": "ohNoMyQueen", "callee": "chessJs.fen", "lineNumber": 42 },
+        { "caller": "ohNoMyQueen", "callee": "position.includes", "lineNumber": 45 },
+        { "caller": "ohNoMyQueen", "callee": "position.includes", "lineNumber": 46 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/pawn-storm-opening.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 31,
+      "nonEmptyLines": 25,
+      "functions": [
+        {
+          "name": "pawnStormOpening",
+          "startLine": 7,
+          "endLine": 31,
+          "params": ["game", "moves"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [{ "name": "pawnStormOpening", "line": 7, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "pawnStormOpening",
+          "callee": "moves\n    .filter(function (move) {\n      return move.turn === game.result.winner![0];\n    })\n    .map",
+          "lineNumber": 12
+        },
+        { "caller": "pawnStormOpening", "callee": "moves\n    .filter", "lineNumber": 12 },
+        { "caller": "pawnStormOpening", "callee": "winnersMoves.indexOf", "lineNumber": 20 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/piece-structures.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 443,
+      "nonEmptyLines": 389,
+      "functions": [
+        {
+          "name": "quadrupledPawns",
+          "startLine": 5,
+          "endLine": 22,
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "sixPawnsInTheSameFile",
+          "startLine": 24,
+          "endLine": 38,
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "pawnCube",
+          "startLine": 40,
+          "endLine": 60,
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "pawnCubeCenter",
+          "startLine": 62,
+          "endLine": 77,
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "pawnX",
+          "startLine": 79,
+          "endLine": 99,
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "knightCube",
+          "startLine": 101,
+          "endLine": 121,
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "knightRectangle",
+          "startLine": 123,
+          "endLine": 159,
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "pawnDiamond",
+          "startLine": 161,
+          "endLine": 181,
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "pawnDiamondSolid",
+          "startLine": 183,
+          "endLine": 203,
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "doublePawnDiamond",
+          "startLine": 205,
+          "endLine": 233,
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "connectEightOnRank",
+          "startLine": 235,
+          "endLine": 255,
+          "params": ["fen", "rank"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "_convertPositionToDiagonalStringA1toH8",
+          "startLine": 257,
+          "endLine": 324,
+          "params": ["position"]
+        },
+        {
+          "name": "_convertPositionToDiagonalStringH1toA8",
+          "startLine": 326,
+          "endLine": 393,
+          "params": ["position"]
+        },
+        {
+          "name": "connectDiagonally",
+          "startLine": 395,
+          "endLine": 416,
+          "params": ["fen", "times"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "pawnTrapezoid",
+          "startLine": 418,
+          "endLine": 443,
+          "params": ["fen"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [
+        { "name": "quadrupledPawns", "line": 5, "isDefault": false },
+        { "name": "sixPawnsInTheSameFile", "line": 24, "isDefault": false },
+        { "name": "pawnCube", "line": 40, "isDefault": false },
+        { "name": "pawnCubeCenter", "line": 62, "isDefault": false },
+        { "name": "pawnX", "line": 79, "isDefault": false },
+        { "name": "knightCube", "line": 101, "isDefault": false },
+        { "name": "knightRectangle", "line": 123, "isDefault": false },
+        { "name": "pawnDiamond", "line": 161, "isDefault": false },
+        { "name": "pawnDiamondSolid", "line": 183, "isDefault": false },
+        { "name": "doublePawnDiamond", "line": 205, "isDefault": false },
+        { "name": "connectEightOnRank", "line": 235, "isDefault": false },
+        { "name": "connectDiagonally", "line": 395, "isDefault": false },
+        { "name": "pawnTrapezoid", "line": 418, "isDefault": false }
+      ],
+      "callGraph": [
+        { "caller": "quadrupledPawns", "callee": "fenToPosition", "lineNumber": 6 },
+        { "caller": "quadrupledPawns", "callee": "positionToFiles", "lineNumber": 9 },
+        { "caller": "quadrupledPawns", "callee": "file.match", "lineNumber": 10 },
+        { "caller": "quadrupledPawns", "callee": "result.push", "lineNumber": 11 },
+        { "caller": "quadrupledPawns", "callee": "file.match", "lineNumber": 14 },
+        { "caller": "quadrupledPawns", "callee": "result.push", "lineNumber": 15 },
+        { "caller": "sixPawnsInTheSameFile", "callee": "fenToPosition", "lineNumber": 25 },
+        {
+          "caller": "sixPawnsInTheSameFile",
+          "callee": "/p([a-z.]{7})p([a-z.]{7})p([a-z.]{7})p([a-z.]{7})p([a-z.]{7})p/i.exec",
+          "lineNumber": 26
+        },
+        { "caller": "pawnCube", "callee": "fenToPosition", "lineNumber": 41 },
+        { "caller": "pawnCube", "callee": "/PP([A-Za-z.]{6})PP/.exec", "lineNumber": 45 },
+        { "caller": "pawnCube", "callee": "result.push", "lineNumber": 47 },
+        { "caller": "pawnCube", "callee": "/pp([A-Za-z.]{6})pp/.exec", "lineNumber": 52 },
+        { "caller": "pawnCube", "callee": "result.push", "lineNumber": 54 },
+        { "caller": "pawnCubeCenter", "callee": "fenToPosition", "lineNumber": 63 },
+        {
+          "caller": "pawnCubeCenter",
+          "callee": "/^([A-Za-z.]{27})PP([A-Za-z.]{6})PP/.exec",
+          "lineNumber": 66
+        },
+        { "caller": "pawnCubeCenter", "callee": "result.push", "lineNumber": 67 },
+        {
+          "caller": "pawnCubeCenter",
+          "callee": "/^([A-Za-z.]{27})pp([A-Za-z.]{6})pp/.exec",
+          "lineNumber": 70
+        },
+        { "caller": "pawnCubeCenter", "callee": "result.push", "lineNumber": 71 },
+        { "caller": "pawnX", "callee": "fenToPosition", "lineNumber": 80 },
+        {
+          "caller": "pawnX",
+          "callee": "/P([A-Za-z.])P([A-Za-z.]{6})P([A-Za-z.]{6})P([A-Za-z.])P/.exec",
+          "lineNumber": 84
+        },
+        { "caller": "pawnX", "callee": "result.push", "lineNumber": 86 },
+        {
+          "caller": "pawnX",
+          "callee": "/p([A-Za-z.])p([A-Za-z.]{6})p([A-Za-z.]{6})p([A-Za-z.])p/.exec",
+          "lineNumber": 91
+        },
+        { "caller": "pawnX", "callee": "result.push", "lineNumber": 93 },
+        { "caller": "knightCube", "callee": "fenToPosition", "lineNumber": 102 },
+        { "caller": "knightCube", "callee": "/NN([A-Za-z.]{6})NN/.exec", "lineNumber": 106 },
+        { "caller": "knightCube", "callee": "result.push", "lineNumber": 108 },
+        { "caller": "knightCube", "callee": "/nn([A-Za-z.]{6})nn/.exec", "lineNumber": 113 },
+        { "caller": "knightCube", "callee": "result.push", "lineNumber": 115 },
+        { "caller": "knightRectangle", "callee": "fenToPosition", "lineNumber": 124 },
+        { "caller": "knightRectangle", "callee": "/NNN([A-Za-z.]{5})NNN/.exec", "lineNumber": 129 },
+        { "caller": "knightRectangle", "callee": "result.push", "lineNumber": 131 },
+        { "caller": "knightRectangle", "callee": "/nnn([A-Za-z.]{5})nnn/.exec", "lineNumber": 136 },
+        { "caller": "knightRectangle", "callee": "result.push", "lineNumber": 138 },
+        {
+          "caller": "knightRectangle",
+          "callee": "/NN([A-Za-z.]{6})NN([A-Za-z.]{6})NN/.exec",
+          "lineNumber": 144
+        },
+        { "caller": "knightRectangle", "callee": "result.push", "lineNumber": 146 },
+        {
+          "caller": "knightRectangle",
+          "callee": "/nn([A-Za-z.]{6})nn([A-Za-z.]{6})nn/.exec",
+          "lineNumber": 151
+        },
+        { "caller": "knightRectangle", "callee": "result.push", "lineNumber": 153 },
+        { "caller": "pawnDiamond", "callee": "fenToPosition", "lineNumber": 162 },
+        {
+          "caller": "pawnDiamond",
+          "callee": "/P([A-Za-z.]{6})P([A-Za-z.])P([A-Za-z.]{6})P/.exec",
+          "lineNumber": 166
+        },
+        { "caller": "pawnDiamond", "callee": "result.push", "lineNumber": 168 },
+        {
+          "caller": "pawnDiamond",
+          "callee": "/p([A-Za-z.]{6})p([A-Za-z.])p([A-Za-z.]{6})p/.exec",
+          "lineNumber": 173
+        },
+        { "caller": "pawnDiamond", "callee": "result.push", "lineNumber": 175 },
+        { "caller": "pawnDiamondSolid", "callee": "fenToPosition", "lineNumber": 184 },
+        {
+          "caller": "pawnDiamondSolid",
+          "callee": "/P([A-Za-z.]{6})PPP([A-Za-z.]{6})P/.exec",
+          "lineNumber": 188
+        },
+        { "caller": "pawnDiamondSolid", "callee": "result.push", "lineNumber": 190 },
+        {
+          "caller": "pawnDiamondSolid",
+          "callee": "/p([A-Za-z.]{6})ppp([A-Za-z.]{6})p/.exec",
+          "lineNumber": 195
+        },
+        { "caller": "pawnDiamondSolid", "callee": "result.push", "lineNumber": 197 },
+        { "caller": "doublePawnDiamond", "callee": "fenToPosition", "lineNumber": 206 },
+        { "caller": "doublePawnDiamond", "callee": "position.matchAll", "lineNumber": 215 },
+        { "caller": "doublePawnDiamond", "callee": "Array.from", "lineNumber": 217 },
+        { "caller": "doublePawnDiamond", "callee": "result.push", "lineNumber": 226 },
+        { "caller": "connectEightOnRank", "callee": "fenToPosition", "lineNumber": 236 },
+        { "caller": "connectEightOnRank", "callee": "position.substring", "lineNumber": 242 },
+        { "caller": "connectEightOnRank", "callee": "result.push", "lineNumber": 243 },
+        { "caller": "connectEightOnRank", "callee": "position.substring", "lineNumber": 247 },
+        { "caller": "connectEightOnRank", "callee": "result.push", "lineNumber": 249 },
+        { "caller": "connectDiagonally", "callee": "fenToPosition", "lineNumber": 396 },
+        {
+          "caller": "connectDiagonally",
+          "callee": "_convertPositionToDiagonalStringA1toH8(position).includes",
+          "lineNumber": 400
+        },
+        {
+          "caller": "connectDiagonally",
+          "callee": "_convertPositionToDiagonalStringA1toH8",
+          "lineNumber": 400
+        },
+        { "caller": "connectDiagonally", "callee": "'P'.repeat", "lineNumber": 400 },
+        {
+          "caller": "connectDiagonally",
+          "callee": "_convertPositionToDiagonalStringH1toA8(position).includes",
+          "lineNumber": 401
+        },
+        {
+          "caller": "connectDiagonally",
+          "callee": "_convertPositionToDiagonalStringH1toA8",
+          "lineNumber": 401
+        },
+        { "caller": "connectDiagonally", "callee": "'P'.repeat", "lineNumber": 401 },
+        { "caller": "connectDiagonally", "callee": "result.push", "lineNumber": 403 },
+        {
+          "caller": "connectDiagonally",
+          "callee": "_convertPositionToDiagonalStringA1toH8(position).includes",
+          "lineNumber": 407
+        },
+        {
+          "caller": "connectDiagonally",
+          "callee": "_convertPositionToDiagonalStringA1toH8",
+          "lineNumber": 407
+        },
+        { "caller": "connectDiagonally", "callee": "'p'.repeat", "lineNumber": 407 },
+        {
+          "caller": "connectDiagonally",
+          "callee": "_convertPositionToDiagonalStringH1toA8(position).includes",
+          "lineNumber": 408
+        },
+        {
+          "caller": "connectDiagonally",
+          "callee": "_convertPositionToDiagonalStringH1toA8",
+          "lineNumber": 408
+        },
+        { "caller": "connectDiagonally", "callee": "'p'.repeat", "lineNumber": 408 },
+        { "caller": "connectDiagonally", "callee": "result.push", "lineNumber": 410 },
+        { "caller": "pawnTrapezoid", "callee": "fenToPosition", "lineNumber": 419 },
+        {
+          "caller": "pawnTrapezoid",
+          "callee": "/PP([A-Za-z.]{5})P([A-Za-z.]{2})P([A-Za-z.]{3})P([A-Za-z.]{4})P/.exec",
+          "lineNumber": 424
+        },
+        { "caller": "pawnTrapezoid", "callee": "position.substring", "lineNumber": 425 },
+        { "caller": "pawnTrapezoid", "callee": "result.push", "lineNumber": 428 },
+        {
+          "caller": "pawnTrapezoid",
+          "callee": "/p([A-Za-z.]{4})p([A-Za-z.]{3})p([A-Za-z.]{2})p([A-Za-z.]{5})pp/.exec",
+          "lineNumber": 433
+        },
+        { "caller": "pawnTrapezoid", "callee": "position.substring", "lineNumber": 434 },
+        { "caller": "pawnTrapezoid", "callee": "result.push", "lineNumber": 437 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 13, "functionCount": 15, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/rosen-trap.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 60,
+      "nonEmptyLines": 51,
+      "functions": [
+        {
+          "name": "rosenTrap",
+          "startLine": 8,
+          "endLine": 60,
+          "params": ["game", "moves"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [{ "name": "rosenTrap", "line": 8, "isDefault": false }],
+      "callGraph": [
+        { "caller": "rosenTrap", "callee": "parseInt", "lineNumber": 14 },
+        {
+          "caller": "rosenTrap",
+          "callee": "moves[moveNumber].notation.notation.endsWith",
+          "lineNumber": 27
+        },
+        {
+          "caller": "rosenTrap",
+          "callee": "['b3', 'b6', 'c2', 'c7', 'f2', 'f7', 'g3', 'g6'].includes",
+          "lineNumber": 28
+        },
+        {
+          "caller": "rosenTrap",
+          "callee": "['Ka1', 'Ka8', 'Kh1', 'Kh8'].includes",
+          "lineNumber": 31
+        },
+        {
+          "caller": "rosenTrap",
+          "callee": "moves\n            .slice(0, moveNumber + 1)\n            .map((move) => move.notation.notation)\n            .join",
+          "lineNumber": 34
+        },
+        {
+          "caller": "rosenTrap",
+          "callee": "moves\n            .slice(0, moveNumber + 1)\n            .map",
+          "lineNumber": 34
+        },
+        { "caller": "rosenTrap", "callee": "moves\n            .slice", "lineNumber": 34 },
+        { "caller": "rosenTrap", "callee": "chessJs.loadPgn", "lineNumber": 40 },
+        { "caller": "rosenTrap", "callee": "chessJs.moves", "lineNumber": 41 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 1, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/royal-family-fork.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 74,
+      "nonEmptyLines": 59,
+      "functions": [
+        {
+          "name": "royalFamilyFork",
+          "startLine": 8,
+          "endLine": 63,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "pieceCanBeCaptured",
+          "startLine": 65,
+          "endLine": 74,
+          "params": ["chessJS", "square"],
+          "returnType": "boolean"
+        }
+      ],
+      "exports": [{ "name": "royalFamilyFork", "line": 8, "isDefault": false }],
+      "callGraph": [
+        { "caller": "royalFamilyFork", "callee": "chessJS.move", "lineNumber": 16 },
+        { "caller": "royalFamilyFork", "callee": "pieceCanBeCaptured", "lineNumber": 28 },
+        { "caller": "royalFamilyFork", "callee": "knightMoves", "lineNumber": 35 },
+        { "caller": "royalFamilyFork", "callee": "chessJS.get", "lineNumber": 36 },
+        { "caller": "royalFamilyFork", "callee": "piecesAttacked.push", "lineNumber": 39 },
+        { "caller": "royalFamilyFork", "callee": "piecesAttacked.filter", "lineNumber": 44 },
+        { "caller": "royalFamilyFork", "callee": "piecesAttacked.includes", "lineNumber": 51 },
+        { "caller": "royalFamilyFork", "callee": "piecesAttacked.includes", "lineNumber": 52 },
+        { "caller": "royalFamilyFork", "callee": "piecesAttacked.includes", "lineNumber": 53 },
+        { "caller": "royalFamilyFork", "callee": "result.push", "lineNumber": 55 },
+        { "caller": "royalFamilyFork", "callee": "moves.indexOf", "lineNumber": 57 },
+        { "caller": "pieceCanBeCaptured", "callee": "chessJS.moves", "lineNumber": 66 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 1, "functionCount": 2, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/smothered-mate.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 106,
+      "nonEmptyLines": 88,
+      "functions": [
+        {
+          "name": "get_piece_positions",
+          "startLine": 9,
+          "endLine": 23,
+          "params": ["chessJs", "piece"],
+          "returnType": "Square[]"
+        },
+        {
+          "name": "smotheredMate",
+          "startLine": 25,
+          "endLine": 60,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        },
+        {
+          "name": "smotheredPorkMate",
+          "startLine": 62,
+          "endLine": 106,
+          "params": ["moves"],
+          "returnType": "TrophyCheckResult"
+        }
+      ],
+      "exports": [
+        { "name": "smotheredMate", "line": 25, "isDefault": false },
+        { "name": "smotheredPorkMate", "line": 62, "isDefault": false }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_piece_positions",
+          "callee": "chessJs\n    .board()\n    .flat()\n    .map((p, index) =>\n      p !== null && p.type === piece.type && p.color === piece.color ? index : null,\n    )\n    .filter((x) => x !== null)\n    .map",
+          "lineNumber": 10
+        },
+        {
+          "caller": "get_piece_positions",
+          "callee": "chessJs\n    .board()\n    .flat()\n    .map((p, index) =>\n      p !== null && p.type === piece.type && p.color === piece.color ? index : null,\n    )\n    .filter",
+          "lineNumber": 10
+        },
+        {
+          "caller": "get_piece_positions",
+          "callee": "chessJs\n    .board()\n    .flat()\n    .map",
+          "lineNumber": 10
+        },
+        {
+          "caller": "get_piece_positions",
+          "callee": "chessJs\n    .board()\n    .flat",
+          "lineNumber": 10
+        },
+        { "caller": "get_piece_positions", "callee": "chessJs\n    .board", "lineNumber": 10 },
+        { "caller": "<anonymous@17:10>", "callee": "Math.ceil", "lineNumber": 20 },
+        { "caller": "smotheredMate", "callee": "chessJs.loadPgn", "lineNumber": 35 },
+        {
+          "caller": "smotheredMate",
+          "callee": "moves.map((move) => move.notation.notation).join",
+          "lineNumber": 35
+        },
+        { "caller": "smotheredMate", "callee": "moves.map", "lineNumber": 35 },
+        { "caller": "smotheredMate", "callee": "get_piece_positions", "lineNumber": 37 },
+        { "caller": "smotheredMate", "callee": "neighboringSquares", "lineNumber": 43 },
+        { "caller": "smotheredMate", "callee": "chessJs.get", "lineNumber": 44 },
+        { "caller": "smotheredPorkMate", "callee": "chessJs.loadPgn", "lineNumber": 75 },
+        {
+          "caller": "smotheredPorkMate",
+          "callee": "moves.map((move) => move.notation.notation).join",
+          "lineNumber": 75
+        },
+        { "caller": "smotheredPorkMate", "callee": "moves.map", "lineNumber": 75 },
+        { "caller": "smotheredPorkMate", "callee": "knightMoves", "lineNumber": 78 },
+        { "caller": "smotheredPorkMate", "callee": "chessJs.get", "lineNumber": 79 },
+        { "caller": "smotheredPorkMate", "callee": "['q', 'r'].includes", "lineNumber": 84 },
+        { "caller": "smotheredPorkMate", "callee": "pawnCaptures", "lineNumber": 92 },
+        { "caller": "smotheredPorkMate", "callee": "chessJs.get", "lineNumber": 93 },
+        { "caller": "smotheredPorkMate", "callee": "smotheredMate", "lineNumber": 101 }
+      ],
+      "metrics": { "importCount": 1, "exportCount": 2, "functionCount": 3, "classCount": 0 }
+    },
+    {
+      "path": "src/app/achievements/types.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 21,
+      "metrics": { "importCount": 0, "exportCount": 0, "functionCount": 0, "classCount": 0 }
+    },
+    {
+      "path": "src/app/services/game-checker.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 232,
+      "nonEmptyLines": 219,
+      "classes": [
+        {
+          "name": "GameCheckerService",
+          "startLine": 33,
+          "endLine": 232,
+          "methods": ["checkGame", "mergeResults"],
+          "properties": []
+        }
+      ],
+      "exports": [{ "name": "GameCheckerService", "line": 30, "isDefault": false }],
+      "callGraph": [
+        {
+          "caller": "<file>",
+          "callee": "Injectable",
+          "lineNumber": 30,
+          "callerId": "file:src/app/services/game-checker.service.ts"
+        },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 43 },
+        { "caller": "checkGame", "callee": "moveChecks.castleAfterMove40", "lineNumber": 43 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 44 },
+        { "caller": "checkGame", "callee": "moveChecks.pawnCheckmate", "lineNumber": 44 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 45 },
+        { "caller": "checkGame", "callee": "moveChecks.g5mate", "lineNumber": 45 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 46 },
+        { "caller": "checkGame", "callee": "moveChecks.enPassantCheckmate", "lineNumber": 46 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 47 },
+        {
+          "caller": "checkGame",
+          "callee": "moveChecks.castleKingsideWithCheckmate",
+          "lineNumber": 47
+        },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 48 },
+        {
+          "caller": "checkGame",
+          "callee": "moveChecks.castleQueensideWithCheckmate",
+          "lineNumber": 48
+        },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 49 },
+        { "caller": "checkGame", "callee": "moveChecks.checkmateWithKing", "lineNumber": 49 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 50 },
+        {
+          "caller": "checkGame",
+          "callee": "moveChecks.promoteToBishopCheckmate",
+          "lineNumber": 50
+        },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 51 },
+        {
+          "caller": "checkGame",
+          "callee": "moveChecks.promoteToKnightCheckmate",
+          "lineNumber": 51
+        },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 52 },
+        {
+          "caller": "checkGame",
+          "callee": "moveChecks.promotePawnBeforeMoveNumber",
+          "lineNumber": 52
+        },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 53 },
+        { "caller": "checkGame", "callee": "smotheredMate", "lineNumber": 53 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 54 },
+        { "caller": "checkGame", "callee": "smotheredPorkMate", "lineNumber": 54 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 55 },
+        { "caller": "checkGame", "callee": "blockCheckWithCheckmate", "lineNumber": 55 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 56 },
+        { "caller": "checkGame", "callee": "royalFamilyFork", "lineNumber": 56 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 57 },
+        { "caller": "checkGame", "callee": "noCapturesBeforeMoveNumber", "lineNumber": 57 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 58 },
+        { "caller": "checkGame", "callee": "rosenTrap", "lineNumber": 58 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 59 },
+        { "caller": "checkGame", "callee": "castleFork", "lineNumber": 59 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 60 },
+        { "caller": "checkGame", "callee": "avoidTheFlagCheckmate", "lineNumber": 60 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 61 },
+        { "caller": "checkGame", "callee": "checkmateWithTenthSecondLeft", "lineNumber": 61 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 62 },
+        { "caller": "checkGame", "callee": "consecutiveCapturesSameSquare", "lineNumber": 62 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 63 },
+        { "caller": "checkGame", "callee": "ohNoMyQueen", "lineNumber": 63 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 64 },
+        { "caller": "checkGame", "callee": "lefongTrap", "lineNumber": 64 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 65 },
+        {
+          "caller": "checkGame",
+          "callee": "dirtyWins.flagOpponentWhoHadMateInOne",
+          "lineNumber": 65
+        },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 66 },
+        { "caller": "checkGame", "callee": "pawnStormOpening", "lineNumber": 66 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 69 },
+        { "caller": "checkGame", "callee": "checkmateAtMoveNumber", "lineNumber": 69 },
+        { "caller": "checkGame", "callee": "chessJs.move", "lineNumber": 75 },
+        { "caller": "checkGame", "callee": "chessJs.fen", "lineNumber": 76 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 78 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 80 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 80 },
+        { "caller": "checkGame", "callee": "pieceStructures.quadrupledPawns", "lineNumber": 80 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 82 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 84 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 84 },
+        { "caller": "checkGame", "callee": "pieceStructures.pawnCube", "lineNumber": 84 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 86 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 88 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 88 },
+        { "caller": "checkGame", "callee": "pieceStructures.pawnCubeCenter", "lineNumber": 88 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 90 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 90 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 90 },
+        { "caller": "checkGame", "callee": "pieceStructures.pawnX", "lineNumber": 90 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 91 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 93 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 93 },
+        { "caller": "checkGame", "callee": "pieceStructures.pawnDiamond", "lineNumber": 93 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 95 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 97 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 97 },
+        { "caller": "checkGame", "callee": "pieceStructures.pawnDiamondSolid", "lineNumber": 97 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 99 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 101 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 101 },
+        { "caller": "checkGame", "callee": "pieceStructures.doublePawnDiamond", "lineNumber": 101 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 103 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 105 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 105 },
+        { "caller": "checkGame", "callee": "pieceStructures.knightCube", "lineNumber": 105 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 107 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 109 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 109 },
+        { "caller": "checkGame", "callee": "pieceStructures.knightRectangle", "lineNumber": 109 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 111 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 113 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 114 },
+        {
+          "caller": "checkGame",
+          "callee": "pieceStructures.connectEightOnRank",
+          "lineNumber": 115
+        },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 118 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 120 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 121 },
+        {
+          "caller": "checkGame",
+          "callee": "pieceStructures.connectEightOnRank",
+          "lineNumber": 122
+        },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 125 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 127 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 128 },
+        {
+          "caller": "checkGame",
+          "callee": "pieceStructures.connectEightOnRank",
+          "lineNumber": 129
+        },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 132 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 134 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 135 },
+        {
+          "caller": "checkGame",
+          "callee": "pieceStructures.connectEightOnRank",
+          "lineNumber": 136
+        },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 139 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 141 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 142 },
+        { "caller": "checkGame", "callee": "pieceStructures.connectDiagonally", "lineNumber": 143 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 146 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 148 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 149 },
+        { "caller": "checkGame", "callee": "pieceStructures.connectDiagonally", "lineNumber": 150 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 153 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 155 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 156 },
+        {
+          "caller": "checkGame",
+          "callee": "pieceStructures.sixPawnsInTheSameFile",
+          "lineNumber": 157
+        },
+        { "caller": "checkGame", "callee": "chessJs.fen", "lineNumber": 162 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 164 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 166 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 166 },
+        { "caller": "checkGame", "callee": "gameChecks.stalemateTricks", "lineNumber": 166 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 168 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 170 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 171 },
+        { "caller": "checkGame", "callee": "gameChecks.bishopAndKnightMate", "lineNumber": 172 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 175 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 177 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 177 },
+        { "caller": "checkGame", "callee": "gameChecks.twoBishopMate", "lineNumber": 177 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 179 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 181 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 181 },
+        { "caller": "checkGame", "callee": "gameChecks.fourKnightMate", "lineNumber": 181 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 183 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 185 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 186 },
+        { "caller": "checkGame", "callee": "gameChecks.fourKnightCubeMate", "lineNumber": 187 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 190 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 192 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 193 },
+        { "caller": "checkGame", "callee": "gameChecks.sixKnightRectangleMate", "lineNumber": 194 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 197 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 199 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 200 },
+        { "caller": "checkGame", "callee": "dirtyWins.winInsufficientMaterial", "lineNumber": 201 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 204 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 206 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 206 },
+        { "caller": "checkGame", "callee": "dirtyWins.clutchPawn", "lineNumber": 206 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 208 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 210 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 210 },
+        { "caller": "checkGame", "callee": "doubleCheckCheckmate", "lineNumber": 210 },
+        { "caller": "checkGame", "callee": "results.set", "lineNumber": 212 },
+        { "caller": "checkGame", "callee": "this.mergeResults", "lineNumber": 214 },
+        { "caller": "checkGame", "callee": "results.get", "lineNumber": 214 },
+        { "caller": "checkGame", "callee": "monaLisaCheckmate", "lineNumber": 214 }
+      ],
+      "metrics": { "importCount": 4, "exportCount": 1, "functionCount": 0, "classCount": 1 }
+    }
+  ],
+  "batchIndex": 1,
+  "runId": "84bc38f4-7ff2-4435-b6a4-adcf3881e136",
+  "manifestDigest": "ae3d7c8eed2d1e2cc13a6db90a6cef3ee437379cc641dcaccaf56bfe72344742"
+}

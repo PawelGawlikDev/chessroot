@@ -1,0 +1,179 @@
+{
+  "input": "9f1e6b7eb5705dea44d16a7f14effaaf28aed4e6626ddaac663f9cbb3efc1c95",
+  "dependencies": [
+    {
+      "name": "tsConfigsByFile",
+      "operation": "get",
+      "key": "src/app/services/index.ts",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "size",
+      "digest": "b3e6132250a028fdd3a818fb59d7f5b69278fb0f92c24b43993be28641ee76dd"
+    },
+    {
+      "name": "tsConfigs",
+      "operation": "get",
+      "digest": "e24f22c522c1d3caf47c0bb714dacbceef8d1d8ab2f5a4fd680a56d0b5caf1cf"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/chess-com.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/chess-com.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/lichess.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/lichess.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/lichess-auth.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/lichess-auth.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/stockfish-analysis.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/stockfish-analysis.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/seo.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/seo.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/chess-fetch.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/chess-fetch.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/opening-graph.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/opening-graph.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/opening-book.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/opening-book.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/opening-manager.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/opening-manager.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/game-checker.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/game-checker.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/local-storage.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/local-storage.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/sound.service",
+      "digest": "3bbb030d055f4f841d7c64843cc8854f47a90fca217944fa89f3466692d25db2"
+    },
+    {
+      "name": "fileSet",
+      "operation": "has",
+      "key": "src/app/services/sound.service.ts",
+      "digest": "2063dcf3c1cae1c2ab07c7f426cd55d41e26baa30ff0f467978e6ec2be2371b9"
+    }
+  ],
+  "result": [
+    "src/app/services/chess-com.service.ts",
+    "src/app/services/chess-fetch.service.ts",
+    "src/app/services/game-checker.service.ts",
+    "src/app/services/lichess-auth.service.ts",
+    "src/app/services/lichess.service.ts",
+    "src/app/services/local-storage.service.ts",
+    "src/app/services/opening-book.service.ts",
+    "src/app/services/opening-graph.service.ts",
+    "src/app/services/opening-manager.service.ts",
+    "src/app/services/seo.service.ts",
+    "src/app/services/sound.service.ts",
+    "src/app/services/stockfish-analysis.service.ts"
+  ]
+}

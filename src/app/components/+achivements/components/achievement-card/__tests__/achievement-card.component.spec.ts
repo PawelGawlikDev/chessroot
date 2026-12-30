@@ -139,6 +139,6 @@ describe('AchievementCardComponent', () => {
     const { fixture } = createComponent(mockAchievement, true);
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.trophy-list__date')?.textContent).toContain('2024-01-01');
-    expect(el.querySelector('.trophy-list__view')?.textContent).toContain('View Game');
+    expect(el.querySelector('.trophy-list__view')?.textContent).toContain('View game');
   });
 });
