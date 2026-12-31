@@ -102,9 +102,9 @@ describe('Worker telemetry endpoint', () => {
     const envelope =
       '{"event_id":"0123456789abcdef0123456789abcdef","dsn":"https://233a91f6b7eaa12f742ee61b87e71d9e@o4512125933977600.ingest.de.sentry.io/4512193809416272"}\n{"type":"event"}\n{}';
     const upstreamResponse = new Response('accepted', { status: 200 });
-    let forwardedBody = '';
+    let forwardedBody: Uint8Array | undefined;
     const upstreamFetch = vi.fn(async (_url: URL, init: RequestInit) => {
-      forwardedBody = await new Response(init.body).text();
+      forwardedBody = new Uint8Array(await new Response(init.body).arrayBuffer());
       return upstreamResponse;
     });
     vi.stubGlobal('fetch', upstreamFetch);
@@ -126,8 +126,8 @@ describe('Worker telemetry endpoint', () => {
     );
     expect(init.method).toBe('POST');
     expect(new Headers(init.headers).get('content-type')).toBe('application/x-sentry-envelope');
-    expect(init.body).toBe(envelope);
-    expect(forwardedBody).toBe(envelope);
+    expect(init.body).toBeInstanceOf(Uint8Array);
+    expect(new TextDecoder().decode(forwardedBody)).toBe(envelope);
     expect(new URL(upstreamUrl).searchParams.has('sentry_key')).toBe(true);
   });
 
@@ -189,5 +189,30 @@ describe('Worker telemetry endpoint', () => {
 
     expect(response.status).toBe(413);
     expect(upstreamFetch).not.toHaveBeenCalled();
+  });
+
+  it('forwards arbitrary binary attachment bytes unchanged', async () => {
+    const header =
+      '{"event_id":"0123456789abcdef0123456789abcdef","dsn":"https://233a91f6b7eaa12f742ee61b87e71d9e@o4512125933977600.ingest.de.sentry.io/4512193809416272"}\n';
+    const headerBytes = new TextEncoder().encode(header);
+    const envelopeBytes = new Uint8Array([...headerBytes, 0x00, 0xff, 0xc3, 0x28, 0x80]);
+    const upstreamFetch = vi.fn(async (_url: URL, init: RequestInit) => {
+      const received = new Uint8Array(await new Response(init.body).arrayBuffer());
+      expect(received).toEqual(envelopeBytes);
+      return new Response(null, { status: 200 });
+    });
+    vi.stubGlobal('fetch', upstreamFetch);
+
+    const response = await worker.fetch(
+      new Request('https://chessroot.org/_sentry', {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-sentry-envelope' },
+        body: envelopeBytes,
+      }),
+      environment,
+    );
+
+    expect(response.status).toBe(200);
+    expect(upstreamFetch).toHaveBeenCalledOnce();
   });
 });

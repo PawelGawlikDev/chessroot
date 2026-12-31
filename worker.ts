@@ -89,7 +89,7 @@ function noContent(status: number): Response {
 async function readBoundedBody(
   request: Request,
   maxBytes: number,
-): Promise<string | null | undefined> {
+): Promise<Uint8Array | null | undefined> {
   if (!request.body) return null;
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -112,7 +112,7 @@ async function readBoundedBody(
     bytes.set(chunk, offset);
     offset += chunk.byteLength;
   }
-  return new TextDecoder().decode(bytes);
+  return bytes;
 }
 
 function validateTelemetry(value: unknown): Record<string, string | number> | null {
@@ -171,7 +171,7 @@ async function handleTelemetry(request: Request): Promise<Response> {
 
   let value: unknown;
   try {
-    value = JSON.parse(body);
+    value = JSON.parse(new TextDecoder().decode(body));
   } catch {
     return noContent(400);
   }
@@ -207,10 +207,11 @@ export default {
       if (body === undefined) return new Response('Payload too large', { status: 413 });
       if (body === null) return new Response('Bad request', { status: 400 });
 
-      if (body.includes('\uFFFD') || !body.includes('\n')) {
+      const newlineIndex = body.indexOf(0x0a);
+      if (newlineIndex === -1) {
         return new Response('Bad request', { status: 400 });
       }
-      const headerLine = body.split('\n', 1)[0];
+      const headerLine = new TextDecoder().decode(body.subarray(0, newlineIndex));
       let envelopeHeader: unknown;
       try {
         envelopeHeader = JSON.parse(headerLine);
