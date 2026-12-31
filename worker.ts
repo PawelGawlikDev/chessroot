@@ -192,24 +192,18 @@ export default {
 
       if (
         request.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase() !==
-          'application/x-sentry-envelope' ||
-        url.searchParams.get('sentry_version') !== '7' ||
-        url.searchParams.get('sentry_key') !== SENTRY_PUBLIC_KEY
+        'application/x-sentry-envelope'
       ) {
         return new Response('Bad request', { status: 400 });
       }
 
       const upstreamUrl = new URL(SENTRY_INGEST_URL);
-      for (const key of ['sentry_version', 'sentry_key', 'sentry_client']) {
-        const value = url.searchParams.get(key);
-        if (value !== null) upstreamUrl.searchParams.set(key, value);
-      }
+      upstreamUrl.searchParams.set('sentry_version', '7');
+      upstreamUrl.searchParams.set('sentry_key', SENTRY_PUBLIC_KEY);
 
       const headers = new Headers({
         'content-type': 'application/x-sentry-envelope',
       });
-      const client = url.searchParams.get('sentry_client');
-      if (client) headers.set('sentry-client', client);
 
       return fetch(upstreamUrl, {
         method: 'POST',
