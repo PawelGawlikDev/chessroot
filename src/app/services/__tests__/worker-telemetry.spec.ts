@@ -215,4 +215,77 @@ describe('Worker telemetry endpoint', () => {
     expect(response.status).toBe(200);
     expect(upstreamFetch).toHaveBeenCalledOnce();
   });
+
+  it('forwards a chunked no-Content-Length SDK envelope with exact binary bytes', async () => {
+    const header =
+      '{"event_id":"0123456789abcdef0123456789abcdef","dsn":"https://233a91f6b7eaa12f742ee61b87e71d9e@o4512125933977600.ingest.de.sentry.io/4512193809416272"}\n';
+    const headerBytes = new TextEncoder().encode(header);
+    const envelopeBytes = new Uint8Array([...headerBytes, 0x00, 0xff, 0xc3, 0x28, 0x80]);
+    const chunks = [
+      envelopeBytes.slice(0, 40),
+      envelopeBytes.slice(40, headerBytes.length),
+      envelopeBytes.slice(headerBytes.length),
+    ];
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        chunks.forEach((chunk) => controller.enqueue(chunk));
+        controller.close();
+      },
+    });
+    const upstreamFetch = vi.fn(async (_url: URL, init: RequestInit) => {
+      const received = new Uint8Array(await new Response(init.body).arrayBuffer());
+      expect(received).toEqual(envelopeBytes);
+      return new Response(null, { status: 200 });
+    });
+    vi.stubGlobal('fetch', upstreamFetch);
+
+    const request = new Request('https://chessroot.org/_sentry', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-sentry-envelope' },
+      body,
+      duplex: 'half',
+    } as RequestInit);
+    expect(request.headers.has('content-length')).toBe(false);
+
+    const response = await worker.fetch(request, environment);
+
+    expect(response.status).toBe(200);
+    expect(upstreamFetch).toHaveBeenCalledOnce();
+  });
+
+  it('rejects a chunked oversized no-Content-Length envelope without forwarding', async () => {
+    const header =
+      '{"event_id":"0123456789abcdef0123456789abcdef","dsn":"https://233a91f6b7eaa12f742ee61b87e71d9e@o4512125933977600.ingest.de.sentry.io/4512193809416272"}\n';
+    const headerBytes = new TextEncoder().encode(header);
+    const attachmentChunk = new Uint8Array(256 * 1024).fill(0xff);
+    const chunks = [
+      headerBytes,
+      attachmentChunk,
+      attachmentChunk,
+      attachmentChunk,
+      attachmentChunk,
+      attachmentChunk,
+    ];
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        chunks.forEach((chunk) => controller.enqueue(chunk));
+        controller.close();
+      },
+    });
+    const upstreamFetch = vi.fn();
+    vi.stubGlobal('fetch', upstreamFetch);
+
+    const request = new Request('https://chessroot.org/_sentry', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-sentry-envelope' },
+      body,
+      duplex: 'half',
+    } as RequestInit);
+    expect(request.headers.has('content-length')).toBe(false);
+
+    const response = await worker.fetch(request, environment);
+
+    expect(response.status).toBe(413);
+    expect(upstreamFetch).not.toHaveBeenCalled();
+  });
 });
