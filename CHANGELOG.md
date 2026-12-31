@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.16.1](https://github.com/PawelGawlikDev/chessroot/compare/v1.16.0...v1.16.1) (2026-12-31)
+
+### Bug Fixes
+
+- fix deply custom domain ([9d6bd4f](https://github.com/PawelGawlikDev/chessroot/commit/9d6bd4f6d079e28df40a24fb67c6c2e131bda493))
+
 ## [1.16.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.15.1...v1.16.0) (2026-12-31)
 
 ### Features
