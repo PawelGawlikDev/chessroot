@@ -72,7 +72,8 @@ checks out the tag and verifies that the development deployment for that commit 
 - Both environments upload Debug ID artifact bundles. Production removes the `.map` files from `dist/`
   before the Workers upload (`yarn build:release`); development retains them for browser debugging
   (`yarn build:dev:release`). `yarn build:dev` builds without Sentry credentials for local inspection.
-  `public/_headers` must allow the Sentry ingest hosts in `connect-src`.
+  Sentry events must be delivered through the same-origin `/_sentry` tunnel; do not add direct
+  Sentry ingest hosts to `connect-src` in `public/_headers`.
 - Required CI secret: `SENTRY_AUTH_TOKEN` (scope `org:ci`). Locally it goes in `.sentryclirc`, which
   is gitignored. Never commit an auth token; the browser DSN in `src/main.ts` is public by design.
 - Required CI secret: `RELEASE_TOKEN` (owner PAT with `contents: write`) for the **Release** workflow
