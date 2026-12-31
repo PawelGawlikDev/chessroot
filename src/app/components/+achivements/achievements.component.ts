@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { GameFetchPanelComponent } from '@components/game-fetch-panel/game-fetch-panel.component';
 import { Store } from '@ngrx/store';
+import { captureException } from '@sentry/angular';
 
 import { ACHIEVEMENTS_METADATA, ACHIEVEMENT_CATEGORIES, AchievementMetadata } from '@achievements';
 import { Platform } from '@enums';
@@ -211,6 +212,13 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
       this.cdr.markForCheck();
     } catch (error) {
       console.error('Error fetching games:', error);
+      captureException(error, {
+        tags: {
+          component: 'AchievementsComponent',
+          operation: 'fetch-games',
+          platform: this.$platform(),
+        },
+      });
     } finally {
       this.terminateWorkers();
       this.$isLoading.set(false);

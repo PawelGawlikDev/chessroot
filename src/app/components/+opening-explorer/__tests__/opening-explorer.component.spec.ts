@@ -2,6 +2,7 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
+import { captureException } from '@sentry/angular';
 import { of } from 'rxjs';
 
 import { Platform } from '@enums';
@@ -18,6 +19,8 @@ import {
 } from '@services';
 
 import { OpeningExplorerComponent } from '../opening-explorer.component';
+
+vi.mock('@sentry/angular', () => ({ captureException: vi.fn() }));
 
 function buildState(
   platform: Platform = Platform.Lichess,
@@ -498,12 +501,20 @@ describe('OpeningExplorerComponent', () => {
 
   it('should handle playerGames errors and reset loading state', async () => {
     const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const error = new Error('boom');
     lichessService.profile.mockResolvedValue({ counts: { all: 2 } });
-    lichessService.playerGames.mockRejectedValue(new Error('boom'));
+    lichessService.playerGames.mockRejectedValue(error);
 
     await component.fetchGames();
 
     expect(consoleErrorSpy).toHaveBeenCalled();
+    expect(captureException).toHaveBeenCalledWith(error, {
+      tags: {
+        component: 'OpeningExplorerComponent',
+        operation: 'fetch-games',
+        platform: Platform.Lichess,
+      },
+    });
     expect(component.$loaded()).toBe(true);
     expect(component.$isLoading()).toBe(false);
     expect(component.$gameCount()).toBe(0);
