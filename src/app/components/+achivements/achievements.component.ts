@@ -71,6 +71,11 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
 
   private gameBuffer: Game[] = [];
   private isProcessing = false;
+  private workers: Array<{ worker: Worker; reject?: (reason?: unknown) => void } | undefined> = [];
+  private readonly workerCount =
+    typeof navigator === 'undefined'
+      ? 1
+      : Math.max(1, Math.min(4, Math.ceil(navigator.hardwareConcurrency / 2) || 1));
 
   public $progress = computed(() => {
     const total = this.$totalGames();
@@ -153,6 +158,7 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
     this.$positionCount.set(0);
     this.gameBuffer = [];
     this.isProcessing = false;
+    this.terminateWorkers();
 
     try {
       const platform = this.$platform();
@@ -206,6 +212,7 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
     } catch (error) {
       console.error('Error fetching games:', error);
     } finally {
+      this.terminateWorkers();
       this.$isLoading.set(false);
       this.cdr.markForCheck();
     }
@@ -223,8 +230,9 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
     this.isProcessing = true;
     while (this.gameBuffer.length > 0) {
       const batch = this.gameBuffer.splice(0, BATCH_SIZE);
-      for (const game of batch) {
-        const positions = this.analyzeGame(game);
+      const positionsByGame = await this.processBatch(batch);
+      for (let index = 0; index < batch.length; index++) {
+        const positions = this.analyzeGame(batch[index], positionsByGame[index]);
         this.$positionCount.update((count) => count + positions);
         this.$gamesAnalyzed.update((count) => count + 1);
       }
@@ -232,6 +240,69 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
       await new Promise((resolve) => setTimeout(resolve, 0));
     }
     this.isProcessing = false;
+  }
+
+  private async processBatch(
+    games: Game[],
+  ): Promise<Map<string, import('@achievements').TrophyCheckResult>[]> {
+    if (typeof Worker === 'undefined') {
+      return games.map((game) => this.gameChecker.checkGame(game));
+    }
+
+    const gameBatches = this.splitGames(games);
+    const results = await Promise.all(
+      gameBatches.map((batch, index) => this.runWorkerBatch(index, batch)),
+    );
+    return results.flat();
+  }
+
+  private splitGames(games: Game[]): Game[][] {
+    const batchCount = Math.min(this.workerCount, games.length);
+    const batches = Array.from({ length: batchCount }, () => [] as Game[]);
+    games.forEach((game, index) => batches[index % batchCount].push(game));
+    return batches;
+  }
+
+  private runWorkerBatch(
+    index: number,
+    games: Game[],
+  ): Promise<Map<string, import('@achievements').TrophyCheckResult>[]> {
+    return new Promise((resolve, reject) => {
+      const worker = this.getWorker(index);
+      const onMessage = (
+        event: MessageEvent<[string, import('@achievements').TrophyCheckResult][][]>,
+      ) => {
+        worker.removeEventListener('message', onMessage);
+        worker.removeEventListener('error', onError);
+        this.workers[index] = { worker };
+        resolve(event.data.map((entries) => new Map(entries)));
+      };
+      const onError = (event: ErrorEvent) => {
+        worker.removeEventListener('message', onMessage);
+        worker.removeEventListener('error', onError);
+        this.workers[index] = undefined;
+        reject(event.error ?? new Error(event.message));
+      };
+      this.workers[index] = { worker, reject };
+      worker.addEventListener('message', onMessage);
+      worker.addEventListener('error', onError);
+      worker.postMessage(games);
+    });
+  }
+
+  private getWorker(index: number): Worker {
+    return (
+      this.workers[index]?.worker ??
+      new Worker(new URL('./game-checker.worker', import.meta.url), { type: 'module' })
+    );
+  }
+
+  private terminateWorkers(): void {
+    this.workers.forEach((entry) => {
+      entry?.reject?.(new Error('Worker terminated'));
+      entry?.worker.terminate();
+    });
+    this.workers = [];
   }
 
   private drainBuffer(): Promise<void> {
@@ -274,8 +345,12 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
     return true;
   }
 
-  private analyzeGame(game: Game): number {
-    const result = this.gameChecker.checkGame(game);
+  private analyzeGame(
+    game: Game,
+    result: Map<string, import('@achievements').TrophyCheckResult> = this.gameChecker.checkGame(
+      game,
+    ),
+  ): number {
     const gamePositionCount = game.moves?.length || 0;
 
     const newTrophies: { key: string; trophy: GameTrophy }[] = [];
