@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.15.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.14.2...v1.15.0) (2026-12-31)
+
+### Features
+
+- add web workers for achivements ([3655418](https://github.com/PawelGawlikDev/chessroot/commit/365541850039bb49108a0634cb262a88be3e16c0)), closes [#64](https://github.com/PawelGawlikDev/chessroot/issues/64)
+
 ### [1.14.2](https://github.com/PawelGawlikDev/chessroot/compare/v1.14.1...v1.14.2) (2026-12-30)
 
 ### Bug Fixes
