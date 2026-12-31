@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.15.1](https://github.com/PawelGawlikDev/chessroot/compare/v1.15.0...v1.15.1) (2026-12-31)
+
+### Bug Fixes
+
+- fix sentry error ([0ae15f3](https://github.com/PawelGawlikDev/chessroot/commit/0ae15f37c7664c855c7fb707d0cc69bb658f84af))
+
 ## [1.15.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.14.2...v1.15.0) (2026-12-31)
 
 ### Features
