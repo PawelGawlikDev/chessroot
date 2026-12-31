@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { AnalyticsService } from '../analytics.service';
+import { ANALYTICS_PRODUCTION, AnalyticsService } from '../analytics.service';
 
 describe('AnalyticsService', () => {
   let existingDataLayer: typeof window.dataLayer;
@@ -22,6 +22,7 @@ describe('AnalyticsService', () => {
     document
       .querySelectorAll('script[src*="googletagmanager.com"]')
       .forEach((script) => script.remove());
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -67,5 +68,52 @@ describe('AnalyticsService', () => {
     expect(document.querySelector('script[src*="googletagmanager.com"]')).toBeNull();
     expect(window.dataLayer).toBeUndefined();
     expect(debug).toHaveBeenCalled();
+  });
+
+  it('mirrors only allowlisted production events to the same-origin telemetry endpoint', () => {
+    TestBed.overrideProvider(ANALYTICS_PRODUCTION, { useValue: true });
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const service = TestBed.inject(AnalyticsService);
+
+    service.track('page_view', {
+      page_path: '/achievements?username=private#results',
+      username: 'private',
+    });
+
+    expect(window.dataLayer?.at(-1)).toEqual({
+      event: 'page_view',
+      page_path: '/achievements?username=private#results',
+      username: 'private',
+    });
+    expect(fetchMock).toHaveBeenCalledWith('/_telemetry', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ event: 'page_view', page_path: '/achievements' }),
+      keepalive: true,
+    });
+  });
+
+  it('does not send telemetry or load GTM outside production', () => {
+    TestBed.overrideProvider(ANALYTICS_PRODUCTION, { useValue: false });
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const service = TestBed.inject(AnalyticsService);
+
+    service.initialize();
+    service.track('lichess_login_started');
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(window.dataLayer).toBeUndefined();
+    expect(document.querySelector('script[src*="googletagmanager.com"]')).toBeNull();
+  });
+
+  it('ignores telemetry transport failures', () => {
+    TestBed.overrideProvider(ANALYTICS_PRODUCTION, { useValue: true });
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    const service = TestBed.inject(AnalyticsService);
+
+    expect(() => service.track('lichess_logout')).not.toThrow();
+    expect(window.dataLayer?.at(-1)).toEqual({ event: 'lichess_logout' });
   });
 });
