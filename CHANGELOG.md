@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.17.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.16.1...v1.17.0) (2026-12-31)
+
+### Features
+
+- add privacy-limited analytics telemetry ([7413f38](https://github.com/PawelGawlikDev/chessroot/commit/7413f3801b8d67e7852cfa28b3f4ce9212b28421))
+
 ### [1.16.1](https://github.com/PawelGawlikDev/chessroot/compare/v1.16.0...v1.16.1) (2026-12-31)
 
 ### Bug Fixes
