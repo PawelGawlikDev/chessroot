@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.18.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.17.1...v1.18.0) (2026-12-31)
+
+### Features
+
+- unify analytics event taxonomy ([e97fee3](https://github.com/PawelGawlikDev/chessroot/commit/e97fee3e1bbada747f22a3099608955ee3ba9548))
+
 ### [1.17.1](https://github.com/PawelGawlikDev/chessroot/compare/v1.17.0...v1.17.1) (2026-12-31)
 
 ### Bug Fixes
