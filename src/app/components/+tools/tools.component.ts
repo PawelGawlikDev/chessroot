@@ -15,6 +15,7 @@ import { captureException } from '@sentry/angular';
 import { Platform } from '@enums';
 import { Game, BATCH_SIZE } from '@model';
 import { LichessService, ChessComService, SeoService } from '@services';
+import { AnalyticsService } from '@services/analytics.service';
 import { selectPlatform, selectFromDate, selectToDate, selectTimeControls } from '@state';
 import { mapGameToTimeControlKey, timeControlsToPerfType } from '@utils';
 
@@ -42,6 +43,7 @@ export class ToolsComponent implements OnInit, RouteReactivatable {
   private chessComService = inject(ChessComService);
   private store = inject(Store);
   private cdr = inject(ChangeDetectorRef);
+  private analytics = inject(AnalyticsService);
 
   public ngOnInit(): void {
     this.updateSeo();
@@ -231,6 +233,11 @@ export class ToolsComponent implements OnInit, RouteReactivatable {
   public async fetchGames(): Promise<void> {
     const username = this.$username().trim();
 
+    this.analytics.track('games_fetch', {
+      source: 'insights',
+      phase: 'started',
+      platform: this.$platform(),
+    });
     this.$isLoading.set(true);
     this.$usernameInvalid.set(false);
     this.$insights.set(null);
@@ -276,6 +283,13 @@ export class ToolsComponent implements OnInit, RouteReactivatable {
       this.$usernameInvalid.set(true);
       this.$isLoading.set(false);
       this.cdr.markForCheck();
+      this.analytics.track('games_fetch', {
+        source: 'insights',
+        phase: 'completed',
+        platform: this.$platform(),
+        game_count: 0,
+        analyzed_count: 0,
+      });
       return;
     }
 
@@ -334,6 +348,13 @@ export class ToolsComponent implements OnInit, RouteReactivatable {
     this.$successVersion.update((value) => value + 1);
     this.$isLoading.set(false);
     this.cdr.markForCheck();
+    this.analytics.track('games_fetch', {
+      source: 'insights',
+      phase: 'completed',
+      platform: this.$platform(),
+      game_count: this.$gameCount(),
+      analyzed_count: this.$gamesAnalyzed(),
+    });
   }
 
   private async processGameBuffer(): Promise<void> {

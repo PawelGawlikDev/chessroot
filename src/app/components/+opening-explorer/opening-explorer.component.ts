@@ -299,7 +299,11 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
     this.manager.reset();
     this.$pickerOpen.set(false);
     this.$highlightedMove.set(null);
-    this.analytics.track('explorer_games_import_started', { platform: this.$platform() });
+    this.analytics.track('games_fetch', {
+      source: 'explorer',
+      phase: 'started',
+      platform: this.$platform(),
+    });
 
     try {
       const platform = this.$platform();
@@ -315,6 +319,13 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
       this.$usernameInvalid.set(true);
       this.$isLoading.set(false);
       this.cdr.markForCheck();
+      this.analytics.track('games_fetch', {
+        source: 'explorer',
+        phase: 'completed',
+        platform: this.$platform(),
+        game_count: 0,
+        analyzed_count: 0,
+      });
       return;
     }
 
@@ -376,7 +387,9 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
     }
 
     this.$loaded.set(true);
-    this.analytics.track('explorer_games_import_completed', {
+    this.analytics.track('games_fetch', {
+      source: 'explorer',
+      phase: 'completed',
       platform: this.$platform(),
       game_count: this.$gameCount(),
       analyzed_count: this.$gamesAnalyzed(),

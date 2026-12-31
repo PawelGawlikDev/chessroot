@@ -60,7 +60,7 @@ export class StockfishAnalysisService {
           this.$isAnalyzing.set(searching);
           if (!searching && this.analysisEventActive) {
             this.analysisEventActive = false;
-            this.analytics.track('engine_analysis_completed');
+            this.analytics.track('engine_analysis', { phase: 'stopped' });
           }
         },
         onAnalysis: (fen, variations) => {
@@ -133,6 +133,10 @@ export class StockfishAnalysisService {
 
   public stopAnalysis(): void {
     this.analyzedFen = null;
+    if (this.analysisEventActive) {
+      this.analysisEventActive = false;
+      this.analytics.track('engine_analysis', { phase: 'stopped' });
+    }
     this.engine?.stop();
     this.$isAnalyzing.set(false);
     this.$result.set(emptyResult());
@@ -143,9 +147,11 @@ export class StockfishAnalysisService {
     // Do not subscribe a caller's effect to result/settings reads inside this method.
     untracked(() => {
       if (!this.engine || !this.$enabled() || !this.$ready()) return;
+      this.stopAnalysis();
       this.analyzedFen = fen;
       this.analysisEventActive = true;
-      this.analytics.track('engine_analysis_started', {
+      this.analytics.track('engine_analysis', {
+        phase: 'started',
         search_mode: this.$searchMode(),
       });
       this.$result.set(emptyResult());

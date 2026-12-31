@@ -20,12 +20,8 @@ const TELEMETRY_FIELDS: Record<string, readonly string[]> = {
   lichess_login_started: [],
   lichess_logout: [],
   explorer_engine_enabled: [],
-  explorer_games_import_started: ['platform'],
-  explorer_games_import_completed: ['platform', 'game_count', 'analyzed_count'],
-  engine_analysis_started: ['search_mode'],
-  engine_analysis_completed: [],
-  achievement_analysis_started: ['platform'],
-  achievement_analysis_completed: ['platform', 'game_count', 'unlocked_count'],
+  games_fetch: ['source', 'phase', 'platform', 'game_count', 'analyzed_count', 'unlocked_count'],
+  engine_analysis: ['phase', 'search_mode'],
   achievement_unlocked: ['achievement_key'],
 };
 
@@ -106,6 +102,14 @@ export class AnalyticsService {
         if (value === 'lichess' || value === 'chess.com') event[field] = value;
       } else if (field === 'search_mode') {
         if (value === 'depth' || value === 'time') event[field] = value;
+      } else if (field === 'source') {
+        if (value === 'explorer' || value === 'achievements' || value === 'insights') {
+          event[field] = value;
+        }
+      } else if (field === 'phase') {
+        if (value === 'started' || value === 'completed' || value === 'stopped') {
+          event[field] = value;
+        }
       } else if (field === 'achievement_key') {
         if (typeof value === 'string' && /^[A-Za-z0-9:]{1,64}$/.test(value)) {
           event[field] = value;
