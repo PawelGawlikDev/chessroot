@@ -1,5 +1,6 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { provideMockStore, MockStore } from '@ngrx/store/testing';
+import { captureException } from '@sentry/angular';
 
 import type { TrophyCheckResult } from '@achievements/types';
 import { Platform } from '@enums';
@@ -7,6 +8,8 @@ import { INITIAL_TIME_CONTROLS, Game } from '@model';
 import { LichessService, ChessComService, GameCheckerService, SeoService } from '@services';
 
 import { AchievementsComponent } from '../achievements.component';
+
+vi.mock('@sentry/angular', () => ({ captureException: vi.fn() }));
 
 function buildState(platform: Platform = Platform.Lichess) {
   return {
@@ -288,5 +291,23 @@ describe('AchievementsComponent', () => {
     expect(lichessService.playerGames).not.toHaveBeenCalled();
     expect(component.$isLoading()).toBe(false);
     expect(component.$totalGames()).toBe(0);
+  });
+
+  it('should report unexpected game-fetch failures to Sentry and preserve loading handling', async () => {
+    const error = new Error('Unexpected result: aborted');
+    component.$username.set('tester');
+    lichessService.profile.mockResolvedValue({ counts: { all: 25 } });
+    lichessService.playerGames.mockRejectedValue(error);
+
+    await component.fetchGames();
+
+    expect(captureException).toHaveBeenCalledWith(error, {
+      tags: {
+        component: 'AchievementsComponent',
+        operation: 'fetch-games',
+        platform: Platform.Lichess,
+      },
+    });
+    expect(component.$isLoading()).toBe(false);
   });
 });

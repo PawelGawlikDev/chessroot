@@ -10,6 +10,7 @@ import {
 import { BarChartComponent, BarChartRow } from '@components/bar-chart/bar-chart.component';
 import { GameFetchPanelComponent } from '@components/game-fetch-panel/game-fetch-panel.component';
 import { Store } from '@ngrx/store';
+import { captureException } from '@sentry/angular';
 
 import { Platform } from '@enums';
 import { Game, BATCH_SIZE } from '@model';
@@ -315,6 +316,13 @@ export class ToolsComponent implements OnInit, RouteReactivatable {
       await this.drainBuffer();
     } catch (error) {
       console.error('Error fetching games:', error);
+      captureException(error, {
+        tags: {
+          component: 'ToolsComponent',
+          operation: 'fetch-games',
+          platform: this.$platform(),
+        },
+      });
     }
 
     this.insights.openings = Array.from(this.openingMap.values());

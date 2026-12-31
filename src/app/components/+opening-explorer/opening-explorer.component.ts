@@ -366,6 +366,13 @@ export class OpeningExplorerComponent implements OnInit, RouteReactivatable {
       }
     } catch (error) {
       console.error('Error fetching games:', error);
+      captureException(error, {
+        tags: {
+          component: 'OpeningExplorerComponent',
+          operation: 'fetch-games',
+          platform: this.$platform(),
+        },
+      });
     }
 
     this.$loaded.set(true);
