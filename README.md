@@ -166,6 +166,14 @@ To see events in GA4:
 Only send event names and non-identifying values. Do not send usernames, PGNs, tokens, or other
 personal/game data. The production Content Security Policy permits GTM and GA4 endpoints.
 
+In addition to the existing production GTM delivery, the same event names are mirrored to the
+same-origin `/_telemetry` Worker endpoint for structured Worker observability logs. This endpoint
+is available only on the production Worker, and accepts only known events plus a limited set of
+parameters: fixed app route categories, chess platform, analysis mode, bounded event counts, and
+known achievement keys. The structured event log contains no IP addresses and the event payload
+does not include usernames, game/PGN/FEN contents, URLs' query or hash, request headers, cookies, or
+arbitrary client fields. Local and development builds do not send telemetry to this endpoint.
+
 Both deploys report errors and automatic Release Health sessions to Sentry (`pawe-gawlik/chessroot`).
 CI passes the git tag into the build as `SENTRY_RELEASE`, so the app reports exactly the released
 version (`v1.10.0`) even if `package.json` drifts; local builds fall back to `v` + the `package.json`
