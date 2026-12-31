@@ -14,13 +14,15 @@
   "env": {
     "development": {
       "name": "chessroot-dev",
-      "routes": ["dev.chessroot.org/*"],
+      "workers_dev": false,
+      "routes": [{ "pattern": "dev.chessroot.org", "custom_domain": true }],
       "vars": {
         "ENVIRONMENT": "development",
       },
     },
     "production": {
-      "routes": ["chessroot.org/*"],
+      "workers_dev": false,
+      "routes": [{ "pattern": "chessroot.org", "custom_domain": true }],
       "vars": {
         "ENVIRONMENT": "production",
       },
