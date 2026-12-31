@@ -3,8 +3,11 @@ const SENTRY_TUNNEL_PATH = '/_sentry';
 const SENTRY_INGEST_URL =
   'https://o4512125933977600.ingest.de.sentry.io/api/4512193809416272/envelope/';
 const SENTRY_PUBLIC_KEY = '233a91f6b7eaa12f742ee61b87e71d9e';
+const SENTRY_DSN =
+  'https://233a91f6b7eaa12f742ee61b87e71d9e@o4512125933977600.ingest.de.sentry.io/4512193809416272';
 const TELEMETRY_PATH = '/_telemetry';
 const MAX_TELEMETRY_BYTES = 2048;
+const MAX_SENTRY_ENVELOPE_BYTES = 1024 * 1024;
 
 const TELEMETRY_FIELDS: Record<string, readonly string[]> = {
   page_view: ['page_path'],
@@ -79,7 +82,10 @@ function noContent(status: number): Response {
   return new Response(null, { status });
 }
 
-async function readBoundedBody(request: Request): Promise<string | null> {
+async function readBoundedBody(
+  request: Request,
+  maxBytes: number,
+): Promise<Uint8Array | null | undefined> {
   if (!request.body) return null;
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -89,9 +95,9 @@ async function readBoundedBody(request: Request): Promise<string | null> {
     const { done, value } = await reader.read();
     if (done) break;
     total += value.byteLength;
-    if (total > MAX_TELEMETRY_BYTES) {
+    if (total > maxBytes) {
       await reader.cancel();
-      return null;
+      return undefined;
     }
     chunks.push(value);
   }
@@ -102,7 +108,7 @@ async function readBoundedBody(request: Request): Promise<string | null> {
     bytes.set(chunk, offset);
     offset += chunk.byteLength;
   }
-  return new TextDecoder().decode(bytes);
+  return bytes;
 }
 
 function validateTelemetry(value: unknown): Record<string, string | number> | null {
@@ -180,12 +186,12 @@ async function handleTelemetry(request: Request): Promise<Response> {
     return noContent(415);
   }
 
-  const body = await readBoundedBody(request);
-  if (body === null) return noContent(413);
+  const body = await readBoundedBody(request, MAX_TELEMETRY_BYTES);
+  if (body == null) return noContent(413);
 
   let value: unknown;
   try {
-    value = JSON.parse(body);
+    value = JSON.parse(new TextDecoder().decode(body));
   } catch {
     return noContent(400);
   }
@@ -212,29 +218,47 @@ export default {
 
       if (
         request.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase() !==
-          'application/x-sentry-envelope' ||
-        url.searchParams.get('sentry_version') !== '7' ||
-        url.searchParams.get('sentry_key') !== SENTRY_PUBLIC_KEY
+        'application/x-sentry-envelope'
+      ) {
+        return new Response('Bad request', { status: 400 });
+      }
+
+      const body = await readBoundedBody(request, MAX_SENTRY_ENVELOPE_BYTES);
+      if (body === undefined) return new Response('Payload too large', { status: 413 });
+      if (body === null) return new Response('Bad request', { status: 400 });
+
+      const newlineIndex = body.indexOf(0x0a);
+      if (newlineIndex === -1) {
+        return new Response('Bad request', { status: 400 });
+      }
+      const headerLine = new TextDecoder().decode(body.subarray(0, newlineIndex));
+      let envelopeHeader: unknown;
+      try {
+        envelopeHeader = JSON.parse(headerLine);
+      } catch {
+        return new Response('Bad request', { status: 400 });
+      }
+      if (
+        !envelopeHeader ||
+        typeof envelopeHeader !== 'object' ||
+        Array.isArray(envelopeHeader) ||
+        (envelopeHeader as Record<string, unknown>).dsn !== SENTRY_DSN
       ) {
         return new Response('Bad request', { status: 400 });
       }
 
       const upstreamUrl = new URL(SENTRY_INGEST_URL);
-      for (const key of ['sentry_version', 'sentry_key', 'sentry_client']) {
-        const value = url.searchParams.get(key);
-        if (value !== null) upstreamUrl.searchParams.set(key, value);
-      }
+      upstreamUrl.searchParams.set('sentry_version', '7');
+      upstreamUrl.searchParams.set('sentry_key', SENTRY_PUBLIC_KEY);
 
       const headers = new Headers({
         'content-type': 'application/x-sentry-envelope',
       });
-      const client = url.searchParams.get('sentry_client');
-      if (client) headers.set('sentry-client', client);
 
       return fetch(upstreamUrl, {
         method: 'POST',
         headers,
-        body: request.body,
+        body,
       });
     }
 

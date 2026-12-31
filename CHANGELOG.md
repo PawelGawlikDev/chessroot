@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.17.1](https://github.com/PawelGawlikDev/chessroot/compare/v1.17.0...v1.17.1) (2026-12-31)
+
+### Bug Fixes
+
+- accept Sentry SDK envelope tunnels ([45a690d](https://github.com/PawelGawlikDev/chessroot/commit/45a690dd84e7909b890db333a920163f71d24266))
+- preserve binary Sentry envelope bytes ([a13f71a](https://github.com/PawelGawlikDev/chessroot/commit/a13f71a1b9a453c58f283307e095bb977eb56455))
+- validate and bound Sentry tunnel envelopes ([601e7c3](https://github.com/PawelGawlikDev/chessroot/commit/601e7c36aaf53d4757fe7760852f25f4d702b7ca))
+
 ## [1.17.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.16.1...v1.17.0) (2026-12-31)
 
 ### Features
