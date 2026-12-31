@@ -126,8 +126,9 @@ describe('Worker telemetry endpoint', () => {
     );
     expect(init.method).toBe('POST');
     expect(new Headers(init.headers).get('content-type')).toBe('application/x-sentry-envelope');
-    expect(init.body).toBeInstanceOf(ReadableStream);
+    expect(init.body).toBe(envelope);
     expect(forwardedBody).toBe(envelope);
+    expect(new URL(upstreamUrl).searchParams.has('sentry_key')).toBe(true);
   });
 
   it('rejects non-envelope Sentry tunnel requests without forwarding', async () => {
@@ -144,6 +145,49 @@ describe('Worker telemetry endpoint', () => {
     );
 
     expect(response.status).toBe(400);
+    expect(upstreamFetch).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['malformed envelope header', 'not-json\n{"type":"event"}\n{}'],
+    [
+      'mismatched DSN',
+      '{"event_id":"0123456789abcdef0123456789abcdef","dsn":"https://attacker@example.com/1"}\n{"type":"event"}\n{}',
+    ],
+  ])('rejects %s without forwarding', async (_label, envelope) => {
+    const upstreamFetch = vi.fn();
+    vi.stubGlobal('fetch', upstreamFetch);
+
+    const response = await worker.fetch(
+      new Request('https://chessroot.org/_sentry', {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-sentry-envelope' },
+        body: envelope,
+      }),
+      environment,
+    );
+
+    expect(response.status).toBe(400);
+    expect(upstreamFetch).not.toHaveBeenCalled();
+  });
+
+  it('rejects oversized Sentry envelopes without forwarding', async () => {
+    const upstreamFetch = vi.fn();
+    vi.stubGlobal('fetch', upstreamFetch);
+    const envelope =
+      '{"event_id":"0123456789abcdef0123456789abcdef","dsn":"https://233a91f6b7eaa12f742ee61b87e71d9e@o4512125933977600.ingest.de.sentry.io/4512193809416272"}\n' +
+      'x'.repeat(1024 * 1024);
+
+    const response = await worker.fetch(
+      new Request('https://chessroot.org/_sentry', {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-sentry-envelope' },
+        body: envelope,
+      }),
+      environment,
+    );
+
+    expect(response.status).toBe(413);
     expect(upstreamFetch).not.toHaveBeenCalled();
   });
 });

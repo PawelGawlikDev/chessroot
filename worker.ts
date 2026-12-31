@@ -3,8 +3,11 @@ const SENTRY_TUNNEL_PATH = '/_sentry';
 const SENTRY_INGEST_URL =
   'https://o4512125933977600.ingest.de.sentry.io/api/4512193809416272/envelope/';
 const SENTRY_PUBLIC_KEY = '233a91f6b7eaa12f742ee61b87e71d9e';
+const SENTRY_DSN =
+  'https://233a91f6b7eaa12f742ee61b87e71d9e@o4512125933977600.ingest.de.sentry.io/4512193809416272';
 const TELEMETRY_PATH = '/_telemetry';
 const MAX_TELEMETRY_BYTES = 2048;
+const MAX_SENTRY_ENVELOPE_BYTES = 1024 * 1024;
 
 const TELEMETRY_FIELDS: Record<string, readonly string[]> = {
   page_view: ['page_path'],
@@ -83,7 +86,10 @@ function noContent(status: number): Response {
   return new Response(null, { status });
 }
 
-async function readBoundedBody(request: Request): Promise<string | null> {
+async function readBoundedBody(
+  request: Request,
+  maxBytes: number,
+): Promise<string | null | undefined> {
   if (!request.body) return null;
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -93,9 +99,9 @@ async function readBoundedBody(request: Request): Promise<string | null> {
     const { done, value } = await reader.read();
     if (done) break;
     total += value.byteLength;
-    if (total > MAX_TELEMETRY_BYTES) {
+    if (total > maxBytes) {
       await reader.cancel();
-      return null;
+      return undefined;
     }
     chunks.push(value);
   }
@@ -160,8 +166,8 @@ async function handleTelemetry(request: Request): Promise<Response> {
     return noContent(415);
   }
 
-  const body = await readBoundedBody(request);
-  if (body === null) return noContent(413);
+  const body = await readBoundedBody(request, MAX_TELEMETRY_BYTES);
+  if (body == null) return noContent(413);
 
   let value: unknown;
   try {
@@ -197,6 +203,29 @@ export default {
         return new Response('Bad request', { status: 400 });
       }
 
+      const body = await readBoundedBody(request, MAX_SENTRY_ENVELOPE_BYTES);
+      if (body === undefined) return new Response('Payload too large', { status: 413 });
+      if (body === null) return new Response('Bad request', { status: 400 });
+
+      if (body.includes('\uFFFD') || !body.includes('\n')) {
+        return new Response('Bad request', { status: 400 });
+      }
+      const headerLine = body.split('\n', 1)[0];
+      let envelopeHeader: unknown;
+      try {
+        envelopeHeader = JSON.parse(headerLine);
+      } catch {
+        return new Response('Bad request', { status: 400 });
+      }
+      if (
+        !envelopeHeader ||
+        typeof envelopeHeader !== 'object' ||
+        Array.isArray(envelopeHeader) ||
+        (envelopeHeader as Record<string, unknown>).dsn !== SENTRY_DSN
+      ) {
+        return new Response('Bad request', { status: 400 });
+      }
+
       const upstreamUrl = new URL(SENTRY_INGEST_URL);
       upstreamUrl.searchParams.set('sentry_version', '7');
       upstreamUrl.searchParams.set('sentry_key', SENTRY_PUBLIC_KEY);
@@ -208,7 +237,7 @@ export default {
       return fetch(upstreamUrl, {
         method: 'POST',
         headers,
-        body: request.body,
+        body,
       });
     }
 
