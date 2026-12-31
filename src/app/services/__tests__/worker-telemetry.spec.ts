@@ -15,6 +15,7 @@ function request(body: string, options: { method?: string; contentType?: string 
 describe('Worker telemetry endpoint', () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
   it('accepts and logs only a structured allowlisted event', async () => {
@@ -95,5 +96,54 @@ describe('Worker telemetry endpoint', () => {
     );
 
     expect(response).toBe(fallback);
+  });
+
+  it('forwards SDK tunnel envelopes to the fixed Sentry endpoint', async () => {
+    const envelope =
+      '{"event_id":"0123456789abcdef0123456789abcdef","dsn":"https://233a91f6b7eaa12f742ee61b87e71d9e@o4512125933977600.ingest.de.sentry.io/4512193809416272"}\n{"type":"event"}\n{}';
+    const upstreamResponse = new Response('accepted', { status: 200 });
+    let forwardedBody = '';
+    const upstreamFetch = vi.fn(async (_url: URL, init: RequestInit) => {
+      forwardedBody = await new Response(init.body).text();
+      return upstreamResponse;
+    });
+    vi.stubGlobal('fetch', upstreamFetch);
+
+    const response = await worker.fetch(
+      new Request('https://chessroot.org/_sentry', {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-sentry-envelope' },
+        body: envelope,
+      }),
+      environment,
+    );
+
+    expect(response).toBe(upstreamResponse);
+    expect(upstreamFetch).toHaveBeenCalledOnce();
+    const [upstreamUrl, init] = upstreamFetch.mock.calls[0];
+    expect(upstreamUrl.toString()).toBe(
+      'https://o4512125933977600.ingest.de.sentry.io/api/4512193809416272/envelope/?sentry_version=7&sentry_key=233a91f6b7eaa12f742ee61b87e71d9e',
+    );
+    expect(init.method).toBe('POST');
+    expect(new Headers(init.headers).get('content-type')).toBe('application/x-sentry-envelope');
+    expect(init.body).toBeInstanceOf(ReadableStream);
+    expect(forwardedBody).toBe(envelope);
+  });
+
+  it('rejects non-envelope Sentry tunnel requests without forwarding', async () => {
+    const upstreamFetch = vi.fn();
+    vi.stubGlobal('fetch', upstreamFetch);
+
+    const response = await worker.fetch(
+      new Request('https://chessroot.org/_sentry?sentry_version=7&sentry_key=invalid', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: '{}',
+      }),
+      environment,
+    );
+
+    expect(response.status).toBe(400);
+    expect(upstreamFetch).not.toHaveBeenCalled();
   });
 });
