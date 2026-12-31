@@ -292,6 +292,8 @@ export class ChessComService {
           return { outcome: 'draw', via: '50moves', label: '½-½' };
         case 'stalemate':
           return { outcome: 'draw', via: 'stalemate', label: '½-½' };
+        case 'aborted':
+          return { via: 'noStart', label: '*' };
         case 'checkmated':
           return {
             winner: this.swapColor(color),

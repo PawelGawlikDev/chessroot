@@ -175,6 +175,25 @@ describe('ChessComService', () => {
     );
   });
 
+  it('should format aborted games as not started instead of failing game fetching', async () => {
+    const abortedGame = createGame({
+      white: { ...createGame().white, result: 'aborted' },
+      black: { ...createGame().black, result: 'aborted' },
+    });
+    fetchService.fetchFromEndpoint.mockResolvedValueOnce(jsonResponse({ games: [abortedGame] }));
+    const callback = vi.fn();
+
+    await expect(
+      service.playerGamesForMonth('TestUser', 2024, 1, callback),
+    ).resolves.toBeUndefined();
+
+    expect(callback).toHaveBeenCalledWith(
+      expect.objectContaining({
+        result: { via: 'noStart', label: '*' },
+      }),
+    );
+  });
+
   it('should iterate recent player games with filters and titled players', async () => {
     const olderGame = createGame({
       url: 'https://www.chess.com/game/live/1',
