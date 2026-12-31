@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.16.0](https://github.com/PawelGawlikDev/chessroot/compare/v1.15.1...v1.16.0) (2026-12-31)
+
+### Features
+
+- add production analytics and first-party Sentry tunnel ([e0b4174](https://github.com/PawelGawlikDev/chessroot/commit/e0b41740106e02afcc078bd52e766314b0ea490f))
+
 ### [1.15.1](https://github.com/PawelGawlikDev/chessroot/compare/v1.15.0...v1.15.1) (2026-12-31)
 
 ### Bug Fixes
