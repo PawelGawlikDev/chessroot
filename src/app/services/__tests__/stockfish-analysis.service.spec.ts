@@ -6,6 +6,7 @@ vi.hoisted(() => {
 });
 vi.mock('@sentry/angular', () => ({ captureException: vi.fn() }));
 
+import { AnalyticsService } from '../analytics.service';
 import { StockfishAnalysisService } from '../stockfish-analysis.service';
 
 class MockWorker {
@@ -26,6 +27,7 @@ class MockWorker {
 
 describe('StockfishAnalysisService', () => {
   let service: StockfishAnalysisService;
+  let analytics: AnalyticsService;
 
   beforeEach(() => {
     MockWorker.instances = [];
@@ -36,6 +38,7 @@ describe('StockfishAnalysisService', () => {
     });
     TestBed.configureTestingModule({});
     service = TestBed.inject(StockfishAnalysisService);
+    analytics = TestBed.inject(AnalyticsService);
     vi.clearAllMocks();
   });
 
@@ -197,6 +200,36 @@ describe('StockfishAnalysisService', () => {
       service.analyzePosition('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
       worker.simulateMessage('bestmove e2e4');
       expect(service.$isAnalyzing()).toBe(false);
+    });
+
+    it('tracks analysis start and stop when the engine completes', () => {
+      const track = vi.spyOn(analytics, 'track');
+      service.enable();
+      const worker = MockWorker.instances[0];
+      worker.simulateMessage('uciok\nreadyok');
+      service.analyzePosition('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
+      worker.simulateMessage('bestmove e2e4');
+
+      expect(track).toHaveBeenNthCalledWith(1, 'engine_analysis', {
+        phase: 'started',
+        search_mode: 'depth',
+      });
+      expect(track).toHaveBeenNthCalledWith(2, 'engine_analysis', { phase: 'stopped' });
+    });
+
+    it('tracks analysis stop when cancelled', () => {
+      const track = vi.spyOn(analytics, 'track');
+      service.enable();
+      const worker = MockWorker.instances[0];
+      worker.simulateMessage('uciok\nreadyok');
+      service.analyzePosition('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
+      service.stopAnalysis();
+
+      expect(track).toHaveBeenNthCalledWith(1, 'engine_analysis', {
+        phase: 'started',
+        search_mode: 'depth',
+      });
+      expect(track).toHaveBeenNthCalledWith(2, 'engine_analysis', { phase: 'stopped' });
     });
 
     it('should parse cp score from info line', () => {

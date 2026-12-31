@@ -14,12 +14,8 @@ const TELEMETRY_FIELDS: Record<string, readonly string[]> = {
   lichess_login_started: [],
   lichess_logout: [],
   explorer_engine_enabled: [],
-  explorer_games_import_started: ['platform'],
-  explorer_games_import_completed: ['platform', 'game_count', 'analyzed_count'],
-  engine_analysis_started: ['search_mode'],
-  engine_analysis_completed: [],
-  achievement_analysis_started: ['platform'],
-  achievement_analysis_completed: ['platform', 'game_count', 'unlocked_count'],
+  games_fetch: ['source', 'phase', 'platform', 'game_count', 'analyzed_count', 'unlocked_count'],
+  engine_analysis: ['phase', 'search_mode'],
   achievement_unlocked: ['achievement_key'],
 };
 
@@ -122,6 +118,13 @@ function validateTelemetry(value: unknown): Record<string, string | number> | nu
 
   const allowedFields = TELEMETRY_FIELDS[payload.event];
   if (!allowedFields) return null;
+  if (
+    (payload.event === 'games_fetch' &&
+      (!('source' in payload) || !('phase' in payload) || !('platform' in payload))) ||
+    (payload.event === 'engine_analysis' && !('phase' in payload))
+  ) {
+    return null;
+  }
   const keys = Object.keys(payload);
   if (keys.some((key) => key !== 'event' && !allowedFields.includes(key))) return null;
 
@@ -129,7 +132,24 @@ function validateTelemetry(value: unknown): Record<string, string | number> | nu
   for (const field of allowedFields) {
     if (!(field in payload)) continue;
     const fieldValue = payload[field];
-    if (field === 'platform') {
+    if (field === 'source') {
+      if (fieldValue !== 'explorer' && fieldValue !== 'achievements' && fieldValue !== 'insights') {
+        return null;
+      }
+      result[field] = fieldValue;
+    } else if (field === 'phase') {
+      if (
+        (payload.event === 'games_fetch' &&
+          fieldValue !== 'started' &&
+          fieldValue !== 'completed') ||
+        (payload.event === 'engine_analysis' &&
+          fieldValue !== 'started' &&
+          fieldValue !== 'stopped')
+      ) {
+        return null;
+      }
+      result[field] = fieldValue;
+    } else if (field === 'platform') {
       if (fieldValue !== 'lichess' && fieldValue !== 'chess.com') return null;
       result[field] = fieldValue;
     } else if (field === 'page_path') {

@@ -149,7 +149,11 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
   public async fetchGames(): Promise<void> {
     const username = this.$username().trim();
 
-    this.analytics.track('achievement_analysis_started', { platform: this.$platform() });
+    this.analytics.track('games_fetch', {
+      source: 'achievements',
+      phase: 'started',
+      platform: this.$platform(),
+    });
     this.$isLoading.set(true);
     this.$usernameInvalid.set(false);
     this.$results.set(new Map());
@@ -175,6 +179,14 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
       this.$usernameInvalid.set(true);
       this.$isLoading.set(false);
       this.cdr.markForCheck();
+      this.analytics.track('games_fetch', {
+        source: 'achievements',
+        phase: 'completed',
+        platform: this.$platform(),
+        game_count: 0,
+        analyzed_count: 0,
+        unlocked_count: 0,
+      });
       return;
     }
 
@@ -203,11 +215,6 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
         await this.chessComService.playerGames(username, onGame, { since, until });
       }
       await this.drainBuffer();
-      this.analytics.track('achievement_analysis_completed', {
-        platform: this.$platform(),
-        game_count: this.$gamesAnalyzed(),
-        unlocked_count: this.$totalTrophies(),
-      });
       this.$successVersion.update((value) => value + 1);
       this.cdr.markForCheck();
     } catch (error) {
@@ -220,6 +227,14 @@ export class AchievementsComponent implements OnInit, RouteReactivatable {
         },
       });
     } finally {
+      this.analytics.track('games_fetch', {
+        source: 'achievements',
+        phase: 'completed',
+        platform: this.$platform(),
+        game_count: this.$gameCount(),
+        analyzed_count: this.$gamesAnalyzed(),
+        unlocked_count: this.$totalTrophies(),
+      });
       this.terminateWorkers();
       this.$isLoading.set(false);
       this.cdr.markForCheck();

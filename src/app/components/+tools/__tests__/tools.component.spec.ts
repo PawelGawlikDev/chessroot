@@ -5,6 +5,7 @@ import { captureException } from '@sentry/angular';
 import { Platform } from '@enums';
 import { INITIAL_TIME_CONTROLS, Game } from '@model';
 import { ChessComService, LichessService, SeoService } from '@services';
+import { AnalyticsService } from '@services/analytics.service';
 
 import type { Insights } from '../models';
 import { ToolsComponent } from '../tools.component';
@@ -286,6 +287,7 @@ describe('ToolsComponent', () => {
   });
 
   it('should fetch lichess games and build insights', async () => {
+    const track = vi.spyOn(TestBed.inject(AnalyticsService), 'track');
     vi.useFakeTimers();
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
       return setTimeout(() => callback(0), 0) as unknown as number;
@@ -310,6 +312,18 @@ describe('ToolsComponent', () => {
     expect(component.$gamesAnalyzed()).toBe(2);
     expect(component.$insights()).toMatchObject({ totalGames: 2, wins: 1, draws: 1 });
     expect(component.$isLoading()).toBe(false);
+    expect(track).toHaveBeenNthCalledWith(1, 'games_fetch', {
+      source: 'insights',
+      phase: 'started',
+      platform: Platform.Lichess,
+    });
+    expect(track).toHaveBeenLastCalledWith('games_fetch', {
+      source: 'insights',
+      phase: 'completed',
+      platform: Platform.Lichess,
+      game_count: 2,
+      analyzed_count: 2,
+    });
   });
 
   it('should fetch chess.com games and apply filters before buffering', async () => {

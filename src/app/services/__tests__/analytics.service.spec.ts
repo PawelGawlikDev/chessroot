@@ -108,6 +108,58 @@ describe('AnalyticsService', () => {
     expect(document.querySelector('script[src*="googletagmanager.com"]')).toBeNull();
   });
 
+  it('sends allowlisted games and engine taxonomy to first-party telemetry without unsafe fields', () => {
+    TestBed.overrideProvider(ANALYTICS_PRODUCTION, { useValue: true });
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const service = TestBed.inject(AnalyticsService);
+
+    service.track('games_fetch', {
+      source: 'insights',
+      phase: 'completed',
+      platform: 'lichess',
+      game_count: 7,
+      username: 'private',
+    });
+    service.track('engine_analysis', { phase: 'stopped', search_mode: 'depth', fen: 'private' });
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
+      '/_telemetry',
+      expect.objectContaining({
+        body: JSON.stringify({
+          event: 'games_fetch',
+          source: 'insights',
+          phase: 'completed',
+          platform: 'lichess',
+          game_count: 7,
+        }),
+      }),
+    );
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      2,
+      '/_telemetry',
+      expect.objectContaining({
+        body: JSON.stringify({
+          event: 'engine_analysis',
+          phase: 'stopped',
+          search_mode: 'depth',
+        }),
+      }),
+    );
+    expect(window.dataLayer?.slice(-2)).toEqual([
+      {
+        event: 'games_fetch',
+        source: 'insights',
+        phase: 'completed',
+        platform: 'lichess',
+        game_count: 7,
+        username: 'private',
+      },
+      { event: 'engine_analysis', phase: 'stopped', search_mode: 'depth', fen: 'private' },
+    ]);
+  });
+
   it('ignores telemetry transport failures', () => {
     TestBed.overrideProvider(ANALYTICS_PRODUCTION, { useValue: true });
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
