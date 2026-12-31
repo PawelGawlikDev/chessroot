@@ -14,11 +14,13 @@
   "env": {
     "development": {
       "name": "chessroot-dev",
+      "routes": ["dev.chessroot.org/*"],
       "vars": {
         "ENVIRONMENT": "development",
       },
     },
     "production": {
+      "routes": ["chessroot.org/*"],
       "vars": {
         "ENVIRONMENT": "production",
       },
