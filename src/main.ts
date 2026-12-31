@@ -14,6 +14,7 @@ declare const SENTRY_RELEASE: string | undefined;
 
 Sentry.init({
   dsn: 'https://233a91f6b7eaa12f742ee61b87e71d9e@o4512125933977600.ingest.de.sentry.io/4512193809416272',
+  tunnel: '/_sentry',
   release: typeof SENTRY_RELEASE === 'undefined' ? `v${version}` : SENTRY_RELEASE,
   environment: SENTRY_ENVIRONMENT,
   enabled: !isDevMode(),

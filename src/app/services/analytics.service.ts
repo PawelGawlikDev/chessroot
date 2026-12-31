@@ -4,6 +4,8 @@ import { filter } from 'rxjs';
 
 import { GTM_CONTAINER_ID } from '../analytics.config';
 
+declare const SENTRY_ENVIRONMENT: string;
+
 type AnalyticsEventValue = string | number | boolean | null;
 export type AnalyticsEventParameters = Record<string, AnalyticsEventValue>;
 
@@ -25,7 +27,7 @@ export class AnalyticsService {
 
     this.initialized = true;
 
-    if (this.isLocalhost() && !this.isLocalGtmEnabled()) {
+    if (!this.isProduction()) {
       this.listenForPageViews();
       return;
     }
@@ -48,7 +50,7 @@ export class AnalyticsService {
 
     if (typeof window === 'undefined') return;
 
-    if (this.isLocalhost() && !this.isLocalGtmEnabled()) {
+    if (!this.isProduction()) {
       console.debug('[Analytics]', payload);
       return;
     }
@@ -67,11 +69,7 @@ export class AnalyticsService {
       });
   }
 
-  private isLocalhost(): boolean {
-    return window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-  }
-
-  private isLocalGtmEnabled(): boolean {
-    return new URLSearchParams(window.location.search).get('gtm_debug') === '1';
+  private isProduction(): boolean {
+    return typeof SENTRY_ENVIRONMENT !== 'undefined' && SENTRY_ENVIRONMENT === 'production';
   }
 }

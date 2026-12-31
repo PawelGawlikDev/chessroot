@@ -171,6 +171,12 @@ CI passes the git tag into the build as `SENTRY_RELEASE`, so the app reports exa
 version (`v1.10.0`) even if `package.json` drifts; local builds fall back to `v` + the `package.json`
 version.
 
+Browser events use the same-origin `/_sentry` tunnel. The Cloudflare Worker forwards only valid
+Sentry envelope POSTs for this project's configured public DSN to Sentry's fixed ingestion endpoint;
+other requests continue to the static asset binding. Wrangler routes the production Worker on
+`chessroot.org/*` and the development Worker on `dev.chessroot.org/*`, covering the tunnel path on
+both hostnames.
+
 - `yarn build` / `yarn deploy` → `production`
 - `yarn build:dev` / `yarn deploy:dev` → `development`
 - `yarn start` → Sentry disabled, so local testing does not affect release health
